@@ -60,40 +60,70 @@ export function GeographicRailMap() {
   ); // conventional 토글은 focus effect에서 갱신
 
   useEffect(() => {
-    if (!containerRef.current || mapRef.current) return;
+    const container = containerRef.current;
+    if (!container) return;
 
-    configureMapLibreWorker();
+    let disposed = false;
+    let map: Map | null = null;
 
-    const map = new Map({
-      container: containerRef.current,
-      style: MAP_STYLE_URLS.light,
-      bounds: stationBoundsPadding(),
-      fitBoundsOptions: { padding: 40, maxZoom: 8 },
-      maxBounds: KOREA_MAX_BOUNDS,
-      minZoom: KOREA_MIN_ZOOM,
-      maxZoom: KOREA_MAX_ZOOM,
-      attributionControl: { compact: true },
-    });
+    const mountMap = () => {
+      if (disposed || mapRef.current) return;
+      if (container.clientWidth < 4 || container.clientHeight < 4) return;
 
-    map.addControl(new NavigationControl({ showCompass: false }), "top-right");
+      configureMapLibreWorker();
 
-    map.on("load", () => {
-      map.resize();
-      void loadOsmRailBackdrop(map).then(() => {
-        attachRail(map, true, showConventional);
+      map = new Map({
+        container,
+        style: MAP_STYLE_URLS.light,
+        bounds: stationBoundsPadding(),
+        fitBoundsOptions: { padding: 40, maxZoom: 8 },
+        maxBounds: KOREA_MAX_BOUNDS,
+        minZoom: KOREA_MIN_ZOOM,
+        maxZoom: KOREA_MAX_ZOOM,
+        attributionControl: { compact: true },
       });
-      setMapReady(true);
-    });
 
-    map.on("error", (e) => {
-      console.error("[OpenRail-K map]", e.error);
-    });
+      map.addControl(
+        new NavigationControl({ showCompass: false }),
+        "bottom-right",
+      );
 
-    mapRef.current = map;
+      map.on("load", () => {
+        map?.resize();
+        void loadOsmRailBackdrop(map!).then(() => {
+          if (map) attachRail(map, true, showConventional);
+        });
+        setMapReady(true);
+      });
+
+      map.on("error", (e) => {
+        console.error("[OpenRail-K map]", e.error);
+      });
+
+      mapRef.current = map;
+      map.resize();
+    };
+
+    const ro = new ResizeObserver(() => {
+      if (!mapRef.current) {
+        mountMap();
+      } else {
+        mapRef.current.resize();
+      }
+    });
+    ro.observe(container);
+    mountMap();
+    requestAnimationFrame(() => {
+      mountMap();
+      mapRef.current?.resize();
+    });
 
     return () => {
-      map.remove();
+      disposed = true;
+      ro.disconnect();
+      map?.remove();
       mapRef.current = null;
+      stationHandlersBound.current = false;
       setMapReady(false);
     };
   }, [attachRail]);
@@ -137,72 +167,112 @@ export function GeographicRailMap() {
     setFocusRouteId(null);
   };
 
+  const highSpeedRoutes = railNetwork.routes.filter(
+    (r) => r.serviceTier === "high-speed",
+  );
+  const conventionalCount = railNetwork.routes.filter(
+    (r) => r.serviceTier === "conventional",
+  ).length;
+
   return (
-    <div className="w-full">
-      <ExpansionProgress />
-      <LineLegend
-        routes={railNetwork.routes.filter((r) => r.serviceTier === "high-speed")}
-        focusRouteId={focusRouteId}
-        onFocus={setFocusRouteId}
-        showConventional={showConventional}
-        onToggleConventional={() => setShowConventional((v) => !v)}
-        conventionalCount={
-          railNetwork.routes.filter((r) => r.serviceTier === "conventional").length
-        }
+    <div className="absolute inset-0">
+      <div
+        ref={containerRef}
+        className="absolute inset-0 z-0 size-full"
+        aria-label="철도 노선 지도"
       />
 
-      <div className="relative h-[min(70vh,560px)] w-full overflow-hidden rounded-2xl border border-zinc-200 dark:border-zinc-800">
-        <div ref={containerRef} className="h-full w-full" />
-        <p
-          className={`absolute bottom-3 left-3 flex items-center gap-2 ${mapTheme === "dark" ? "text-zinc-200" : "text-zinc-700"}`}
-        >
-          <button
-            type="button"
-            onClick={resetView}
-            className="rounded-lg border border-zinc-200 bg-white px-3 py-1.5 text-xs font-medium shadow-sm hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900 dark:hover:bg-zinc-800"
-          >
-            전국 보기
-          </button>
-          <button
-            type="button"
-            onClick={toggleMapTheme}
-            className="rounded-lg border border-zinc-200 bg-white px-3 py-1.5 text-xs font-medium shadow-sm hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900 dark:hover:bg-zinc-800"
-          >
-            {mapTheme === "light" ? "다크 지도" : "라이트 지도"}
-          </button>
-          <button
-            type="button"
-            onClick={() => setShowConventional((v) => !v)}
-            className="rounded-lg border border-zinc-200 bg-white px-3 py-1.5 text-xs font-medium shadow-sm hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900 dark:hover:bg-zinc-800"
-          >
-            {showConventional ? "일반선 숨기기" : "일반선 보기"}
-          </button>
-        </p>
-      </div>
+      <div className="pointer-events-none absolute inset-0 z-10 flex flex-col">
+        <div className="safe-area-px pointer-events-auto flex flex-col gap-2 p-3 pb-0">
+          <ExpansionProgress />
+          <LineLegend
+            routes={highSpeedRoutes}
+            focusRouteId={focusRouteId}
+            onFocus={setFocusRouteId}
+            showConventional={showConventional}
+            onToggleConventional={() => setShowConventional((v) => !v)}
+            conventionalCount={conventionalCount}
+          />
+        </div>
 
-      <div
-        className="mt-4 min-h-[5rem] rounded-xl border border-zinc-200 bg-white px-4 py-3 dark:border-zinc-800 dark:bg-zinc-900"
-        aria-live="polite"
-      >
-        {selectedNode ? (
-          <div className="flex flex-col gap-2">
-            <p className="text-base font-semibold text-zinc-900 dark:text-zinc-50">
-              {selectedNode.name}
-            </p>
-            <div className="flex flex-wrap gap-2">
-              {selectedRoutes.map((route) => (
-                <RouteChip key={route.id} route={route} />
-              ))}
-            </div>
+        <div className="flex-1" />
+
+        <div className="safe-area-px safe-area-pb pointer-events-auto flex flex-col gap-2 p-3">
+          <div
+            className="flex flex-wrap gap-2"
+            role="toolbar"
+            aria-label="지도 도구"
+          >
+            <MapToolButton onClick={resetView} label="전국" />
+            <MapToolButton
+              onClick={toggleMapTheme}
+              label={mapTheme === "light" ? "다크" : "라이트"}
+            />
+            <MapToolButton
+              onClick={() => setShowConventional((v) => !v)}
+              label={showConventional ? "일반선 끔" : "일반선 켬"}
+              active={showConventional}
+            />
           </div>
-        ) : (
-          <p className="text-sm text-zinc-500 dark:text-zinc-400">
-            코레일 전 노선·지선·화물선이 아닌, 고속철(KTX·SRT)과 주요 일반
-            간선입니다. 전국 역 700+ 전체는 OSM 데이터 병합으로 확장 예정입니다.
-          </p>
-        )}
+
+          <div
+            className="rounded-2xl border border-zinc-200/80 bg-white/92 px-4 py-3 shadow-lg shadow-zinc-900/8 backdrop-blur-md dark:border-zinc-700/80 dark:bg-zinc-900/92 dark:shadow-black/40"
+            aria-live="polite"
+          >
+            {selectedNode ? (
+              <div className="flex flex-col gap-2">
+                <div className="flex items-start justify-between gap-2">
+                  <p className="text-base font-semibold text-zinc-900 dark:text-zinc-50">
+                    {selectedNode.name}
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedNodeId(null)}
+                    className="shrink-0 rounded-full px-2 py-0.5 text-xs text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-800"
+                  >
+                    닫기
+                  </button>
+                </div>
+                <div className="flex flex-wrap gap-1.5">
+                  {selectedRoutes.map((route) => (
+                    <RouteChip key={route.id} route={route} />
+                  ))}
+                </div>
+              </div>
+            ) : (
+              <p className="text-xs leading-relaxed text-zinc-500 dark:text-zinc-400">
+                역·노선을 탭하면 하단 카드에 정보가 표시됩니다. 고속(KTX·SRT)과
+                주요 일반 간선 위주입니다.
+              </p>
+            )}
+          </div>
+        </div>
       </div>
     </div>
+  );
+}
+
+function MapToolButton({
+  onClick,
+  label,
+  active,
+}: {
+  onClick: () => void;
+  label: string;
+  active?: boolean;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className={`rounded-full border px-3 py-2 text-xs font-semibold shadow-md backdrop-blur-sm transition-colors ${
+        active
+          ? "border-blue-600/30 bg-blue-600 text-white"
+          : "border-zinc-200/80 bg-white/90 text-zinc-800 hover:bg-white dark:border-zinc-600/80 dark:bg-zinc-900/90 dark:text-zinc-100"
+      }`}
+    >
+      {label}
+    </button>
   );
 }
 
@@ -225,37 +295,36 @@ function LineLegend({
   const sr = routes.filter((r) => r.operator === "sr");
 
   return (
-    <div className="mb-4 space-y-2">
-      <LegendGroup
-        label="KORAIL"
-        routes={korail}
-        focusRouteId={focusRouteId}
-        onFocus={onFocus}
-      />
-      <LegendGroup
-        label="SR (SRT)"
-        routes={sr}
-        focusRouteId={focusRouteId}
-        onFocus={onFocus}
-      />
-      <div className="flex flex-wrap items-center gap-2 border-t border-zinc-200 pt-2 dark:border-zinc-800">
-        <p className="text-[10px] font-semibold uppercase tracking-wider text-zinc-500">
-          일반 철도 간선 ({conventionalCount}노선)
-        </p>
+    <div className="rounded-2xl border border-zinc-200/80 bg-white/90 shadow-md shadow-zinc-900/5 backdrop-blur-md dark:border-zinc-700/80 dark:bg-zinc-900/90">
+      <div className="flex gap-2 overflow-x-auto p-2 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <LegendGroup
+          label="KORAIL"
+          routes={korail}
+          focusRouteId={focusRouteId}
+          onFocus={onFocus}
+          inline
+        />
+        <span className="w-px shrink-0 self-stretch bg-zinc-200 dark:bg-zinc-700" />
+        <LegendGroup
+          label="SR"
+          routes={sr}
+          focusRouteId={focusRouteId}
+          onFocus={onFocus}
+          inline
+        />
+        <span className="w-px shrink-0 self-stretch bg-zinc-200 dark:bg-zinc-700" />
         <button
           type="button"
           onClick={onToggleConventional}
-          className={`rounded-full border px-3 py-1.5 text-xs font-medium ${
+          className={`shrink-0 self-center rounded-full border px-2.5 py-1.5 text-[11px] font-semibold ${
             showConventional
               ? "border-slate-500 bg-slate-600 text-white"
-              : "border-zinc-200 bg-white text-zinc-600 dark:border-zinc-700 dark:bg-zinc-900"
+              : "border-zinc-200 bg-zinc-50 text-zinc-600 dark:border-zinc-600 dark:bg-zinc-800 dark:text-zinc-300"
           }`}
+          title={`일반 간선 ${conventionalCount}노선`}
         >
-          {showConventional ? "표시 중" : "숨김"}
+          일반 {conventionalCount}
         </button>
-        <span className="text-[10px] text-zinc-500">
-          지선·전역 미포함. 회색 선으로 표시됩니다.
-        </span>
       </div>
     </div>
   );
@@ -266,34 +335,45 @@ function LegendGroup({
   routes,
   focusRouteId,
   onFocus,
+  inline,
 }: {
   label: string;
   routes: RailRoute[];
   focusRouteId: string | null;
   onFocus: (id: string | null) => void;
+  inline?: boolean;
 }) {
   return (
-    <div>
-      <p className="mb-1 text-[10px] font-semibold uppercase tracking-wider text-zinc-500">
+    <div className={inline ? "flex shrink-0 items-center gap-1.5" : undefined}>
+      <p
+        className={
+          inline
+            ? "shrink-0 pl-1 text-[9px] font-bold uppercase tracking-wide text-zinc-500"
+            : "mb-1 text-[10px] font-semibold uppercase tracking-wider text-zinc-500"
+        }
+      >
         {label}
       </p>
-      <ul className="flex flex-wrap gap-2" aria-label={`${label} 노선 범례`}>
+      <ul
+        className={`flex gap-1.5 ${inline ? "flex-nowrap" : "flex-wrap gap-2"}`}
+        aria-label={`${label} 노선 범례`}
+      >
         {routes.map((route) => {
           const active = focusRouteId === route.id;
           return (
-            <li key={route.id}>
+            <li key={route.id} className="shrink-0">
               <button
                 type="button"
                 onClick={() => onFocus(active ? null : route.id)}
-                className={`flex items-center gap-2 rounded-full border px-3 py-1.5 text-left text-xs font-medium transition-colors ${
+                className={`flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-left text-[11px] font-semibold transition-colors ${
                   active
                     ? "border-transparent text-white shadow-sm"
-                    : "border border-zinc-200 bg-white text-zinc-700 hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200"
+                    : "border border-zinc-200/80 bg-white/80 text-zinc-700 hover:bg-white dark:border-zinc-600 dark:bg-zinc-800/80 dark:text-zinc-200"
                 }`}
                 style={active ? { backgroundColor: route.color } : undefined}
               >
                 <span
-                  className="h-2.5 w-2.5 shrink-0 rounded-full"
+                  className="h-2 w-2 shrink-0 rounded-full"
                   style={{ backgroundColor: route.color }}
                   aria-hidden
                 />
