@@ -1,0 +1,33 @@
+import { st } from "./helpers";
+
+/** 1단계: 경부선 본선·분기 소역 (WGS84, 역사 기준) */
+export const phase1GyeongbuStations = [
+  st("noryangjin", "노량진", 37.513333, 126.942222, "major"),
+  st("yeongdeungpo", "영등포", 37.515556, 126.907778, "major"),
+  st("guro", "구로", 37.496667, 126.8825, "major"),
+  st("siheung-daeya", "시흥(대야)", 37.4375, 126.795833, "stop"),
+  st("suwon", "수원", 37.266667, 127.0, "major"),
+  st("hwaseo", "화서", 37.257222, 126.989722, "stop"),
+  st("songtan", "송탄", 37.075556, 127.054167, "major"),
+  st("pyeongtaek", "평택", 36.991944, 127.081667, "major"),
+  st("seojeong-ri", "서정리", 36.991111, 127.089444, "stop"),
+  st("cheonan", "천안", 36.810278, 127.146111, "major"),
+  st("asan", "아산", 36.786944, 127.104167, "stop"),
+  st("jiksan", "직산", 36.800556, 127.104167, "stop"),
+  st("tangjeong", "탕정", 36.780278, 127.053889, "stop"),
+  st("onyang-oncheon", "온양온천", 36.78, 127.003333, "stop"),
+  st("gokseong", "곡성", 36.738889, 127.139722, "stop"),
+  st("sunseong", "순성", 36.686667, 127.175, "stop"),
+  st("jochiwon", "조치원", 36.601667, 127.293333, "major"),
+  st("bugang", "부강", 36.533333, 127.367778, "stop"),
+  st("sintanjin", "신탄진", 36.456667, 127.421667, "stop"),
+  st("okcheon", "옥천", 36.3, 127.568056, "stop"),
+  st("apbaek", "약목", 36.099722, 128.238056, "stop"),
+  st("gyeongju", "경주", 35.800556, 129.138889, "major"),
+  st("daegu", "대구", 35.876389, 128.628611, "major"),
+  st("miryang", "밀양", 35.493333, 128.754167, "major"),
+  st("samnangjin", "삼랑진", 35.216667, 128.883333, "stop"),
+  st("mulgeum", "물금", 35.133333, 128.916667, "stop"),
+  st("gupo", "구포", 35.145556, 128.996111, "major"),
+  st("sasang", "사상", 35.163056, 128.980278, "major"),
+];
