@@ -28,6 +28,8 @@ export type RailRoute = {
   pathIds?: string[];
   /** OSM·스크립트로 갱신 시 전체 좌표 덮어쓰기 */
   pathLngLats?: [number, number][];
+  /** 코레일 노선도(2026) 복선·단선·고속 구분 */
+  trackClass?: "high-speed" | "double" | "single";
 };
 
 export type RailNetwork = {

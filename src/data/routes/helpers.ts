@@ -1,6 +1,8 @@
 import type { RailRoute } from "@/types/rail";
-
-const CONV = "#64748b";
+import {
+  conventionalLineColor,
+  trackClassForRoute,
+} from "@/data/routes/korail-line-colors";
 
 export function conventionalRoute(
   id: string,
@@ -14,9 +16,10 @@ export function conventionalRoute(
     id,
     name,
     shortName,
-    color: CONV,
+    color: conventionalLineColor(id, shortName),
     operator: "korail",
     serviceTier: "conventional",
+    trackClass: trackClassForRoute(id, "conventional"),
     trainTypes,
     nodeIds,
     pathIds: pathIds ?? nodeIds,

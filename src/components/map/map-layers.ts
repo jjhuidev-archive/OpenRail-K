@@ -27,9 +27,30 @@ export function routeMatch(routeId: string): ExpressionSpecification {
 export function routeOpacityExpr(
   focusRouteId: string | null,
 ): number | ExpressionSpecification {
-  if (!focusRouteId) return 0.92;
+  if (!focusRouteId) return 0.94;
   return ["case", routeMatch(focusRouteId), 1, 0.12];
 }
+
+/** 코레일 노선도: 고속(적색)·복선·단선 선 두께 */
+const lineWidthExpr: ExpressionSpecification = [
+  "match",
+  ["get", "trackClass"],
+  "high-speed",
+  5.5,
+  "single",
+  2.2,
+  3.8,
+];
+
+const casingWidthExpr: ExpressionSpecification = [
+  "match",
+  ["get", "trackClass"],
+  "high-speed",
+  13,
+  "single",
+  5.5,
+  9,
+];
 
 export function stationOpacityExpr(
   focusRouteId: string | null,
@@ -53,9 +74,9 @@ function addBackdropLayer(
     source: SOURCE_BACKDROP,
     layout: { "line-cap": "round", "line-join": "round" },
     paint: {
-      "line-color": "#94a3b8",
-      "line-width": 1.2,
-      "line-opacity": 0.35,
+      "line-color": "#A0C0E8",
+      "line-width": 1,
+      "line-opacity": 0.42,
     },
   });
 }
@@ -112,14 +133,9 @@ export function ensureRailLayers(
       source: SOURCE_ROUTES,
       layout: { "line-cap": "round", "line-join": "round" },
       paint: {
-        "line-color": ["get", "color"],
-        "line-width": [
-          "case",
-          ["==", ["get", "serviceTier"], "high-speed"],
-          10,
-          6,
-        ],
-        "line-opacity": focusRouteId ? 0.28 : 0.2,
+        "line-color": "#ffffff",
+        "line-width": casingWidthExpr,
+        "line-opacity": focusRouteId ? 0.55 : 0.38,
       },
     });
   }
@@ -132,12 +148,7 @@ export function ensureRailLayers(
       layout: { "line-cap": "round", "line-join": "round" },
       paint: {
         "line-color": ["get", "color"],
-        "line-width": [
-          "case",
-          ["==", ["get", "serviceTier"], "high-speed"],
-          4,
-          2.5,
-        ],
+        "line-width": lineWidthExpr,
         "line-opacity": routeOpacityExpr(focusRouteId),
       },
     });
@@ -149,18 +160,10 @@ export function ensureRailLayers(
       type: "circle",
       source: SOURCE_STATIONS,
       paint: {
-        "circle-radius": [
-          "match",
-          ["get", "kind"],
-          "terminal",
-          14,
-          "major",
-          12,
-          10,
-        ],
+        "circle-radius": 4.5,
         "circle-color": "#ffffff",
-        "circle-stroke-color": "#0f172a",
-        "circle-stroke-width": 2,
+        "circle-stroke-color": "#004898",
+        "circle-stroke-width": 1.25,
         "circle-opacity": stationOpacityExpr(focusRouteId),
       },
     });
@@ -172,16 +175,8 @@ export function ensureRailLayers(
       type: "circle",
       source: SOURCE_STATIONS,
       paint: {
-        "circle-radius": [
-          "match",
-          ["get", "kind"],
-          "terminal",
-          6,
-          "major",
-          5,
-          4,
-        ],
-        "circle-color": "#0f172a",
+        "circle-radius": 1.75,
+        "circle-color": "#1a1a1a",
         "circle-opacity": stationOpacityExpr(focusRouteId),
       },
     });
@@ -195,7 +190,7 @@ export function ensureRailLayers(
       layout: {
         "text-field": ["get", "name"],
         "text-size": 11,
-        "text-offset": [0, -1.4],
+        "text-offset": [0, -1.1],
         "text-anchor": "bottom",
       },
       filter: [
@@ -204,7 +199,7 @@ export function ensureRailLayers(
         ["==", ["get", "kind"], "major"],
       ],
       paint: {
-        "text-color": "#1e293b",
+        "text-color": "#111827",
         "text-halo-color": "#ffffff",
         "text-halo-width": 1.5,
         "text-opacity": stationOpacityExpr(focusRouteId),
@@ -221,7 +216,7 @@ export function ensureRailLayers(
       layout: {
         "text-field": ["get", "name"],
         "text-size": 10,
-        "text-offset": [0, -1.2],
+        "text-offset": [0, -1],
         "text-anchor": "bottom",
       },
       filter: ["==", ["get", "kind"], "stop"],
@@ -234,7 +229,20 @@ export function ensureRailLayers(
     });
   }
 
+  applyStationLayout(map);
   applyFocusPaint(map, focusRouteId);
+}
+
+/** 역 마커 크기·스타일 (레이어가 이미 있어도 갱신) */
+function applyStationLayout(map: Map) {
+  if (map.getLayer(LAYER_STATION_HALO)) {
+    map.setPaintProperty(LAYER_STATION_HALO, "circle-radius", 4.5);
+    map.setPaintProperty(LAYER_STATION_HALO, "circle-stroke-color", "#004898");
+    map.setPaintProperty(LAYER_STATION_HALO, "circle-stroke-width", 1.25);
+  }
+  if (map.getLayer(LAYER_STATION_DOT)) {
+    map.setPaintProperty(LAYER_STATION_DOT, "circle-radius", 1.75);
+  }
 }
 
 export function applyFocusPaint(map: Map, focusRouteId: string | null) {

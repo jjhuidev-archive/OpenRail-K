@@ -1,4 +1,5 @@
 import { nodeMap, railNetwork, routesAtNode } from "@/data/network";
+import { routeMapLineColor } from "@/data/routes/korail-line-colors";
 import { buildRoutePath } from "@/lib/route-path";
 import type { MapNode, RailRoute } from "@/types/rail";
 import type {
@@ -26,9 +27,15 @@ function lineFeature(
       routeId: route.id,
       name: route.name,
       shortName: route.shortName,
-      color: route.color,
+      color:
+        focusRouteId === route.id
+          ? route.color
+          : routeMapLineColor(route),
       operator: route.operator,
       serviceTier: route.serviceTier,
+      trackClass:
+        route.trackClass ??
+        (route.serviceTier === "high-speed" ? "high-speed" : "double"),
       focused: focusRouteId === route.id,
     },
     geometry: {
