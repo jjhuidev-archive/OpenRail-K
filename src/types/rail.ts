@@ -2,6 +2,9 @@ export type StationKind = "terminal" | "major" | "stop";
 export type RailOperator = "korail" | "sr";
 export type RailServiceTier = "high-speed" | "conventional";
 
+/** 코레일 노선도 점선 구간(공사·준비) */
+export type RailRouteStatus = "operational" | "under-construction";
+
 /** 역 — WGS84 지리 좌표 기준 */
 export type MapNode = {
   id: string;
@@ -30,6 +33,9 @@ export type RailRoute = {
   pathLngLats?: [number, number][];
   /** 코레일 노선도(2026) 복선·단선·고속 구분 */
   trackClass?: "high-speed" | "double" | "single";
+  routeStatus?: RailRouteStatus;
+  /** OSM 역 자동 보강 생략 (구간 이탈 역 방지) */
+  densify?: boolean;
 };
 
 export type RailNetwork = {

@@ -2,62 +2,110 @@
 
 import "maplibre-gl/dist/maplibre-gl.css";
 
-import { Map, NavigationControl } from "maplibre-gl";
-import { useCallback, useEffect, useRef, useState } from "react";
-import {
-  nodeMap,
-  railNetwork,
-  routesAtNode,
-} from "@/data/network";
+import { Map, Marker, NavigationControl } from "maplibre-gl";
+import { useCallback, useEffect, useMemo, useRef } from "react";
+import { nodeMap, routesAtNode } from "@/data/network";
 import { configureMapLibreWorker } from "@/lib/configure-maplibre";
 import { stationBoundsPadding } from "@/lib/geojson";
+import { easeMapToStation } from "@/lib/map-station-focus";
 import {
   KOREA_MAX_BOUNDS,
   KOREA_MAX_ZOOM,
   KOREA_MIN_ZOOM,
 } from "@/lib/map-bounds";
+import { applyKoreanBasemapLabels } from "@/lib/map-basemap-labels";
 import { MAP_STYLE_URLS, type MapTheme } from "@/lib/map-styles";
 import {
   bindStationInteraction,
   ensureRailLayers,
   loadOsmRailBackdrop,
 } from "@/components/map/map-layers";
-import { ExpansionProgress } from "@/components/map/ExpansionProgress";
+import {
+  removeStationActiveMarker,
+  syncStationActiveMarker,
+} from "@/components/map/station-active-marker";
 import type { RailOperator, RailRoute } from "@/types/rail";
 
-export function GeographicRailMap() {
+export type GeographicRailMapProps = {
+  selectedNodeId: string | null;
+  onSelectedNodeIdChange: (id: string | null) => void;
+  focusRouteId: string | null;
+  mapTheme: MapTheme;
+  showConventional: boolean;
+  /** 증가할 때마다 전국 뷰로 리셋 */
+  resetToken: number;
+  /** 검색 등으로 같은 역을 다시 고를 때 지도 이동 재실행 */
+  stationFocusToken?: number;
+};
+
+export function GeographicRailMap({
+  selectedNodeId,
+  onSelectedNodeIdChange,
+  focusRouteId,
+  mapTheme,
+  showConventional,
+  resetToken,
+  stationFocusToken = 0,
+}: GeographicRailMapProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<Map | null>(null);
   const focusRef = useRef<string | null>(null);
   const stationHandlersBound = useRef(false);
-  const [selectedNodeId, setSelectedNodeId] = useState<string | null>(null);
-  const [focusRouteId, setFocusRouteId] = useState<string | null>(null);
-  const [mapTheme, setMapTheme] = useState<MapTheme>("light");
-  const [mapReady, setMapReady] = useState(false);
-  const [showConventional, setShowConventional] = useState(true);
+  const mapThemeRef = useRef(mapTheme);
+  const mapReadyRef = useRef(false);
+  const selectedRef = useRef(selectedNodeId);
+  const themeEffectSkipped = useRef(false);
+  const activeMarkerRef = useRef<Marker | null>(null);
 
   useEffect(() => {
     focusRef.current = focusRouteId;
   }, [focusRouteId]);
 
-  const nodes = nodeMap();
+  useEffect(() => {
+    selectedRef.current = selectedNodeId;
+  }, [selectedNodeId]);
+
+  useEffect(() => {
+    mapThemeRef.current = mapTheme;
+  }, [mapTheme]);
+
+  const nodes = useMemo(() => nodeMap(), []);
   const selectedNode = selectedNodeId ? nodes.get(selectedNodeId) : undefined;
   const selectedRoutes = selectedNodeId ? routesAtNode(selectedNodeId) : [];
 
-  const onSelectNode = useCallback((id: string) => {
-    setSelectedNodeId((cur) => (cur === id ? null : id));
-  }, []);
+  const onSelectNode = useCallback(
+    (id: string) => {
+      onSelectedNodeIdChange(selectedRef.current === id ? null : id);
+    },
+    [onSelectedNodeIdChange],
+  );
+
+  const applySelectedStationOnMap = useCallback(() => {
+    const map = mapRef.current;
+    if (!map || !mapReadyRef.current) return;
+    const id = selectedRef.current;
+    const node = id ? nodes.get(id) : undefined;
+    if (node) {
+      syncStationActiveMarker(map, activeMarkerRef, node, nodes);
+      easeMapToStation(map, node, nodes);
+      return;
+    }
+    syncStationActiveMarker(map, activeMarkerRef, undefined, nodes);
+  }, [nodes]);
+
+  const applySelectedStationOnMapRef = useRef(applySelectedStationOnMap);
+  applySelectedStationOnMapRef.current = applySelectedStationOnMap;
 
   const attachRail = useCallback(
     (map: Map, bindClicks = false, conventional = true) => {
-      ensureRailLayers(map, focusRef.current, conventional);
+      ensureRailLayers(map, focusRef.current, conventional, selectedRef.current);
       if (bindClicks && !stationHandlersBound.current) {
         bindStationInteraction(map, onSelectNode);
         stationHandlersBound.current = true;
       }
     },
     [onSelectNode],
-  ); // conventional 토글은 focus effect에서 갱신
+  );
 
   useEffect(() => {
     const container = containerRef.current;
@@ -74,7 +122,7 @@ export function GeographicRailMap() {
 
       map = new Map({
         container,
-        style: MAP_STYLE_URLS.light,
+        style: MAP_STYLE_URLS[mapThemeRef.current],
         bounds: stationBoundsPadding(),
         fitBoundsOptions: { padding: 40, maxZoom: 8 },
         maxBounds: KOREA_MAX_BOUNDS,
@@ -90,10 +138,15 @@ export function GeographicRailMap() {
 
       map.on("load", () => {
         map?.resize();
+        if (map) applyKoreanBasemapLabels(map);
+        mapReadyRef.current = true;
+        applySelectedStationOnMapRef.current();
         void loadOsmRailBackdrop(map!).then(() => {
-          if (map) attachRail(map, true, showConventional);
+          if (map) {
+            attachRail(map, true, showConventional);
+            applySelectedStationOnMapRef.current();
+          }
         });
-        setMapReady(true);
       });
 
       map.on("error", (e) => {
@@ -121,268 +174,95 @@ export function GeographicRailMap() {
     return () => {
       disposed = true;
       ro.disconnect();
+      removeStationActiveMarker(activeMarkerRef);
       map?.remove();
       mapRef.current = null;
       stationHandlersBound.current = false;
-      setMapReady(false);
+      mapReadyRef.current = false;
     };
-  }, [attachRail]);
+  }, [attachRail, showConventional]);
 
   useEffect(() => {
     const map = mapRef.current;
-    if (!map || !mapReady) return;
-    ensureRailLayers(map, focusRouteId, showConventional);
-  }, [focusRouteId, mapReady, showConventional]);
-
-  const toggleMapTheme = () => {
-    const next: MapTheme = mapTheme === "light" ? "dark" : "light";
-    setMapTheme(next);
-    const map = mapRef.current;
-    if (!map || !mapReady) return;
-    map.setStyle(MAP_STYLE_URLS[next]);
-    map.once("style.load", () => attachRail(map, false, showConventional));
-  };
+    if (!map || !mapReadyRef.current) return;
+    ensureRailLayers(map, focusRouteId, showConventional, selectedNodeId);
+    if (!selectedNodeId) {
+      syncStationActiveMarker(map, activeMarkerRef, undefined, nodes);
+    }
+  }, [focusRouteId, showConventional, selectedNodeId, nodes]);
 
   useEffect(() => {
+    if (!themeEffectSkipped.current) {
+      themeEffectSkipped.current = true;
+      return;
+    }
     const map = mapRef.current;
-    if (!map || !mapReady || !selectedNodeId) return;
-    const node = nodes.get(selectedNodeId);
-    if (!node) return;
-    map.easeTo({
-      center: [node.geo.lng, node.geo.lat],
-      zoom: Math.max(map.getZoom(), 9),
-      duration: 400,
+    if (!map || !mapReadyRef.current) return;
+    map.setStyle(MAP_STYLE_URLS[mapTheme]);
+    map.once("style.load", () => {
+      applyKoreanBasemapLabels(map);
+      attachRail(map, false, showConventional);
+      applySelectedStationOnMapRef.current();
     });
-  }, [mapReady, nodes, selectedNodeId]);
+  }, [attachRail, mapTheme, showConventional]);
 
-  const resetView = () => {
+  useEffect(() => {
+    applySelectedStationOnMap();
+  }, [applySelectedStationOnMap, selectedNodeId, stationFocusToken]);
+
+  useEffect(() => {
     const map = mapRef.current;
-    if (!map) return;
+    if (!map || !mapReadyRef.current || resetToken === 0) return;
     map.fitBounds(stationBoundsPadding(), {
       padding: 40,
       maxZoom: 8,
       duration: 500,
     });
-    setSelectedNodeId(null);
-    setFocusRouteId(null);
-  };
-
-  const highSpeedRoutes = railNetwork.routes.filter(
-    (r) => r.serviceTier === "high-speed",
-  );
-  const conventionalCount = railNetwork.routes.filter(
-    (r) => r.serviceTier === "conventional",
-  ).length;
+  }, [resetToken]);
 
   return (
     <div className="absolute inset-0">
       <div
         ref={containerRef}
         className="absolute inset-0 z-0 size-full"
+        data-map-theme={mapTheme}
         aria-label="철도 노선 지도"
       />
 
-      <div className="pointer-events-none absolute inset-0 z-10 flex flex-col">
-        <div className="safe-area-px pointer-events-auto flex flex-col gap-2 p-3 pb-0">
-          <ExpansionProgress />
-          <LineLegend
-            routes={highSpeedRoutes}
-            focusRouteId={focusRouteId}
-            onFocus={setFocusRouteId}
-            showConventional={showConventional}
-            onToggleConventional={() => setShowConventional((v) => !v)}
-            conventionalCount={conventionalCount}
-          />
-        </div>
-
-        <div className="flex-1" />
-
-        <div className="safe-area-px safe-area-pb pointer-events-auto flex flex-col gap-2 p-3">
+      <div className="pointer-events-none absolute inset-0 z-10 flex flex-col justify-end">
+        <div className="safe-area-px safe-area-pb pointer-events-auto p-3 pt-0 md:max-w-md md:pb-4">
           <div
-            className="flex flex-wrap gap-2"
-            role="toolbar"
-            aria-label="지도 도구"
-          >
-            <MapToolButton onClick={resetView} label="전국" />
-            <MapToolButton
-              onClick={toggleMapTheme}
-              label={mapTheme === "light" ? "다크" : "라이트"}
-            />
-            <MapToolButton
-              onClick={() => setShowConventional((v) => !v)}
-              label={showConventional ? "일반선 끔" : "일반선 켬"}
-              active={showConventional}
-            />
-          </div>
-
-          <div
-            className="rounded-2xl border border-zinc-200/80 bg-white/92 px-4 py-3 shadow-lg shadow-zinc-900/8 backdrop-blur-md dark:border-zinc-700/80 dark:bg-zinc-900/92 dark:shadow-black/40"
+            className="rounded-2xl border border-zinc-200/80 bg-white/95 px-4 py-3.5 shadow-lg shadow-zinc-900/8 backdrop-blur-md dark:border-zinc-700/80 dark:bg-zinc-900/95 dark:shadow-black/40"
             aria-live="polite"
           >
             {selectedNode ? (
-              <div className="flex flex-col gap-2">
-                <div className="flex items-start justify-between gap-2">
-                  <p className="text-base font-semibold text-zinc-900 dark:text-zinc-50">
+              <div className="flex flex-col gap-2.5">
+                <div className="flex items-start justify-between gap-3">
+                  <p className="text-lg font-semibold leading-snug text-zinc-900 dark:text-zinc-50">
                     {selectedNode.name}
                   </p>
                   <button
                     type="button"
-                    onClick={() => setSelectedNodeId(null)}
-                    className="shrink-0 rounded-full px-2 py-0.5 text-xs text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-800"
+                    onClick={() => onSelectedNodeIdChange(null)}
+                    className="shrink-0 rounded-full border border-zinc-200/90 bg-zinc-50 px-4 py-2.5 text-sm font-medium text-zinc-700 hover:bg-zinc-100 active:bg-zinc-200 dark:border-zinc-600 dark:bg-zinc-800 dark:text-zinc-200 dark:hover:bg-zinc-700"
                   >
                     닫기
                   </button>
                 </div>
-                <div className="flex flex-wrap gap-1.5">
+                <div className="flex flex-wrap gap-2">
                   {selectedRoutes.map((route) => (
                     <RouteChip key={route.id} route={route} />
                   ))}
                 </div>
               </div>
             ) : (
-              <p className="text-xs leading-relaxed text-zinc-500 dark:text-zinc-400">
-                역·노선을 탭하면 하단 카드에 정보가 표시됩니다. 고속(KTX·SRT)과
-                주요 일반 간선 위주입니다.
+              <p className="text-sm leading-relaxed text-zinc-500 dark:text-zinc-400">
+                지도에서 역을 탭하거나 메뉴에서 검색하세요.
               </p>
             )}
           </div>
         </div>
       </div>
-    </div>
-  );
-}
-
-function MapToolButton({
-  onClick,
-  label,
-  active,
-}: {
-  onClick: () => void;
-  label: string;
-  active?: boolean;
-}) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      className={`rounded-full border px-3 py-2 text-xs font-semibold shadow-md backdrop-blur-sm transition-colors ${
-        active
-          ? "border-blue-600/30 bg-blue-600 text-white"
-          : "border-zinc-200/80 bg-white/90 text-zinc-800 hover:bg-white dark:border-zinc-600/80 dark:bg-zinc-900/90 dark:text-zinc-100"
-      }`}
-    >
-      {label}
-    </button>
-  );
-}
-
-function LineLegend({
-  routes,
-  focusRouteId,
-  onFocus,
-  showConventional,
-  onToggleConventional,
-  conventionalCount,
-}: {
-  routes: RailRoute[];
-  focusRouteId: string | null;
-  onFocus: (id: string | null) => void;
-  showConventional: boolean;
-  onToggleConventional: () => void;
-  conventionalCount: number;
-}) {
-  const korail = routes.filter((r) => r.operator === "korail");
-  const sr = routes.filter((r) => r.operator === "sr");
-
-  return (
-    <div className="rounded-2xl border border-zinc-200/80 bg-white/90 shadow-md shadow-zinc-900/5 backdrop-blur-md dark:border-zinc-700/80 dark:bg-zinc-900/90">
-      <div className="flex gap-2 overflow-x-auto p-2 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-        <LegendGroup
-          label="KORAIL"
-          routes={korail}
-          focusRouteId={focusRouteId}
-          onFocus={onFocus}
-          inline
-        />
-        <span className="w-px shrink-0 self-stretch bg-zinc-200 dark:bg-zinc-700" />
-        <LegendGroup
-          label="SR"
-          routes={sr}
-          focusRouteId={focusRouteId}
-          onFocus={onFocus}
-          inline
-        />
-        <span className="w-px shrink-0 self-stretch bg-zinc-200 dark:bg-zinc-700" />
-        <button
-          type="button"
-          onClick={onToggleConventional}
-          className={`shrink-0 self-center rounded-full border px-2.5 py-1.5 text-[11px] font-semibold ${
-            showConventional
-              ? "border-slate-500 bg-slate-600 text-white"
-              : "border-zinc-200 bg-zinc-50 text-zinc-600 dark:border-zinc-600 dark:bg-zinc-800 dark:text-zinc-300"
-          }`}
-          title={`일반 간선 ${conventionalCount}노선`}
-        >
-          일반 {conventionalCount}
-        </button>
-      </div>
-    </div>
-  );
-}
-
-function LegendGroup({
-  label,
-  routes,
-  focusRouteId,
-  onFocus,
-  inline,
-}: {
-  label: string;
-  routes: RailRoute[];
-  focusRouteId: string | null;
-  onFocus: (id: string | null) => void;
-  inline?: boolean;
-}) {
-  return (
-    <div className={inline ? "flex shrink-0 items-center gap-1.5" : undefined}>
-      <p
-        className={
-          inline
-            ? "shrink-0 pl-1 text-[9px] font-bold uppercase tracking-wide text-zinc-500"
-            : "mb-1 text-[10px] font-semibold uppercase tracking-wider text-zinc-500"
-        }
-      >
-        {label}
-      </p>
-      <ul
-        className={`flex gap-1.5 ${inline ? "flex-nowrap" : "flex-wrap gap-2"}`}
-        aria-label={`${label} 노선 범례`}
-      >
-        {routes.map((route) => {
-          const active = focusRouteId === route.id;
-          return (
-            <li key={route.id} className="shrink-0">
-              <button
-                type="button"
-                onClick={() => onFocus(active ? null : route.id)}
-                className={`flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-left text-[11px] font-semibold transition-colors ${
-                  active
-                    ? "border-transparent text-white shadow-sm"
-                    : "border border-zinc-200/80 bg-white/80 text-zinc-700 hover:bg-white dark:border-zinc-600 dark:bg-zinc-800/80 dark:text-zinc-200"
-                }`}
-                style={active ? { backgroundColor: route.color } : undefined}
-              >
-                <span
-                  className="h-2 w-2 shrink-0 rounded-full"
-                  style={{ backgroundColor: route.color }}
-                  aria-hidden
-                />
-                {route.shortName}
-              </button>
-            </li>
-          );
-        })}
-      </ul>
     </div>
   );
 }
@@ -394,7 +274,7 @@ function RouteChip({ route }: { route: RailRoute }) {
   };
   return (
     <span
-      className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium text-white"
+      className="inline-flex min-h-9 items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-medium text-white"
       style={{ backgroundColor: route.color }}
     >
       {operatorLabel[route.operator]} {route.shortName}

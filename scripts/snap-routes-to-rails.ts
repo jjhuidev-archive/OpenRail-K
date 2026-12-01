@@ -1,0 +1,116 @@
+/**
+ * 철도중심선/OSM 백드롭 그래프 위에서 PDF·데이터 노선(pathIds)을 스냅
+ * → src/data/routes/snapped-paths.json
+ */
+import { readFileSync, writeFileSync, existsSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import type { FeatureCollection, LineString } from "geojson";
+import { highSpeedRoutes } from "../src/data/routes/high-speed";
+import { conventionalLineRoutes } from "../src/data/routes/conventional-lines";
+import { phase4Routes } from "../src/data/routes/phase4-routes";
+import { phase5Routes } from "../src/data/routes/phase5-routes";
+import { phase7Routes } from "../src/data/routes/phase7-routes";
+import { phase8Map2026Routes } from "../src/data/routes/phase8-map2026-routes";
+import { phase9StubRoutes } from "../src/data/routes/phase9-stub-routes";
+import { plannedRoutes } from "../src/data/routes/planned-routes";
+import { allStations } from "../src/data/stations";
+import { viaCatalog } from "../src/data/via-catalog";
+import { densifyPath } from "./lib/geo.mjs";
+import { buildRailGraph, pathAlongRails } from "./lib/rail-graph.mjs";
+
+const __dirname = dirname(fileURLToPath(import.meta.url));
+const CENTERLINE = join(__dirname, "../public/data/korea-rail-centerline.geojson");
+const OSM = join(__dirname, "../public/data/korea-rail-backdrop.geojson");
+const OUT = join(__dirname, "../src/data/routes/snapped-paths.json");
+
+const stationById = new Map(allStations.map((s) => [s.id, s]));
+
+function resolveCoord(id: string): [number, number] | null {
+  const station = stationById.get(id);
+  if (station) return [station.geo.lng, station.geo.lat];
+  const via = viaCatalog[id];
+  if (via) return [via.geo.lng, via.geo.lat];
+  return null;
+}
+
+function loadRails(): FeatureCollection<LineString> {
+  const paths = [
+    { path: CENTERLINE, label: "vworld centerline" },
+    { path: OSM, label: "osm" },
+  ];
+  const features: FeatureCollection<LineString>["features"] = [];
+  for (const { path, label } of paths) {
+    if (!existsSync(path)) continue;
+    const raw = JSON.parse(readFileSync(path, "utf8")) as FeatureCollection;
+    const count = raw.features?.length ?? 0;
+    if (!count) continue;
+    console.log(`Rails: ${label} (${count} features)`);
+    for (const f of raw.features) {
+      if (
+        f.geometry?.type === "LineString" ||
+        f.geometry?.type === "MultiLineString"
+      ) {
+        features.push(f as FeatureCollection<LineString>["features"][number]);
+      }
+    }
+  }
+  return { type: "FeatureCollection", features };
+}
+
+function main() {
+  const collection = loadRails();
+  if (collection.features.length < 10) {
+    console.error(
+      "Not enough rail geometry. Run:\n  npm run fetch:osm-rails\n  or add VWorld SHP → npm run ingest:vworld-rails",
+    );
+    process.exit(1);
+  }
+
+  const graph = buildRailGraph(collection);
+  console.log(
+    `Graph: ${graph.nodes.size} nodes, ${graph.edges.length} edges`,
+  );
+
+  const output: Record<string, [number, number][]> = {};
+  let ok = 0;
+  let fallback = 0;
+
+  const routesForSnap = [
+    ...highSpeedRoutes,
+    ...conventionalLineRoutes,
+    ...phase4Routes,
+    ...phase5Routes,
+    ...phase7Routes,
+    ...phase8Map2026Routes,
+    ...phase9StubRoutes,
+    ...plannedRoutes,
+  ];
+
+  for (const route of routesForSnap) {
+    const sequence = route.pathIds ?? route.nodeIds;
+    const waypoints = sequence
+      .map((id) => resolveCoord(id))
+      .filter((c): c is [number, number] => c != null);
+    if (waypoints.length < 2) continue;
+
+    let coords = pathAlongRails(graph, waypoints, {
+      snapRadii: [6, 12, 22, 40, 70, 100, 150],
+      steinerStepKm: 2.5,
+    });
+    if (coords.length < 2) {
+      coords = densifyPath(waypoints, 10);
+      fallback++;
+    } else {
+      ok++;
+    }
+    output[route.id] = coords;
+  }
+
+  writeFileSync(OUT, JSON.stringify(output, null, 2));
+  console.log(
+    `Wrote ${Object.keys(output).length} routes (${ok} snapped, ${fallback} fallback) → ${OUT}`,
+  );
+}
+
+main();

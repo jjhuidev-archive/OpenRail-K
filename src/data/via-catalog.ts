@@ -20,6 +20,18 @@ export const viaCatalog: Record<string, Omit<MapNode, "kind"> & { kind: "via" }>
     geo: { lat: 35.92, lng: 128.72 },
     kind: "via",
   },
+  "via-seohae-hongseong": {
+    id: "via-seohae-hongseong",
+    name: "서해 연안",
+    geo: { lat: 36.66, lng: 126.7 },
+    kind: "via",
+  },
+  "via-donghae-busan-coast": {
+    id: "via-donghae-busan-coast",
+    name: "해운대 연안",
+    geo: { lat: 35.21, lng: 129.28 },
+    kind: "via",
+  },
   "via-coast-pohang": {
     id: "via-coast-pohang",
     name: "동해안",
@@ -30,6 +42,18 @@ export const viaCatalog: Record<string, Omit<MapNode, "kind"> & { kind: "via" }>
     id: "via-honam-plateau",
     name: "호남 고원",
     geo: { lat: 35.55, lng: 127.05 },
+    kind: "via",
+  },
+  "via-gangneung-jejin": {
+    id: "via-gangneung-jejin",
+    name: "고성 해안",
+    geo: { lat: 38.05, lng: 128.62 },
+    kind: "via",
+  },
+  "via-chuncheon-sokcho": {
+    id: "via-chuncheon-sokcho",
+    name: "강원 동해",
+    geo: { lat: 38.1, lng: 128.45 },
     kind: "via",
   },
 };

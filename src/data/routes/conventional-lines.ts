@@ -71,12 +71,6 @@ export const conventionalLineRoutes = [
     "gapyeong",
     "chuncheon",
   ]),
-  conventionalRoute("conv-gyeongwon", "경원선", "경원", [
-    "yongsan",
-    "suwon",
-    "cheonan",
-    "pyeongtaek-jije",
-  ]),
   conventionalRoute("conv-jungang", "중앙선", "중앙", [
     "cheongnyangni",
     "wonju",
@@ -111,28 +105,12 @@ export const conventionalLineRoutes = [
     "suncheon",
     "yeosu",
   ]),
-  conventionalRoute("conv-gyeongbuk", "경북선", "경북", [
-    "gyeongju",
-    "yeongju",
-    "dongdaegu",
-  ]),
   conventionalRoute("conv-gyeongjeon", "경전선", "경전", [
     "dongdaegu",
     "masan",
     "jinju",
     "suncheon",
     "yeosu",
-  ]),
-  conventionalRoute("conv-samcheok", "삼척선", "삼척", [
-    "dongdaegu",
-    "pohang",
-    "samcheok",
-  ]),
-  conventionalRoute("conv-janghang", "장항선", "장항", [
-    "daejeon",
-    "jochiwon",
-    "hongseong",
-    "daecheon",
   ]),
   conventionalRoute("conv-bundang", "분당선", "분당", [
     "wangsimni",

@@ -1,0 +1,1 @@
+{"type":"FeatureCollection","features":[],"meta":{"note":"Run npm run ingest:vworld-rails after placing SHP zips in data/raw/vworld-centerline/"}}

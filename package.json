@@ -8,9 +8,16 @@
     "start": "next start",
     "lint": "eslint",
     "fetch:osm-rails": "node scripts/fetch-osm-rails.mjs",
+    "ingest:vworld-rails": "node scripts/ingest-vworld-centerline.mjs",
+    "snap:routes": "tsx scripts/snap-routes-to-rails.ts",
+    "build:rails": "node scripts/ingest-vworld-centerline.mjs && node scripts/fetch-osm-rails.mjs && tsx scripts/snap-routes-to-rails.ts",
     "postinstall": "cp node_modules/maplibre-gl/dist/maplibre-gl-worker.mjs public/maplibre-gl-worker.mjs 2>/dev/null || true && node scripts/build-backdrop.mjs",
     "build:backdrop": "node scripts/build-backdrop.mjs && node scripts/fetch-osm-rails.mjs",
-    "validate:network": "tsx scripts/validate-network.ts"
+    "validate:network": "tsx scripts/validate-network.ts",
+    "ingest:osm-stations": "node scripts/ingest-osm-korail-stations.mjs",
+    "ingest:osm-stations:retry-failed": "node scripts/ingest-osm-korail-stations.mjs --force=gangwon-nw,gangwon-ne",
+    "build:phase7": "node scripts/ingest-osm-korail-stations.mjs && tsx scripts/build-phase7-route-nodes.ts && tsx scripts/snap-routes-to-rails.ts",
+    "build:network": "npm run build:phase7 && npm run validate:network"
   },
   "dependencies": {
     "maplibre-gl": "^6.20.0",
@@ -24,8 +31,11 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "adm-zip": "^0.6.1",
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
+    "proj4": "^2.23.0",
+    "shapefile": "^0.6.6",
     "tailwindcss": "4.3.3",
     "tsx": "^4.23.15",
     "typescript": "^5"

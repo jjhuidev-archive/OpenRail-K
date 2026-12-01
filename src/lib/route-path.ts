@@ -1,5 +1,12 @@
+import snappedPaths from "@/data/routes/snapped-paths.json";
+import { railNetwork } from "@/data/network";
 import { viaCatalog } from "@/data/via-catalog";
 import type { MapNode, RailRoute } from "@/types/rail";
+
+const snappedByRouteId = snappedPaths as unknown as Record<
+  string,
+  [number, number][]
+>;
 
 const EARTH_RADIUS_KM = 6371;
 
@@ -64,6 +71,9 @@ export function buildRoutePath(
   route: RailRoute,
   nodes: Map<string, MapNode>,
 ): [number, number][] {
+  const snapped = snappedByRouteId[route.id];
+  if (snapped && snapped.length >= 2) return snapped;
+
   if (route.pathLngLats && route.pathLngLats.length >= 2) {
     return densifyPath(route.pathLngLats, 8);
   }
@@ -76,4 +86,120 @@ export function buildRoutePath(
   if (coords.length < 2) return [];
 
   return densifyPath(coords, 12);
+}
+
+function closestPointOnSegment(
+  p: [number, number],
+  a: [number, number],
+  b: [number, number],
+): { point: [number, number]; distKm: number; t: number } {
+  const [px, py] = p;
+  const [ax, ay] = a;
+  const [bx, by] = b;
+  const dx = bx - ax;
+  const dy = by - ay;
+  const len2 = dx * dx + dy * dy;
+  let t = len2 === 0 ? 0 : ((px - ax) * dx + (py - ay) * dy) / len2;
+  t = Math.max(0, Math.min(1, t));
+  const point: [number, number] = [ax + t * dx, ay + t * dy];
+  return { point, distKm: haversineKm(p, point), t };
+}
+
+function closestPointOnPolyline(
+  stationCoord: [number, number],
+  polyline: [number, number][],
+): { point: [number, number]; distKm: number } | null {
+  if (polyline.length < 2) return null;
+
+  let bestPoint: [number, number] = polyline[0];
+  let bestDist = Infinity;
+
+  for (let i = 0; i < polyline.length - 1; i++) {
+    const { point, distKm } = closestPointOnSegment(
+      stationCoord,
+      polyline[i],
+      polyline[i + 1],
+    );
+    if (distKm < bestDist) {
+      bestDist = distKm;
+      bestPoint = point;
+    }
+  }
+
+  return { point: bestPoint, distKm: bestDist };
+}
+
+/** 노선에 미등록 OSM 역 — 이 거리 안의 선로에만 스냅 */
+const MAX_ORPHAN_SNAP_KM = 1.25;
+
+const routePathMemo = new WeakMap<RailRoute, [number, number][]>();
+const stationLngLatCache = new Map<string, [number, number]>();
+let allRoutePathsForSnap: [number, number][][] | null = null;
+
+function displayRoutePath(
+  route: RailRoute,
+  nodes: Map<string, MapNode>,
+): [number, number][] {
+  const cached = routePathMemo.get(route);
+  if (cached) return cached;
+  const built = buildRoutePath(route, nodes);
+  routePathMemo.set(route, built);
+  return built;
+}
+
+function everyRoutePath(nodes: Map<string, MapNode>): [number, number][][] {
+  if (!allRoutePathsForSnap) {
+    allRoutePathsForSnap = railNetwork.routes.map((r) =>
+      displayRoutePath(r, nodes),
+    );
+  }
+  return allRoutePathsForSnap;
+}
+
+/** 지도에 그리는 노선 형상과 동일한 폴리라인 위 표시 좌표 */
+export function stationDisplayLngLat(
+  nodeId: string,
+  nodes: Map<string, MapNode>,
+): [number, number] | null {
+  const hit = stationLngLatCache.get(nodeId);
+  if (hit) return hit;
+
+  const station = nodes.get(nodeId);
+  if (!station) return null;
+
+  const raw: [number, number] = [station.geo.lng, station.geo.lat];
+  const owningRoutes = railNetwork.routes.filter((r) =>
+    r.nodeIds.includes(nodeId),
+  );
+
+  let out: [number, number];
+
+  if (owningRoutes.length > 0) {
+    let bestPoint: [number, number] | null = null;
+    let bestDist = Infinity;
+
+    for (const route of owningRoutes) {
+      const snap = closestPointOnPolyline(raw, displayRoutePath(route, nodes));
+      if (!snap || snap.distKm >= bestDist) continue;
+      bestDist = snap.distKm;
+      bestPoint = snap.point;
+    }
+
+    out = bestPoint ?? raw;
+  } else {
+    let bestPoint: [number, number] | null = null;
+    let bestDist = MAX_ORPHAN_SNAP_KM;
+
+    for (const polyline of everyRoutePath(nodes)) {
+      const snap = closestPointOnPolyline(raw, polyline);
+      if (!snap || snap.distKm >= bestDist) continue;
+      bestDist = snap.distKm;
+      bestPoint = snap.point;
+    }
+
+    out = bestPoint ?? raw;
+  }
+
+  stationLngLatCache.set(nodeId, out);
+  return out;
 }

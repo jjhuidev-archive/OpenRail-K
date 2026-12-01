@@ -1,0 +1,5287 @@
+{
+  "version": 1,
+  "fetchedAt": "2026-12-01T15:12:32.703Z",
+  "regionsDone": [
+    "capital",
+    "chungcheong-w",
+    "chungcheong-e",
+    "honam-w",
+    "honam-e",
+    "yeongnam-w",
+    "yeongnam-e",
+    "gangwon-s",
+    "gangwon-nw",
+    "gangwon-ne"
+  ],
+  "stations": [
+    {
+      "id": "가남",
+      "name": "가남",
+      "geo": {
+        "lat": 37.1974167,
+        "lng": 127.5354382
+      },
+      "kind": "major",
+      "osmId": 9008200149,
+      "region": "chungcheong-e"
+    },
+    {
+      "id": "가남-2",
+      "name": "가남",
+      "geo": {
+        "lat": 37.1974424,
+        "lng": 127.5355398
+      },
+      "kind": "major",
+      "osmId": 11164922958,
+      "region": "chungcheong-e"
+    },
+    {
+      "id": "가남-3",
+      "name": "가남",
+      "geo": {
+        "lat": 37.1973618,
+        "lng": 127.5354122
+      },
+      "kind": "major",
+      "osmId": 11164922959,
+      "region": "chungcheong-e"
+    },
+    {
+      "id": "가좌",
+      "name": "가좌",
+      "geo": {
+        "lat": 37.5688469,
+        "lng": 126.9141529
+      },
+      "kind": "stop",
+      "osmId": 5893030243,
+      "region": "capital"
+    },
+    {
+      "id": "가좌-2",
+      "name": "가좌",
+      "geo": {
+        "lat": 37.5690239,
+        "lng": 126.9142785
+      },
+      "kind": "stop",
+      "osmId": 5893030244,
+      "region": "capital"
+    },
+    {
+      "id": "가좌-3",
+      "name": "가좌",
+      "geo": {
+        "lat": 37.5682788,
+        "lng": 126.9155556
+      },
+      "kind": "stop",
+      "osmId": 5893030245,
+      "region": "capital"
+    },
+    {
+      "id": "가좌-4",
+      "name": "가좌",
+      "geo": {
+        "lat": 37.5684698,
+        "lng": 126.9157317
+      },
+      "kind": "stop",
+      "osmId": 5893030246,
+      "region": "capital"
+    },
+    {
+      "id": "가평",
+      "name": "가평",
+      "geo": {
+        "lat": 37.8145183,
+        "lng": 127.5107625
+      },
+      "kind": "stop",
+      "osmId": 5881583288,
+      "region": "capital"
+    },
+    {
+      "id": "각계",
+      "name": "각계",
+      "geo": {
+        "lat": 36.2081587,
+        "lng": 127.7254469
+      },
+      "kind": "stop",
+      "osmId": 9129173192,
+      "region": "chungcheong-e"
+    },
+    {
+      "id": "갈매",
+      "name": "갈매",
+      "geo": {
+        "lat": 37.6339464,
+        "lng": 127.1147293
+      },
+      "kind": "stop",
+      "osmId": 5884250499,
+      "region": "capital"
+    },
+    {
+      "id": "감곡장호원",
+      "name": "감곡장호원",
+      "geo": {
+        "lat": 37.1270431,
+        "lng": 127.6356198
+      },
+      "kind": "stop",
+      "osmId": 9104562711,
+      "region": "chungcheong-e"
+    },
+    {
+      "id": "강경",
+      "name": "강경",
+      "geo": {
+        "lat": 36.1548371,
+        "lng": 127.0172715
+      },
+      "kind": "stop",
+      "osmId": 368636794,
+      "region": "chungcheong-w"
+    },
+    {
+      "id": "강구",
+      "name": "강구",
+      "geo": {
+        "lat": 36.3522445,
+        "lng": 129.372231
+      },
+      "kind": "major",
+      "osmId": 5487467976,
+      "region": "yeongnam-e"
+    },
+    {
+      "id": "강매",
+      "name": "강매",
+      "geo": {
+        "lat": 37.6122869,
+        "lng": 126.8445278
+      },
+      "kind": "stop",
+      "osmId": 5448526340,
+      "region": "capital"
+    },
+    {
+      "id": "강매-2",
+      "name": "강매",
+      "geo": {
+        "lat": 37.6122519,
+        "lng": 126.8442808
+      },
+      "kind": "stop",
+      "osmId": 5891334867,
+      "region": "capital"
+    },
+    {
+      "id": "강매-3",
+      "name": "강매",
+      "geo": {
+        "lat": 37.6123127,
+        "lng": 126.8447142
+      },
+      "kind": "stop",
+      "osmId": 5891334868,
+      "region": "capital"
+    },
+    {
+      "id": "강매-4",
+      "name": "강매",
+      "geo": {
+        "lat": 37.6124295,
+        "lng": 126.8446915
+      },
+      "kind": "stop",
+      "osmId": 5893288217,
+      "region": "capital"
+    },
+    {
+      "id": "강매-5",
+      "name": "강매",
+      "geo": {
+        "lat": 37.6121383,
+        "lng": 126.8442848
+      },
+      "kind": "stop",
+      "osmId": 5893288218,
+      "region": "capital"
+    },
+    {
+      "id": "강진",
+      "name": "강진",
+      "geo": {
+        "lat": 34.6283879,
+        "lng": 126.7722931
+      },
+      "kind": "stop",
+      "osmId": 9021551362,
+      "region": "honam-w"
+    },
+    {
+      "id": "강촌",
+      "name": "강촌",
+      "geo": {
+        "lat": 37.8057137,
+        "lng": 127.6341294
+      },
+      "kind": "stop",
+      "osmId": 2783311708,
+      "region": "gangwon-s"
+    },
+    {
+      "id": "개운포",
+      "name": "개운포",
+      "geo": {
+        "lat": 35.5078991,
+        "lng": 129.3211169
+      },
+      "kind": "stop",
+      "osmId": 7660226015,
+      "region": "yeongnam-e"
+    },
+    {
+      "id": "개운포-2",
+      "name": "개운포",
+      "geo": {
+        "lat": 35.508222,
+        "lng": 129.3219351
+      },
+      "kind": "stop",
+      "osmId": 9375902246,
+      "region": "yeongnam-e"
+    },
+    {
+      "id": "개운포-3",
+      "name": "개운포",
+      "geo": {
+        "lat": 35.5075848,
+        "lng": 129.3204023
+      },
+      "kind": "stop",
+      "osmId": 9375902249,
+      "region": "yeongnam-e"
+    },
+    {
+      "id": "검암",
+      "name": "검암",
+      "geo": {
+        "lat": 37.5691799,
+        "lng": 126.6737138
+      },
+      "kind": "stop",
+      "osmId": 5919544721,
+      "region": "capital"
+    },
+    {
+      "id": "경기광주",
+      "name": "경기광주",
+      "geo": {
+        "lat": 37.3989035,
+        "lng": 127.2532824
+      },
+      "kind": "stop",
+      "osmId": 5927814417,
+      "region": "capital"
+    },
+    {
+      "id": "경마공원",
+      "name": "경마공원",
+      "geo": {
+        "lat": 37.4438286,
+        "lng": 127.007913
+      },
+      "kind": "stop",
+      "osmId": 6035746726,
+      "region": "capital"
+    },
+    {
+      "id": "경산",
+      "name": "경산",
+      "geo": {
+        "lat": 35.8193147,
+        "lng": 128.7275474
+      },
+      "kind": "stop",
+      "osmId": 366677068,
+      "region": "yeongnam-e"
+    },
+    {
+      "id": "경주",
+      "name": "경주",
+      "geo": {
+        "lat": 35.7982689,
+        "lng": 129.1389632
+      },
+      "kind": "stop",
+      "osmId": 4092335459,
+      "region": "yeongnam-e"
+    },
+    {
+      "id": "계룡",
+      "name": "계룡",
+      "geo": {
+        "lat": 36.2724063,
+        "lng": 127.2665313
+      },
+      "kind": "stop",
+      "osmId": 368637794,
+      "region": "chungcheong-w"
+    },
+    {
+      "id": "계양",
+      "name": "계양",
+      "geo": {
+        "lat": 37.571767,
+        "lng": 126.736311
+      },
+      "kind": "stop",
+      "osmId": 3152004118,
+      "region": "capital"
+    },
+    {
+      "id": "계양-2",
+      "name": "계양",
+      "geo": {
+        "lat": 37.5717523,
+        "lng": 126.7363501
+      },
+      "kind": "stop",
+      "osmId": 5204025131,
+      "region": "capital"
+    },
+    {
+      "id": "계양-3",
+      "name": "계양",
+      "geo": {
+        "lat": 37.5717906,
+        "lng": 126.7363487
+      },
+      "kind": "stop",
+      "osmId": 5204025132,
+      "region": "capital"
+    },
+    {
+      "id": "고색",
+      "name": "고색",
+      "geo": {
+        "lat": 37.2500046,
+        "lng": 126.9812687
+      },
+      "kind": "stop",
+      "osmId": 7872228249,
+      "region": "capital"
+    },
+    {
+      "id": "곡산",
+      "name": "곡산",
+      "geo": {
+        "lat": 37.645746,
+        "lng": 126.8018102
+      },
+      "kind": "stop",
+      "osmId": 2090733292,
+      "region": "capital"
+    },
+    {
+      "id": "곡산-2",
+      "name": "곡산",
+      "geo": {
+        "lat": 37.6463771,
+        "lng": 126.8014149
+      },
+      "kind": "stop",
+      "osmId": 5891336948,
+      "region": "capital"
+    },
+    {
+      "id": "곡산-3",
+      "name": "곡산",
+      "geo": {
+        "lat": 37.6451532,
+        "lng": 126.8021797
+      },
+      "kind": "stop",
+      "osmId": 5891336949,
+      "region": "capital"
+    },
+    {
+      "id": "곤지암",
+      "name": "곤지암",
+      "geo": {
+        "lat": 37.3505063,
+        "lng": 127.346279
+      },
+      "kind": "stop",
+      "osmId": 5927814385,
+      "region": "capital"
+    },
+    {
+      "id": "공전",
+      "name": "공전",
+      "geo": {
+        "lat": 37.1013985,
+        "lng": 128.0779138
+      },
+      "kind": "stop",
+      "osmId": 3470563715,
+      "region": "gangwon-s"
+    },
+    {
+      "id": "공주",
+      "name": "공주",
+      "geo": {
+        "lat": 36.3322371,
+        "lng": 127.0966368
+      },
+      "kind": "stop",
+      "osmId": 7839145036,
+      "region": "chungcheong-w"
+    },
+    {
+      "id": "공주-2",
+      "name": "공주",
+      "geo": {
+        "lat": 36.3308676,
+        "lng": 127.0961924
+      },
+      "kind": "stop",
+      "osmId": 7839145039,
+      "region": "chungcheong-w"
+    },
+    {
+      "id": "공주-3",
+      "name": "공주",
+      "geo": {
+        "lat": 36.3339675,
+        "lng": 127.0972787
+      },
+      "kind": "stop",
+      "osmId": 7839145040,
+      "region": "chungcheong-w"
+    },
+    {
+      "id": "과천",
+      "name": "과천",
+      "geo": {
+        "lat": 37.4330278,
+        "lng": 126.9968428
+      },
+      "kind": "stop",
+      "osmId": 6035746736,
+      "region": "capital"
+    },
+    {
+      "id": "광명",
+      "name": "광명",
+      "geo": {
+        "lat": 37.4147858,
+        "lng": 126.8839853
+      },
+      "kind": "stop",
+      "osmId": 5773411573,
+      "region": "capital"
+    },
+    {
+      "id": "광명-2",
+      "name": "광명",
+      "geo": {
+        "lat": 37.4175854,
+        "lng": 126.8852968
+      },
+      "kind": "stop",
+      "osmId": 5773411576,
+      "region": "capital"
+    },
+    {
+      "id": "광양",
+      "name": "광양",
+      "geo": {
+        "lat": 34.9561451,
+        "lng": 127.587824
+      },
+      "kind": "stop",
+      "osmId": 12783799735,
+      "region": "yeongnam-w"
+    },
+    {
+      "id": "광주",
+      "name": "광주",
+      "geo": {
+        "lat": 35.1656127,
+        "lng": 126.9095492
+      },
+      "kind": "terminal",
+      "osmId": 7769360324,
+      "region": "honam-w"
+    },
+    {
+      "id": "광주-2",
+      "name": "광주",
+      "geo": {
+        "lat": 35.1653215,
+        "lng": 126.9093193
+      },
+      "kind": "terminal",
+      "osmId": 7769360347,
+      "region": "honam-w"
+    },
+    {
+      "id": "광주송정",
+      "name": "광주송정",
+      "geo": {
+        "lat": 35.1364208,
+        "lng": 126.7890274
+      },
+      "kind": "terminal",
+      "osmId": 6003905608,
+      "region": "honam-w"
+    },
+    {
+      "id": "광주송정-2",
+      "name": "광주송정",
+      "geo": {
+        "lat": 35.1389812,
+        "lng": 126.7914
+      },
+      "kind": "terminal",
+      "osmId": 7769360287,
+      "region": "honam-w"
+    },
+    {
+      "id": "광주송정-3",
+      "name": "광주송정",
+      "geo": {
+        "lat": 35.1377072,
+        "lng": 126.7901098
+      },
+      "kind": "terminal",
+      "osmId": 7769360289,
+      "region": "honam-w"
+    },
+    {
+      "id": "광주송정-4",
+      "name": "광주송정",
+      "geo": {
+        "lat": 35.1363718,
+        "lng": 126.7891617
+      },
+      "kind": "terminal",
+      "osmId": 8193721179,
+      "region": "honam-w"
+    },
+    {
+      "id": "광주송정-5",
+      "name": "광주송정",
+      "geo": {
+        "lat": 35.1362988,
+        "lng": 126.7893978
+      },
+      "kind": "terminal",
+      "osmId": 8193721183,
+      "region": "honam-w"
+    },
+    {
+      "id": "광주송정-6",
+      "name": "광주송정",
+      "geo": {
+        "lat": 35.1393712,
+        "lng": 126.7907351
+      },
+      "kind": "terminal",
+      "osmId": 13077553467,
+      "region": "honam-w"
+    },
+    {
+      "id": "구로",
+      "name": "구로",
+      "geo": {
+        "lat": 37.5043142,
+        "lng": 126.8830722
+      },
+      "kind": "major",
+      "osmId": 3426723655,
+      "region": "capital"
+    },
+    {
+      "id": "구로-2",
+      "name": "구로",
+      "geo": {
+        "lat": 37.5024592,
+        "lng": 126.881665
+      },
+      "kind": "major",
+      "osmId": 5896638399,
+      "region": "capital"
+    },
+    {
+      "id": "구로-3",
+      "name": "구로",
+      "geo": {
+        "lat": 37.5040121,
+        "lng": 126.8831912
+      },
+      "kind": "major",
+      "osmId": 5896638401,
+      "region": "capital"
+    },
+    {
+      "id": "구로-4",
+      "name": "구로",
+      "geo": {
+        "lat": 37.5026738,
+        "lng": 126.88145
+      },
+      "kind": "major",
+      "osmId": 5896638403,
+      "region": "capital"
+    },
+    {
+      "id": "구로-5",
+      "name": "구로",
+      "geo": {
+        "lat": 37.5027049,
+        "lng": 126.881417
+      },
+      "kind": "major",
+      "osmId": 5896638404,
+      "region": "capital"
+    },
+    {
+      "id": "구로-6",
+      "name": "구로",
+      "geo": {
+        "lat": 37.5042968,
+        "lng": 126.8831312
+      },
+      "kind": "major",
+      "osmId": 5896638405,
+      "region": "capital"
+    },
+    {
+      "id": "구로-7",
+      "name": "구로",
+      "geo": {
+        "lat": 37.5032555,
+        "lng": 126.8824805
+      },
+      "kind": "major",
+      "osmId": 7221579202,
+      "region": "capital"
+    },
+    {
+      "id": "구룡",
+      "name": "구룡",
+      "geo": {
+        "lat": 37.4869099,
+        "lng": 127.059455
+      },
+      "kind": "major",
+      "osmId": 1906684759,
+      "region": "capital"
+    },
+    {
+      "id": "구룡-2",
+      "name": "구룡",
+      "geo": {
+        "lat": 37.486949,
+        "lng": 127.0594678
+      },
+      "kind": "major",
+      "osmId": 6312484721,
+      "region": "capital"
+    },
+    {
+      "id": "구리",
+      "name": "구리",
+      "geo": {
+        "lat": 37.6032517,
+        "lng": 127.1433747
+      },
+      "kind": "major",
+      "osmId": 355173646,
+      "region": "capital"
+    },
+    {
+      "id": "구리-2",
+      "name": "구리",
+      "geo": {
+        "lat": 37.6029798,
+        "lng": 127.1424323
+      },
+      "kind": "major",
+      "osmId": 5890637458,
+      "region": "capital"
+    },
+    {
+      "id": "구리-3",
+      "name": "구리",
+      "geo": {
+        "lat": 37.6035577,
+        "lng": 127.144358
+      },
+      "kind": "major",
+      "osmId": 5890637459,
+      "region": "capital"
+    },
+    {
+      "id": "구성",
+      "name": "구성",
+      "geo": {
+        "lat": 37.299009,
+        "lng": 127.1057537
+      },
+      "kind": "major",
+      "osmId": 1914727295,
+      "region": "capital"
+    },
+    {
+      "id": "구성-2",
+      "name": "구성",
+      "geo": {
+        "lat": 37.2990209,
+        "lng": 127.1057172
+      },
+      "kind": "major",
+      "osmId": 7287965130,
+      "region": "capital"
+    },
+    {
+      "id": "구성-3",
+      "name": "구성",
+      "geo": {
+        "lat": 37.2990235,
+        "lng": 127.1057833
+      },
+      "kind": "major",
+      "osmId": 7287965131,
+      "region": "capital"
+    },
+    {
+      "id": "국수",
+      "name": "국수",
+      "geo": {
+        "lat": 37.5161724,
+        "lng": 127.3993318
+      },
+      "kind": "stop",
+      "osmId": 5889529448,
+      "region": "capital"
+    },
+    {
+      "id": "군북",
+      "name": "군북",
+      "geo": {
+        "lat": 35.2521048,
+        "lng": 128.3520264
+      },
+      "kind": "major",
+      "osmId": 4691563267,
+      "region": "yeongnam-w"
+    },
+    {
+      "id": "군산",
+      "name": "군산",
+      "geo": {
+        "lat": 35.9993608,
+        "lng": 126.7602959
+      },
+      "kind": "stop",
+      "osmId": 368636646,
+      "region": "honam-e"
+    },
+    {
+      "id": "군위",
+      "name": "군위",
+      "geo": {
+        "lat": 36.1609561,
+        "lng": 128.7457167
+      },
+      "kind": "stop",
+      "osmId": 11953618205,
+      "region": "yeongnam-e"
+    },
+    {
+      "id": "굴봉산",
+      "name": "굴봉산",
+      "geo": {
+        "lat": 37.8319287,
+        "lng": 127.5571369
+      },
+      "kind": "stop",
+      "osmId": 5881583344,
+      "region": "gangwon-s"
+    },
+    {
+      "id": "극락강",
+      "name": "극락강",
+      "geo": {
+        "lat": 35.1762352,
+        "lng": 126.830758
+      },
+      "kind": "stop",
+      "osmId": 5592338378,
+      "region": "honam-w"
+    },
+    {
+      "id": "극락강-2",
+      "name": "극락강",
+      "geo": {
+        "lat": 35.1761684,
+        "lng": 126.830822
+      },
+      "kind": "stop",
+      "osmId": 7769360302,
+      "region": "honam-w"
+    },
+    {
+      "id": "극락강-3",
+      "name": "극락강",
+      "geo": {
+        "lat": 35.1759932,
+        "lng": 126.8300353
+      },
+      "kind": "stop",
+      "osmId": 9513182410,
+      "region": "honam-w"
+    },
+    {
+      "id": "금강",
+      "name": "금강",
+      "geo": {
+        "lat": 35.8624915,
+        "lng": 128.7373933
+      },
+      "kind": "stop",
+      "osmId": 1880695888,
+      "region": "yeongnam-e"
+    },
+    {
+      "id": "금곡",
+      "name": "금곡",
+      "geo": {
+        "lat": 37.637287,
+        "lng": 127.2074445
+      },
+      "kind": "stop",
+      "osmId": 5881815128,
+      "region": "capital"
+    },
+    {
+      "id": "금릉",
+      "name": "금릉",
+      "geo": {
+        "lat": 37.7518897,
+        "lng": 126.7650266
+      },
+      "kind": "stop",
+      "osmId": 4045715667,
+      "region": "capital"
+    },
+    {
+      "id": "금릉-2",
+      "name": "금릉",
+      "geo": {
+        "lat": 37.7506152,
+        "lng": 126.7657991
+      },
+      "kind": "stop",
+      "osmId": 4045715670,
+      "region": "capital"
+    },
+    {
+      "id": "금릉-3",
+      "name": "금릉",
+      "geo": {
+        "lat": 37.7513781,
+        "lng": 126.765343
+      },
+      "kind": "stop",
+      "osmId": 5803833316,
+      "region": "capital"
+    },
+    {
+      "id": "금정",
+      "name": "금정",
+      "geo": {
+        "lat": 37.3723477,
+        "lng": 126.9437155
+      },
+      "kind": "stop",
+      "osmId": 5896399335,
+      "region": "capital"
+    },
+    {
+      "id": "금정-2",
+      "name": "금정",
+      "geo": {
+        "lat": 37.3731144,
+        "lng": 126.9429352
+      },
+      "kind": "stop",
+      "osmId": 5896399337,
+      "region": "capital"
+    },
+    {
+      "id": "금정-3",
+      "name": "금정",
+      "geo": {
+        "lat": 37.3715851,
+        "lng": 126.9439463
+      },
+      "kind": "stop",
+      "osmId": 10795263940,
+      "region": "capital"
+    },
+    {
+      "id": "금천구청",
+      "name": "금천구청",
+      "geo": {
+        "lat": 37.4564313,
+        "lng": 126.8936209
+      },
+      "kind": "major",
+      "osmId": 3210975141,
+      "region": "capital"
+    },
+    {
+      "id": "금촌",
+      "name": "금촌",
+      "geo": {
+        "lat": 37.7662332,
+        "lng": 126.7745788
+      },
+      "kind": "stop",
+      "osmId": 5442165368,
+      "region": "capital"
+    },
+    {
+      "id": "금촌-2",
+      "name": "금촌",
+      "geo": {
+        "lat": 37.765834,
+        "lng": 126.7737312
+      },
+      "kind": "stop",
+      "osmId": 5890815211,
+      "region": "capital"
+    },
+    {
+      "id": "금촌-3",
+      "name": "금촌",
+      "geo": {
+        "lat": 37.7665998,
+        "lng": 126.7753589
+      },
+      "kind": "stop",
+      "osmId": 5890815212,
+      "region": "capital"
+    },
+    {
+      "id": "기흥",
+      "name": "기흥",
+      "geo": {
+        "lat": 37.2755132,
+        "lng": 127.1160129
+      },
+      "kind": "stop",
+      "osmId": 5909960761,
+      "region": "capital"
+    },
+    {
+      "id": "기흥-2",
+      "name": "기흥",
+      "geo": {
+        "lat": 37.2755112,
+        "lng": 127.1160397
+      },
+      "kind": "stop",
+      "osmId": 7287965160,
+      "region": "capital"
+    },
+    {
+      "id": "김유정",
+      "name": "김유정",
+      "geo": {
+        "lat": 37.8184357,
+        "lng": 127.7140763
+      },
+      "kind": "stop",
+      "osmId": 5881583619,
+      "region": "gangwon-s"
+    },
+    {
+      "id": "김제",
+      "name": "김제",
+      "geo": {
+        "lat": 35.7931619,
+        "lng": 126.9042184
+      },
+      "kind": "stop",
+      "osmId": 368636340,
+      "region": "honam-e"
+    },
+    {
+      "id": "김제-2",
+      "name": "김제",
+      "geo": {
+        "lat": 35.7921438,
+        "lng": 126.9031117
+      },
+      "kind": "stop",
+      "osmId": 8111372472,
+      "region": "honam-e"
+    },
+    {
+      "id": "김제-3",
+      "name": "김제",
+      "geo": {
+        "lat": 35.794869,
+        "lng": 126.906187
+      },
+      "kind": "stop",
+      "osmId": 8111372473,
+      "region": "honam-e"
+    },
+    {
+      "id": "김포공항",
+      "name": "김포공항",
+      "geo": {
+        "lat": 37.5617264,
+        "lng": 126.8015439
+      },
+      "kind": "stop",
+      "osmId": 5919544711,
+      "region": "capital"
+    },
+    {
+      "id": "김포공항-2",
+      "name": "김포공항",
+      "geo": {
+        "lat": 37.5617908,
+        "lng": 126.8015492
+      },
+      "kind": "stop",
+      "osmId": 5919544712,
+      "region": "capital"
+    },
+    {
+      "id": "김포공항-3",
+      "name": "김포공항",
+      "geo": {
+        "lat": 37.5624098,
+        "lng": 126.8037684
+      },
+      "kind": "stop",
+      "osmId": 11015793555,
+      "region": "capital"
+    },
+    {
+      "id": "김포공항-4",
+      "name": "김포공항",
+      "geo": {
+        "lat": 37.560519,
+        "lng": 126.8044964
+      },
+      "kind": "stop",
+      "osmId": 11015793561,
+      "region": "capital"
+    },
+    {
+      "id": "나주",
+      "name": "나주",
+      "geo": {
+        "lat": 35.0139274,
+        "lng": 126.7174847
+      },
+      "kind": "stop",
+      "osmId": 8236839371,
+      "region": "honam-w"
+    },
+    {
+      "id": "남동인더스파크",
+      "name": "남동인더스파크",
+      "geo": {
+        "lat": 37.4077519,
+        "lng": 126.6952345
+      },
+      "kind": "stop",
+      "osmId": 5907964902,
+      "region": "capital"
+    },
+    {
+      "id": "남동인더스파크-2",
+      "name": "남동인더스파크",
+      "geo": {
+        "lat": 37.4082483,
+        "lng": 126.6943986
+      },
+      "kind": "stop",
+      "osmId": 5907964905,
+      "region": "capital"
+    },
+    {
+      "id": "남동인더스파크-3",
+      "name": "남동인더스파크",
+      "geo": {
+        "lat": 37.40723,
+        "lng": 126.6961459
+      },
+      "kind": "stop",
+      "osmId": 5907964979,
+      "region": "capital"
+    },
+    {
+      "id": "남성현",
+      "name": "남성현",
+      "geo": {
+        "lat": 35.7048337,
+        "lng": 128.7162166
+      },
+      "kind": "major",
+      "osmId": 4550135662,
+      "region": "yeongnam-e"
+    },
+    {
+      "id": "남원",
+      "name": "남원",
+      "geo": {
+        "lat": 35.4112509,
+        "lng": 127.3613332
+      },
+      "kind": "major",
+      "osmId": 368636513,
+      "region": "honam-e"
+    },
+    {
+      "id": "남춘천",
+      "name": "남춘천",
+      "geo": {
+        "lat": 37.8640114,
+        "lng": 127.7239381
+      },
+      "kind": "major",
+      "osmId": 5881583631,
+      "region": "gangwon-s"
+    },
+    {
+      "id": "남평",
+      "name": "남평",
+      "geo": {
+        "lat": 35.0569825,
+        "lng": 126.8719689
+      },
+      "kind": "major",
+      "osmId": 368637836,
+      "region": "honam-w"
+    },
+    {
+      "id": "내수",
+      "name": "내수",
+      "geo": {
+        "lat": 36.728448,
+        "lng": 127.5357926
+      },
+      "kind": "stop",
+      "osmId": 368636930,
+      "region": "chungcheong-e"
+    },
+    {
+      "id": "논산",
+      "name": "논산",
+      "geo": {
+        "lat": 36.2069077,
+        "lng": 127.0928492
+      },
+      "kind": "stop",
+      "osmId": 7980071985,
+      "region": "chungcheong-w"
+    },
+    {
+      "id": "능곡",
+      "name": "능곡",
+      "geo": {
+        "lat": 37.6189396,
+        "lng": 126.8205157
+      },
+      "kind": "stop",
+      "osmId": 5448527919,
+      "region": "capital"
+    },
+    {
+      "id": "능곡-2",
+      "name": "능곡",
+      "geo": {
+        "lat": 37.6185073,
+        "lng": 126.8213369
+      },
+      "kind": "stop",
+      "osmId": 5891336700,
+      "region": "capital"
+    },
+    {
+      "id": "능곡-3",
+      "name": "능곡",
+      "geo": {
+        "lat": 37.619355,
+        "lng": 126.8197461
+      },
+      "kind": "stop",
+      "osmId": 8334213103,
+      "region": "capital"
+    },
+    {
+      "id": "능곡-4",
+      "name": "능곡",
+      "geo": {
+        "lat": 37.6194736,
+        "lng": 126.8198187
+      },
+      "kind": "stop",
+      "osmId": 8334213104,
+      "region": "capital"
+    },
+    {
+      "id": "능곡-5",
+      "name": "능곡",
+      "geo": {
+        "lat": 37.6184109,
+        "lng": 126.8211962
+      },
+      "kind": "stop",
+      "osmId": 8334213106,
+      "region": "capital"
+    },
+    {
+      "id": "능주",
+      "name": "능주",
+      "geo": {
+        "lat": 34.985785,
+        "lng": 126.9642661
+      },
+      "kind": "stop",
+      "osmId": 4660944411,
+      "region": "honam-w"
+    },
+    {
+      "id": "다시",
+      "name": "다시",
+      "geo": {
+        "lat": 35.0164504,
+        "lng": 126.6411305
+      },
+      "kind": "major",
+      "osmId": 10678348035,
+      "region": "honam-w"
+    },
+    {
+      "id": "달월",
+      "name": "달월",
+      "geo": {
+        "lat": 37.3807129,
+        "lng": 126.7458836
+      },
+      "kind": "stop",
+      "osmId": 5907965096,
+      "region": "capital"
+    },
+    {
+      "id": "달월-2",
+      "name": "달월",
+      "geo": {
+        "lat": 37.3792703,
+        "lng": 126.744861
+      },
+      "kind": "stop",
+      "osmId": 5907965097,
+      "region": "capital"
+    },
+    {
+      "id": "달천",
+      "name": "달천",
+      "geo": {
+        "lat": 36.9607032,
+        "lng": 127.8798899
+      },
+      "kind": "stop",
+      "osmId": 368636972,
+      "region": "chungcheong-e"
+    },
+    {
+      "id": "대곡",
+      "name": "대곡",
+      "geo": {
+        "lat": 37.6318362,
+        "lng": 126.8096784
+      },
+      "kind": "stop",
+      "osmId": 2090733291,
+      "region": "capital"
+    },
+    {
+      "id": "대곡-2",
+      "name": "대곡",
+      "geo": {
+        "lat": 37.6312822,
+        "lng": 126.810266
+      },
+      "kind": "stop",
+      "osmId": 5891336917,
+      "region": "capital"
+    },
+    {
+      "id": "대곡-3",
+      "name": "대곡",
+      "geo": {
+        "lat": 37.6315474,
+        "lng": 126.8123204
+      },
+      "kind": "stop",
+      "osmId": 5991942704,
+      "region": "capital"
+    },
+    {
+      "id": "대곡-4",
+      "name": "대곡",
+      "geo": {
+        "lat": 37.6325405,
+        "lng": 126.8093249
+      },
+      "kind": "stop",
+      "osmId": 9289420441,
+      "region": "capital"
+    },
+    {
+      "id": "대곡-5",
+      "name": "대곡",
+      "geo": {
+        "lat": 37.6313327,
+        "lng": 126.8103746
+      },
+      "kind": "stop",
+      "osmId": 9289420442,
+      "region": "capital"
+    },
+    {
+      "id": "대곡-6",
+      "name": "대곡",
+      "geo": {
+        "lat": 37.6312709,
+        "lng": 126.8121166
+      },
+      "kind": "stop",
+      "osmId": 9863858581,
+      "region": "capital"
+    },
+    {
+      "id": "대곡-7",
+      "name": "대곡",
+      "geo": {
+        "lat": 37.631404,
+        "lng": 126.8122133
+      },
+      "kind": "stop",
+      "osmId": 12518370669,
+      "region": "capital"
+    },
+    {
+      "id": "대공원-서울랜드",
+      "name": "대공원 (서울랜드)",
+      "geo": {
+        "lat": 37.435088,
+        "lng": 127.0061773
+      },
+      "kind": "stop",
+      "osmId": 6035746710,
+      "region": "capital"
+    },
+    {
+      "id": "대구",
+      "name": "대구",
+      "geo": {
+        "lat": 35.8760013,
+        "lng": 128.5960548
+      },
+      "kind": "terminal",
+      "osmId": 8259053348,
+      "region": "yeongnam-e"
+    },
+    {
+      "id": "대방",
+      "name": "대방",
+      "geo": {
+        "lat": 37.5132858,
+        "lng": 126.9254042
+      },
+      "kind": "stop",
+      "osmId": 3214007433,
+      "region": "capital"
+    },
+    {
+      "id": "대방-2",
+      "name": "대방",
+      "geo": {
+        "lat": 37.5133478,
+        "lng": 126.9274886
+      },
+      "kind": "stop",
+      "osmId": 5900362273,
+      "region": "capital"
+    },
+    {
+      "id": "대성리",
+      "name": "대성리",
+      "geo": {
+        "lat": 37.6838519,
+        "lng": 127.3795872
+      },
+      "kind": "stop",
+      "osmId": 3408318907,
+      "region": "capital"
+    },
+    {
+      "id": "대야",
+      "name": "대야",
+      "geo": {
+        "lat": 35.944932,
+        "lng": 126.8242542
+      },
+      "kind": "stop",
+      "osmId": 8234193098,
+      "region": "honam-e"
+    },
+    {
+      "id": "대전",
+      "name": "대전",
+      "geo": {
+        "lat": 36.3322464,
+        "lng": 127.4346482
+      },
+      "kind": "terminal",
+      "osmId": 355173691,
+      "region": "chungcheong-e"
+    },
+    {
+      "id": "대전-2",
+      "name": "대전",
+      "geo": {
+        "lat": 36.3305619,
+        "lng": 127.4359359
+      },
+      "kind": "terminal",
+      "osmId": 7643376061,
+      "region": "chungcheong-e"
+    },
+    {
+      "id": "대전-3",
+      "name": "대전",
+      "geo": {
+        "lat": 36.3305375,
+        "lng": 127.4361141
+      },
+      "kind": "terminal",
+      "osmId": 7643376062,
+      "region": "chungcheong-e"
+    },
+    {
+      "id": "대전-4",
+      "name": "대전",
+      "geo": {
+        "lat": 36.3305968,
+        "lng": 127.4362463
+      },
+      "kind": "terminal",
+      "osmId": 7643376063,
+      "region": "chungcheong-e"
+    },
+    {
+      "id": "대화",
+      "name": "대화",
+      "geo": {
+        "lat": 37.6761485,
+        "lng": 126.7474578
+      },
+      "kind": "stop",
+      "osmId": 355173041,
+      "region": "capital"
+    },
+    {
+      "id": "대화-2",
+      "name": "대화",
+      "geo": {
+        "lat": 37.6762005,
+        "lng": 126.7474785
+      },
+      "kind": "stop",
+      "osmId": 5991942716,
+      "region": "capital"
+    },
+    {
+      "id": "덕소",
+      "name": "덕소",
+      "geo": {
+        "lat": 37.5869047,
+        "lng": 127.2088206
+      },
+      "kind": "stop",
+      "osmId": 5446020616,
+      "region": "capital"
+    },
+    {
+      "id": "도곡",
+      "name": "도곡",
+      "geo": {
+        "lat": 37.4906191,
+        "lng": 127.0555009
+      },
+      "kind": "stop",
+      "osmId": 6312484708,
+      "region": "capital"
+    },
+    {
+      "id": "도농",
+      "name": "도농",
+      "geo": {
+        "lat": 37.6087826,
+        "lng": 127.161187
+      },
+      "kind": "stop",
+      "osmId": 5446010327,
+      "region": "capital"
+    },
+    {
+      "id": "도심",
+      "name": "도심",
+      "geo": {
+        "lat": 37.5796342,
+        "lng": 127.2226763
+      },
+      "kind": "stop",
+      "osmId": 5447330375,
+      "region": "capital"
+    },
+    {
+      "id": "도안",
+      "name": "도안",
+      "geo": {
+        "lat": 36.814051,
+        "lng": 127.613816
+      },
+      "kind": "stop",
+      "osmId": 368637024,
+      "region": "chungcheong-e"
+    },
+    {
+      "id": "동대구",
+      "name": "동대구",
+      "geo": {
+        "lat": 35.8796184,
+        "lng": 128.6301005
+      },
+      "kind": "terminal",
+      "osmId": 7682586051,
+      "region": "yeongnam-e"
+    },
+    {
+      "id": "동대구-2",
+      "name": "동대구",
+      "geo": {
+        "lat": 35.8799314,
+        "lng": 128.6300287
+      },
+      "kind": "terminal",
+      "osmId": 7682586052,
+      "region": "yeongnam-e"
+    },
+    {
+      "id": "동대구-3",
+      "name": "동대구",
+      "geo": {
+        "lat": 35.8799722,
+        "lng": 128.6300202
+      },
+      "kind": "terminal",
+      "osmId": 7682703896,
+      "region": "yeongnam-e"
+    },
+    {
+      "id": "동대구-4",
+      "name": "동대구",
+      "geo": {
+        "lat": 35.8791851,
+        "lng": 128.6283056
+      },
+      "kind": "terminal",
+      "osmId": 7959053328,
+      "region": "yeongnam-e"
+    },
+    {
+      "id": "둔내",
+      "name": "둔내",
+      "geo": {
+        "lat": 37.5100212,
+        "lng": 128.2212714
+      },
+      "kind": "stop",
+      "osmId": 4880228662,
+      "region": "gangwon-s"
+    },
+    {
+      "id": "디지털미디어시티",
+      "name": "디지털미디어시티",
+      "geo": {
+        "lat": 37.577244,
+        "lng": 126.9008911
+      },
+      "kind": "stop",
+      "osmId": 4151467314,
+      "region": "capital"
+    },
+    {
+      "id": "디지털미디어시티-2",
+      "name": "디지털미디어시티",
+      "geo": {
+        "lat": 37.577941,
+        "lng": 126.899788
+      },
+      "kind": "stop",
+      "osmId": 5351330359,
+      "region": "capital"
+    },
+    {
+      "id": "디지털미디어시티-3",
+      "name": "디지털미디어시티",
+      "geo": {
+        "lat": 37.5778365,
+        "lng": 126.8996661
+      },
+      "kind": "stop",
+      "osmId": 5351330360,
+      "region": "capital"
+    },
+    {
+      "id": "디지털미디어시티-4",
+      "name": "디지털미디어시티",
+      "geo": {
+        "lat": 37.5770829,
+        "lng": 126.900855
+      },
+      "kind": "stop",
+      "osmId": 5351330361,
+      "region": "capital"
+    },
+    {
+      "id": "마두",
+      "name": "마두",
+      "geo": {
+        "lat": 37.6520005,
+        "lng": 126.7777178
+      },
+      "kind": "stop",
+      "osmId": 355173039,
+      "region": "capital"
+    },
+    {
+      "id": "마두-2",
+      "name": "마두",
+      "geo": {
+        "lat": 37.6520193,
+        "lng": 126.7777954
+      },
+      "kind": "stop",
+      "osmId": 5991942714,
+      "region": "capital"
+    },
+    {
+      "id": "마산",
+      "name": "마산",
+      "geo": {
+        "lat": 35.2363635,
+        "lng": 128.576728
+      },
+      "kind": "stop",
+      "osmId": 8153431901,
+      "region": "yeongnam-w"
+    },
+    {
+      "id": "마석",
+      "name": "마석",
+      "geo": {
+        "lat": 37.6526645,
+        "lng": 127.3116612
+      },
+      "kind": "stop",
+      "osmId": 5881815286,
+      "region": "capital"
+    },
+    {
+      "id": "마석-2",
+      "name": "마석",
+      "geo": {
+        "lat": 37.6528884,
+        "lng": 127.3116847
+      },
+      "kind": "stop",
+      "osmId": 5881815289,
+      "region": "capital"
+    },
+    {
+      "id": "마석-3",
+      "name": "마석",
+      "geo": {
+        "lat": 37.6527753,
+        "lng": 127.3116745
+      },
+      "kind": "stop",
+      "osmId": 5881815357,
+      "region": "capital"
+    },
+    {
+      "id": "만종",
+      "name": "만종",
+      "geo": {
+        "lat": 37.353949,
+        "lng": 127.8931116
+      },
+      "kind": "stop",
+      "osmId": 4456505490,
+      "region": "gangwon-s"
+    },
+    {
+      "id": "매곡",
+      "name": "매곡",
+      "geo": {
+        "lat": 37.4365864,
+        "lng": 127.7301441
+      },
+      "kind": "stop",
+      "osmId": 10772818943,
+      "region": "gangwon-s"
+    },
+    {
+      "id": "매교",
+      "name": "매교",
+      "geo": {
+        "lat": 37.2654788,
+        "lng": 127.0156874
+      },
+      "kind": "stop",
+      "osmId": 5880311190,
+      "region": "capital"
+    },
+    {
+      "id": "매교-2",
+      "name": "매교",
+      "geo": {
+        "lat": 37.2655001,
+        "lng": 127.0157079
+      },
+      "kind": "stop",
+      "osmId": 7287966330,
+      "region": "capital"
+    },
+    {
+      "id": "매교-3",
+      "name": "매교",
+      "geo": {
+        "lat": 37.2654534,
+        "lng": 127.015718
+      },
+      "kind": "stop",
+      "osmId": 7287966331,
+      "region": "capital"
+    },
+    {
+      "id": "매탄권선",
+      "name": "매탄권선",
+      "geo": {
+        "lat": 37.2530134,
+        "lng": 127.0403832
+      },
+      "kind": "stop",
+      "osmId": 5880311185,
+      "region": "capital"
+    },
+    {
+      "id": "매탄권선-2",
+      "name": "매탄권선",
+      "geo": {
+        "lat": 37.2530511,
+        "lng": 127.0404781
+      },
+      "kind": "stop",
+      "osmId": 7287966313,
+      "region": "capital"
+    },
+    {
+      "id": "매탄권선-3",
+      "name": "매탄권선",
+      "geo": {
+        "lat": 37.2530129,
+        "lng": 127.0404191
+      },
+      "kind": "stop",
+      "osmId": 7287966314,
+      "region": "capital"
+    },
+    {
+      "id": "목포",
+      "name": "목포",
+      "geo": {
+        "lat": 34.7921339,
+        "lng": 126.3876448
+      },
+      "kind": "terminal",
+      "osmId": 7839157592,
+      "region": "honam-w"
+    },
+    {
+      "id": "목포-2",
+      "name": "목포",
+      "geo": {
+        "lat": 34.7906692,
+        "lng": 126.3872081
+      },
+      "kind": "terminal",
+      "osmId": 8236896072,
+      "region": "honam-w"
+    },
+    {
+      "id": "목행",
+      "name": "목행",
+      "geo": {
+        "lat": 37.016701,
+        "lng": 127.932717
+      },
+      "kind": "stop",
+      "osmId": 368637081,
+      "region": "gangwon-s"
+    },
+    {
+      "id": "몽탄",
+      "name": "몽탄",
+      "geo": {
+        "lat": 34.9298291,
+        "lng": 126.5037002
+      },
+      "kind": "stop",
+      "osmId": 10678348094,
+      "region": "honam-w"
+    },
+    {
+      "id": "무안",
+      "name": "무안",
+      "geo": {
+        "lat": 34.9627975,
+        "lng": 126.5175783
+      },
+      "kind": "stop",
+      "osmId": 8236839404,
+      "region": "honam-w"
+    },
+    {
+      "id": "미금",
+      "name": "미금",
+      "geo": {
+        "lat": 37.3494279,
+        "lng": 127.1091598
+      },
+      "kind": "stop",
+      "osmId": 5927446185,
+      "region": "capital"
+    },
+    {
+      "id": "반성",
+      "name": "반성",
+      "geo": {
+        "lat": 35.1748106,
+        "lng": 128.2582437
+      },
+      "kind": "stop",
+      "osmId": 4691566557,
+      "region": "yeongnam-w"
+    },
+    {
+      "id": "백마",
+      "name": "백마",
+      "geo": {
+        "lat": 37.6583299,
+        "lng": 126.794475
+      },
+      "kind": "stop",
+      "osmId": 2090733293,
+      "region": "capital"
+    },
+    {
+      "id": "백마-2",
+      "name": "백마",
+      "geo": {
+        "lat": 37.6575978,
+        "lng": 126.7949216
+      },
+      "kind": "stop",
+      "osmId": 5891336974,
+      "region": "capital"
+    },
+    {
+      "id": "백마-3",
+      "name": "백마",
+      "geo": {
+        "lat": 37.6587694,
+        "lng": 126.7941829
+      },
+      "kind": "stop",
+      "osmId": 13051848203,
+      "region": "capital"
+    },
+    {
+      "id": "백양리",
+      "name": "백양리",
+      "geo": {
+        "lat": 37.8307811,
+        "lng": 127.5891684
+      },
+      "kind": "stop",
+      "osmId": 2783256700,
+      "region": "gangwon-s"
+    },
+    {
+      "id": "백양사",
+      "name": "백양사",
+      "geo": {
+        "lat": 35.4317191,
+        "lng": 126.80776
+      },
+      "kind": "stop",
+      "osmId": 368636524,
+      "region": "honam-e"
+    },
+    {
+      "id": "별내",
+      "name": "별내",
+      "geo": {
+        "lat": 37.6419912,
+        "lng": 127.1268425
+      },
+      "kind": "stop",
+      "osmId": 5884250512,
+      "region": "capital"
+    },
+    {
+      "id": "별내-2",
+      "name": "별내",
+      "geo": {
+        "lat": 37.6426852,
+        "lng": 127.1283724
+      },
+      "kind": "stop",
+      "osmId": 5884250513,
+      "region": "capital"
+    },
+    {
+      "id": "별내-3",
+      "name": "별내",
+      "geo": {
+        "lat": 37.642333,
+        "lng": 127.1276086
+      },
+      "kind": "stop",
+      "osmId": 5884250514,
+      "region": "capital"
+    },
+    {
+      "id": "보정",
+      "name": "보정",
+      "geo": {
+        "lat": 37.3123522,
+        "lng": 127.1082976
+      },
+      "kind": "stop",
+      "osmId": 1914727373,
+      "region": "capital"
+    },
+    {
+      "id": "보정-2",
+      "name": "보정",
+      "geo": {
+        "lat": 37.3125962,
+        "lng": 127.108344
+      },
+      "kind": "stop",
+      "osmId": 6641198799,
+      "region": "capital"
+    },
+    {
+      "id": "보정-3",
+      "name": "보정",
+      "geo": {
+        "lat": 37.3123537,
+        "lng": 127.1083504
+      },
+      "kind": "stop",
+      "osmId": 7287965104,
+      "region": "capital"
+    },
+    {
+      "id": "봉양",
+      "name": "봉양",
+      "geo": {
+        "lat": 37.1304027,
+        "lng": 128.1298058
+      },
+      "kind": "stop",
+      "osmId": 368637174,
+      "region": "gangwon-s"
+    },
+    {
+      "id": "부강",
+      "name": "부강",
+      "geo": {
+        "lat": 36.532549,
+        "lng": 127.3650211
+      },
+      "kind": "stop",
+      "osmId": 8664432526,
+      "region": "chungcheong-w"
+    },
+    {
+      "id": "부개",
+      "name": "부개",
+      "geo": {
+        "lat": 37.4885169,
+        "lng": 126.7398541
+      },
+      "kind": "stop",
+      "osmId": 5902086887,
+      "region": "capital"
+    },
+    {
+      "id": "부개-2",
+      "name": "부개",
+      "geo": {
+        "lat": 37.4884395,
+        "lng": 126.7416703
+      },
+      "kind": "stop",
+      "osmId": 5902086888,
+      "region": "capital"
+    },
+    {
+      "id": "부천종합운동장",
+      "name": "부천종합운동장",
+      "geo": {
+        "lat": 37.5058364,
+        "lng": 126.7974606
+      },
+      "kind": "stop",
+      "osmId": 9417728884,
+      "region": "capital"
+    },
+    {
+      "id": "북울산",
+      "name": "북울산",
+      "geo": {
+        "lat": 35.6148687,
+        "lng": 129.3724491
+      },
+      "kind": "major",
+      "osmId": 6132712618,
+      "region": "yeongnam-e"
+    },
+    {
+      "id": "북천",
+      "name": "북천",
+      "geo": {
+        "lat": 35.111672,
+        "lng": 127.8835812
+      },
+      "kind": "major",
+      "osmId": 8998267318,
+      "region": "yeongnam-w"
+    },
+    {
+      "id": "사릉",
+      "name": "사릉",
+      "geo": {
+        "lat": 37.6510986,
+        "lng": 127.1768961
+      },
+      "kind": "stop",
+      "osmId": 2859438901,
+      "region": "capital"
+    },
+    {
+      "id": "사리",
+      "name": "사리",
+      "geo": {
+        "lat": 37.2908748,
+        "lng": 126.8571589
+      },
+      "kind": "stop",
+      "osmId": 5511790792,
+      "region": "capital"
+    },
+    {
+      "id": "사리-2",
+      "name": "사리",
+      "geo": {
+        "lat": 37.2902088,
+        "lng": 126.8569902
+      },
+      "kind": "stop",
+      "osmId": 7863473571,
+      "region": "capital"
+    },
+    {
+      "id": "사리-3",
+      "name": "사리",
+      "geo": {
+        "lat": 37.2915492,
+        "lng": 126.8573266
+      },
+      "kind": "stop",
+      "osmId": 7872218729,
+      "region": "capital"
+    },
+    {
+      "id": "산본",
+      "name": "산본",
+      "geo": {
+        "lat": 37.3579623,
+        "lng": 126.9331613
+      },
+      "kind": "major",
+      "osmId": 5347811349,
+      "region": "capital"
+    },
+    {
+      "id": "산본-2",
+      "name": "산본",
+      "geo": {
+        "lat": 37.3581555,
+        "lng": 126.9329995
+      },
+      "kind": "major",
+      "osmId": 5347811350,
+      "region": "capital"
+    },
+    {
+      "id": "산본-3",
+      "name": "산본",
+      "geo": {
+        "lat": 37.3575433,
+        "lng": 126.9321639
+      },
+      "kind": "major",
+      "osmId": 5347811352,
+      "region": "capital"
+    },
+    {
+      "id": "삼동",
+      "name": "삼동",
+      "geo": {
+        "lat": 37.4086552,
+        "lng": 127.2033897
+      },
+      "kind": "major",
+      "osmId": 5927786378,
+      "region": "capital"
+    },
+    {
+      "id": "삼례",
+      "name": "삼례",
+      "geo": {
+        "lat": 35.9039125,
+        "lng": 127.0659487
+      },
+      "kind": "stop",
+      "osmId": 368636158,
+      "region": "honam-e"
+    },
+    {
+      "id": "삼산",
+      "name": "삼산",
+      "geo": {
+        "lat": 37.3922782,
+        "lng": 127.7797291
+      },
+      "kind": "stop",
+      "osmId": 4685320066,
+      "region": "gangwon-s"
+    },
+    {
+      "id": "삼송",
+      "name": "삼송",
+      "geo": {
+        "lat": 37.6531033,
+        "lng": 126.8954689
+      },
+      "kind": "stop",
+      "osmId": 355173031,
+      "region": "capital"
+    },
+    {
+      "id": "삼송-2",
+      "name": "삼송",
+      "geo": {
+        "lat": 37.6531512,
+        "lng": 126.8954802
+      },
+      "kind": "stop",
+      "osmId": 5991943839,
+      "region": "capital"
+    },
+    {
+      "id": "삼탄",
+      "name": "삼탄",
+      "geo": {
+        "lat": 37.0732953,
+        "lng": 128.0398444
+      },
+      "kind": "stop",
+      "osmId": 13711016079,
+      "region": "gangwon-s"
+    },
+    {
+      "id": "상갈",
+      "name": "상갈",
+      "geo": {
+        "lat": 37.2616918,
+        "lng": 127.1088952
+      },
+      "kind": "stop",
+      "osmId": 5878492833,
+      "region": "capital"
+    },
+    {
+      "id": "상갈-2",
+      "name": "상갈",
+      "geo": {
+        "lat": 37.2616481,
+        "lng": 127.1089132
+      },
+      "kind": "stop",
+      "osmId": 7287965173,
+      "region": "capital"
+    },
+    {
+      "id": "상갈-3",
+      "name": "상갈",
+      "geo": {
+        "lat": 37.2617522,
+        "lng": 127.1088684
+      },
+      "kind": "stop",
+      "osmId": 7287965175,
+      "region": "capital"
+    },
+    {
+      "id": "상동",
+      "name": "상동",
+      "geo": {
+        "lat": 35.5557169,
+        "lng": 128.7604039
+      },
+      "kind": "major",
+      "osmId": 10694582728,
+      "region": "yeongnam-e"
+    },
+    {
+      "id": "상천",
+      "name": "상천",
+      "geo": {
+        "lat": 37.7701645,
+        "lng": 127.4544317
+      },
+      "kind": "stop",
+      "osmId": 5881815796,
+      "region": "capital"
+    },
+    {
+      "id": "서경주",
+      "name": "서경주",
+      "geo": {
+        "lat": 35.8846915,
+        "lng": 129.1808636
+      },
+      "kind": "major",
+      "osmId": 9376156828,
+      "region": "yeongnam-e"
+    },
+    {
+      "id": "서광주",
+      "name": "서광주",
+      "geo": {
+        "lat": 35.1247329,
+        "lng": 126.8474307
+      },
+      "kind": "major",
+      "osmId": 7783042838,
+      "region": "honam-w"
+    },
+    {
+      "id": "서대구",
+      "name": "서대구",
+      "geo": {
+        "lat": 35.8813666,
+        "lng": 128.5417368
+      },
+      "kind": "major",
+      "osmId": 8259053324,
+      "region": "yeongnam-e"
+    },
+    {
+      "id": "서대전",
+      "name": "서대전",
+      "geo": {
+        "lat": 36.3224768,
+        "lng": 127.403122
+      },
+      "kind": "major",
+      "osmId": 6006354021,
+      "region": "chungcheong-e"
+    },
+    {
+      "id": "서대전-2",
+      "name": "서대전",
+      "geo": {
+        "lat": 36.3214032,
+        "lng": 127.4035375
+      },
+      "kind": "major",
+      "osmId": 7880796791,
+      "region": "chungcheong-e"
+    },
+    {
+      "id": "서울",
+      "name": "서울",
+      "geo": {
+        "lat": 37.5537729,
+        "lng": 126.971157
+      },
+      "kind": "terminal",
+      "osmId": 3834065866,
+      "region": "capital"
+    },
+    {
+      "id": "서울-2",
+      "name": "서울",
+      "geo": {
+        "lat": 37.5519218,
+        "lng": 126.970301
+      },
+      "kind": "terminal",
+      "osmId": 8366825549,
+      "region": "capital"
+    },
+    {
+      "id": "서울-3",
+      "name": "서울",
+      "geo": {
+        "lat": 37.5534627,
+        "lng": 126.9708802
+      },
+      "kind": "terminal",
+      "osmId": 9494878237,
+      "region": "capital"
+    },
+    {
+      "id": "서울-4",
+      "name": "서울",
+      "geo": {
+        "lat": 37.5530992,
+        "lng": 126.9714381
+      },
+      "kind": "terminal",
+      "osmId": 9494878238,
+      "region": "capital"
+    },
+    {
+      "id": "서울역",
+      "name": "서울역",
+      "geo": {
+        "lat": 37.5541059,
+        "lng": 126.9698126
+      },
+      "kind": "terminal",
+      "osmId": 5641915706,
+      "region": "capital"
+    },
+    {
+      "id": "서울역-2",
+      "name": "서울역",
+      "geo": {
+        "lat": 37.5540952,
+        "lng": 126.9699195
+      },
+      "kind": "terminal",
+      "osmId": 5641915798,
+      "region": "capital"
+    },
+    {
+      "id": "서울역-3",
+      "name": "서울역",
+      "geo": {
+        "lat": 37.5541027,
+        "lng": 126.9698533
+      },
+      "kind": "terminal",
+      "osmId": 6742527213,
+      "region": "capital"
+    },
+    {
+      "id": "서원주",
+      "name": "서원주",
+      "geo": {
+        "lat": 37.3485297,
+        "lng": 127.8393953
+      },
+      "kind": "major",
+      "osmId": 4826452445,
+      "region": "gangwon-s"
+    },
+    {
+      "id": "서천",
+      "name": "서천",
+      "geo": {
+        "lat": 36.0821954,
+        "lng": 126.7084727
+      },
+      "kind": "major",
+      "osmId": 10165830852,
+      "region": "honam-e"
+    },
+    {
+      "id": "서현",
+      "name": "서현",
+      "geo": {
+        "lat": 37.3849098,
+        "lng": 127.1233331
+      },
+      "kind": "major",
+      "osmId": 6312484225,
+      "region": "capital"
+    },
+    {
+      "id": "서현-2",
+      "name": "서현",
+      "geo": {
+        "lat": 37.3848959,
+        "lng": 127.1233499
+      },
+      "kind": "major",
+      "osmId": 6312484921,
+      "region": "capital"
+    },
+    {
+      "id": "석불",
+      "name": "석불",
+      "geo": {
+        "lat": 37.4599748,
+        "lng": 127.6549407
+      },
+      "kind": "stop",
+      "osmId": 368637825,
+      "region": "gangwon-s"
+    },
+    {
+      "id": "선바위",
+      "name": "선바위",
+      "geo": {
+        "lat": 37.4523997,
+        "lng": 127.0011547
+      },
+      "kind": "stop",
+      "osmId": 3870730016,
+      "region": "capital"
+    },
+    {
+      "id": "선바위-2",
+      "name": "선바위",
+      "geo": {
+        "lat": 37.4507449,
+        "lng": 127.003056
+      },
+      "kind": "stop",
+      "osmId": 6035746724,
+      "region": "capital"
+    },
+    {
+      "id": "성남",
+      "name": "성남",
+      "geo": {
+        "lat": 37.3946908,
+        "lng": 127.1194122
+      },
+      "kind": "major",
+      "osmId": 10787176951,
+      "region": "capital"
+    },
+    {
+      "id": "성남-2",
+      "name": "성남",
+      "geo": {
+        "lat": 37.3946643,
+        "lng": 127.1186808
+      },
+      "kind": "major",
+      "osmId": 11778014345,
+      "region": "capital"
+    },
+    {
+      "id": "성남-3",
+      "name": "성남",
+      "geo": {
+        "lat": 37.394745,
+        "lng": 127.1206192
+      },
+      "kind": "major",
+      "osmId": 11778014346,
+      "region": "capital"
+    },
+    {
+      "id": "소래포구",
+      "name": "소래포구",
+      "geo": {
+        "lat": 37.400538,
+        "lng": 126.7341736
+      },
+      "kind": "major",
+      "osmId": 1794667157,
+      "region": "capital"
+    },
+    {
+      "id": "소래포구-2",
+      "name": "소래포구",
+      "geo": {
+        "lat": 37.400917,
+        "lng": 126.733525
+      },
+      "kind": "major",
+      "osmId": 5907965052,
+      "region": "capital"
+    },
+    {
+      "id": "소래포구-3",
+      "name": "소래포구",
+      "geo": {
+        "lat": 37.4013038,
+        "lng": 126.7325487
+      },
+      "kind": "major",
+      "osmId": 5907965062,
+      "region": "capital"
+    },
+    {
+      "id": "소사",
+      "name": "소사",
+      "geo": {
+        "lat": 37.4824192,
+        "lng": 126.7951956
+      },
+      "kind": "stop",
+      "osmId": 5900500322,
+      "region": "capital"
+    },
+    {
+      "id": "소사-2",
+      "name": "소사",
+      "geo": {
+        "lat": 37.4836961,
+        "lng": 126.7947747
+      },
+      "kind": "stop",
+      "osmId": 5921531712,
+      "region": "capital"
+    },
+    {
+      "id": "소이",
+      "name": "소이",
+      "geo": {
+        "lat": 36.9226595,
+        "lng": 127.7564938
+      },
+      "kind": "stop",
+      "osmId": 368637291,
+      "region": "chungcheong-e"
+    },
+    {
+      "id": "송도",
+      "name": "송도",
+      "geo": {
+        "lat": 37.4303043,
+        "lng": 126.6538721
+      },
+      "kind": "stop",
+      "osmId": 5910775256,
+      "region": "capital"
+    },
+    {
+      "id": "송도-2",
+      "name": "송도",
+      "geo": {
+        "lat": 37.4296059,
+        "lng": 126.6555063
+      },
+      "kind": "stop",
+      "osmId": 5910775257,
+      "region": "capital"
+    },
+    {
+      "id": "송도-3",
+      "name": "송도",
+      "geo": {
+        "lat": 37.4299382,
+        "lng": 126.6547155
+      },
+      "kind": "stop",
+      "osmId": 5910775653,
+      "region": "capital"
+    },
+    {
+      "id": "송추",
+      "name": "송추",
+      "geo": {
+        "lat": 37.7207922,
+        "lng": 126.9794074
+      },
+      "kind": "stop",
+      "osmId": 7249447663,
+      "region": "capital"
+    },
+    {
+      "id": "송추-2",
+      "name": "송추",
+      "geo": {
+        "lat": 37.7207271,
+        "lng": 126.9795052
+      },
+      "kind": "stop",
+      "osmId": 12518370672,
+      "region": "capital"
+    },
+    {
+      "id": "수색",
+      "name": "수색",
+      "geo": {
+        "lat": 37.5809734,
+        "lng": 126.8950228
+      },
+      "kind": "stop",
+      "osmId": 4151479522,
+      "region": "capital"
+    },
+    {
+      "id": "수색-2",
+      "name": "수색",
+      "geo": {
+        "lat": 37.580135,
+        "lng": 126.8963173
+      },
+      "kind": "stop",
+      "osmId": 5893030261,
+      "region": "capital"
+    },
+    {
+      "id": "수색-3",
+      "name": "수색",
+      "geo": {
+        "lat": 37.5803507,
+        "lng": 126.8964821
+      },
+      "kind": "stop",
+      "osmId": 5893030264,
+      "region": "capital"
+    },
+    {
+      "id": "수서",
+      "name": "수서",
+      "geo": {
+        "lat": 37.4839181,
+        "lng": 127.1052278
+      },
+      "kind": "terminal",
+      "osmId": 3370211065,
+      "region": "capital"
+    },
+    {
+      "id": "수서-2",
+      "name": "수서",
+      "geo": {
+        "lat": 37.4839014,
+        "lng": 127.105176
+      },
+      "kind": "terminal",
+      "osmId": 7637880029,
+      "region": "capital"
+    },
+    {
+      "id": "수서-3",
+      "name": "수서",
+      "geo": {
+        "lat": 37.485099,
+        "lng": 127.1046888
+      },
+      "kind": "terminal",
+      "osmId": 7637880030,
+      "region": "capital"
+    },
+    {
+      "id": "수원",
+      "name": "수원",
+      "geo": {
+        "lat": 37.2662775,
+        "lng": 127.0004098
+      },
+      "kind": "stop",
+      "osmId": 7287966347,
+      "region": "capital"
+    },
+    {
+      "id": "수원-2",
+      "name": "수원",
+      "geo": {
+        "lat": 37.2660976,
+        "lng": 126.999777
+      },
+      "kind": "stop",
+      "osmId": 7625848017,
+      "region": "capital"
+    },
+    {
+      "id": "수원-3",
+      "name": "수원",
+      "geo": {
+        "lat": 37.2660705,
+        "lng": 126.9997262
+      },
+      "kind": "stop",
+      "osmId": 9488586381,
+      "region": "capital"
+    },
+    {
+      "id": "수원시청",
+      "name": "수원시청",
+      "geo": {
+        "lat": 37.2616466,
+        "lng": 127.0318618
+      },
+      "kind": "major",
+      "osmId": 5880311186,
+      "region": "capital"
+    },
+    {
+      "id": "수원시청-2",
+      "name": "수원시청",
+      "geo": {
+        "lat": 37.2617563,
+        "lng": 127.0319033
+      },
+      "kind": "major",
+      "osmId": 7287966323,
+      "region": "capital"
+    },
+    {
+      "id": "수원시청-3",
+      "name": "수원시청",
+      "geo": {
+        "lat": 37.2617204,
+        "lng": 127.0318902
+      },
+      "kind": "major",
+      "osmId": 7287966324,
+      "region": "capital"
+    },
+    {
+      "id": "순천",
+      "name": "순천",
+      "geo": {
+        "lat": 34.9458107,
+        "lng": 127.5040597
+      },
+      "kind": "stop",
+      "osmId": 8371236087,
+      "region": "yeongnam-w"
+    },
+    {
+      "id": "신갈",
+      "name": "신갈",
+      "geo": {
+        "lat": 37.2861537,
+        "lng": 127.1113752
+      },
+      "kind": "major",
+      "osmId": 1915043094,
+      "region": "capital"
+    },
+    {
+      "id": "신갈-2",
+      "name": "신갈",
+      "geo": {
+        "lat": 37.286116,
+        "lng": 127.1113353
+      },
+      "kind": "major",
+      "osmId": 7287965143,
+      "region": "capital"
+    },
+    {
+      "id": "신갈-3",
+      "name": "신갈",
+      "geo": {
+        "lat": 37.2861829,
+        "lng": 127.1114081
+      },
+      "kind": "major",
+      "osmId": 7287965144,
+      "region": "capital"
+    },
+    {
+      "id": "신길",
+      "name": "신길",
+      "geo": {
+        "lat": 37.5163227,
+        "lng": 126.9195782
+      },
+      "kind": "major",
+      "osmId": 3213703900,
+      "region": "capital"
+    },
+    {
+      "id": "신길-2",
+      "name": "신길",
+      "geo": {
+        "lat": 37.5168944,
+        "lng": 126.9177987
+      },
+      "kind": "major",
+      "osmId": 5900362265,
+      "region": "capital"
+    },
+    {
+      "id": "신동",
+      "name": "신동",
+      "geo": {
+        "lat": 35.9554422,
+        "lng": 128.4861116
+      },
+      "kind": "major",
+      "osmId": 368637308,
+      "region": "yeongnam-e"
+    },
+    {
+      "id": "신둔도예촌",
+      "name": "신둔도예촌",
+      "geo": {
+        "lat": 37.3155483,
+        "lng": 127.405293
+      },
+      "kind": "stop",
+      "osmId": 5930638511,
+      "region": "capital"
+    },
+    {
+      "id": "신원",
+      "name": "신원",
+      "geo": {
+        "lat": 37.5259709,
+        "lng": 127.3727035
+      },
+      "kind": "major",
+      "osmId": 5889529434,
+      "region": "capital"
+    },
+    {
+      "id": "신촌",
+      "name": "신촌",
+      "geo": {
+        "lat": 37.5596926,
+        "lng": 126.941115
+      },
+      "kind": "major",
+      "osmId": 5893030239,
+      "region": "capital"
+    },
+    {
+      "id": "신촌-2",
+      "name": "신촌",
+      "geo": {
+        "lat": 37.5598654,
+        "lng": 126.9429003
+      },
+      "kind": "major",
+      "osmId": 5893030240,
+      "region": "capital"
+    },
+    {
+      "id": "신탄진",
+      "name": "신탄진",
+      "geo": {
+        "lat": 36.4496321,
+        "lng": 127.4281663
+      },
+      "kind": "major",
+      "osmId": 368637854,
+      "region": "chungcheong-e"
+    },
+    {
+      "id": "신태인",
+      "name": "신태인",
+      "geo": {
+        "lat": 35.6877264,
+        "lng": 126.8841325
+      },
+      "kind": "major",
+      "osmId": 368637330,
+      "region": "honam-e"
+    },
+    {
+      "id": "심천",
+      "name": "심천",
+      "geo": {
+        "lat": 36.2368257,
+        "lng": 127.7207879
+      },
+      "kind": "stop",
+      "osmId": 4497184211,
+      "region": "chungcheong-e"
+    },
+    {
+      "id": "쌍룡",
+      "name": "쌍룡",
+      "geo": {
+        "lat": 37.1742252,
+        "lng": 128.3286805
+      },
+      "kind": "stop",
+      "osmId": 4423233270,
+      "region": "gangwon-s"
+    },
+    {
+      "id": "아신",
+      "name": "아신",
+      "geo": {
+        "lat": 37.5139165,
+        "lng": 127.4432229
+      },
+      "kind": "major",
+      "osmId": 5889529461,
+      "region": "capital"
+    },
+    {
+      "id": "아화",
+      "name": "아화",
+      "geo": {
+        "lat": 35.8986342,
+        "lng": 129.0513788
+      },
+      "kind": "stop",
+      "osmId": 8962684261,
+      "region": "yeongnam-e"
+    },
+    {
+      "id": "안강",
+      "name": "안강",
+      "geo": {
+        "lat": 35.9705072,
+        "lng": 129.2334205
+      },
+      "kind": "stop",
+      "osmId": 9376156829,
+      "region": "yeongnam-e"
+    },
+    {
+      "id": "안양",
+      "name": "안양",
+      "geo": {
+        "lat": 37.4014706,
+        "lng": 126.9230421
+      },
+      "kind": "stop",
+      "osmId": 9502465164,
+      "region": "capital"
+    },
+    {
+      "id": "안양-2",
+      "name": "안양",
+      "geo": {
+        "lat": 37.4026513,
+        "lng": 126.9220393
+      },
+      "kind": "stop",
+      "osmId": 9502465165,
+      "region": "capital"
+    },
+    {
+      "id": "앙성온천",
+      "name": "앙성온천",
+      "geo": {
+        "lat": 37.0920714,
+        "lng": 127.7869489
+      },
+      "kind": "stop",
+      "osmId": 9104562082,
+      "region": "chungcheong-e"
+    },
+    {
+      "id": "야당",
+      "name": "야당",
+      "geo": {
+        "lat": 37.7129672,
+        "lng": 126.7615226
+      },
+      "kind": "stop",
+      "osmId": 4643555327,
+      "region": "capital"
+    },
+    {
+      "id": "야목",
+      "name": "야목",
+      "geo": {
+        "lat": 37.2612175,
+        "lng": 126.8840219
+      },
+      "kind": "stop",
+      "osmId": 5511790791,
+      "region": "capital"
+    },
+    {
+      "id": "야목-2",
+      "name": "야목",
+      "geo": {
+        "lat": 37.2616308,
+        "lng": 126.8833633
+      },
+      "kind": "stop",
+      "osmId": 7863473544,
+      "region": "capital"
+    },
+    {
+      "id": "야목-3",
+      "name": "야목",
+      "geo": {
+        "lat": 37.2607597,
+        "lng": 126.8847704
+      },
+      "kind": "stop",
+      "osmId": 7872218757,
+      "region": "capital"
+    },
+    {
+      "id": "양동",
+      "name": "양동",
+      "geo": {
+        "lat": 37.4202671,
+        "lng": 127.7547601
+      },
+      "kind": "major",
+      "osmId": 4438565932,
+      "region": "gangwon-s"
+    },
+    {
+      "id": "양수",
+      "name": "양수",
+      "geo": {
+        "lat": 37.5460245,
+        "lng": 127.329015
+      },
+      "kind": "stop",
+      "osmId": 5890164170,
+      "region": "capital"
+    },
+    {
+      "id": "양정",
+      "name": "양정",
+      "geo": {
+        "lat": 37.6040198,
+        "lng": 127.1946137
+      },
+      "kind": "stop",
+      "osmId": 5446013304,
+      "region": "capital"
+    },
+    {
+      "id": "양평",
+      "name": "양평",
+      "geo": {
+        "lat": 37.4934135,
+        "lng": 127.491173
+      },
+      "kind": "stop",
+      "osmId": 5889529477,
+      "region": "capital"
+    },
+    {
+      "id": "양평-2",
+      "name": "양평",
+      "geo": {
+        "lat": 37.4934572,
+        "lng": 127.4912666
+      },
+      "kind": "stop",
+      "osmId": 5889529478,
+      "region": "capital"
+    },
+    {
+      "id": "양평-3",
+      "name": "양평",
+      "geo": {
+        "lat": 37.4921246,
+        "lng": 127.4927931
+      },
+      "kind": "stop",
+      "osmId": 5889529479,
+      "region": "capital"
+    },
+    {
+      "id": "양평-4",
+      "name": "양평",
+      "geo": {
+        "lat": 37.4920648,
+        "lng": 127.4926684
+      },
+      "kind": "stop",
+      "osmId": 5889529480,
+      "region": "capital"
+    },
+    {
+      "id": "양평-5",
+      "name": "양평",
+      "geo": {
+        "lat": 37.4928474,
+        "lng": 127.4918972
+      },
+      "kind": "stop",
+      "osmId": 5889532068,
+      "region": "capital"
+    },
+    {
+      "id": "어천",
+      "name": "어천",
+      "geo": {
+        "lat": 37.2501199,
+        "lng": 126.9089151
+      },
+      "kind": "stop",
+      "osmId": 5511790790,
+      "region": "capital"
+    },
+    {
+      "id": "어천-2",
+      "name": "어천",
+      "geo": {
+        "lat": 37.2503749,
+        "lng": 126.9081819
+      },
+      "kind": "stop",
+      "osmId": 7872218776,
+      "region": "capital"
+    },
+    {
+      "id": "여주",
+      "name": "여주",
+      "geo": {
+        "lat": 37.2828814,
+        "lng": 127.6286055
+      },
+      "kind": "stop",
+      "osmId": 5930629972,
+      "region": "gangwon-s"
+    },
+    {
+      "id": "연당",
+      "name": "연당",
+      "geo": {
+        "lat": 37.1849921,
+        "lng": 128.3960793
+      },
+      "kind": "stop",
+      "osmId": 368637895,
+      "region": "gangwon-s"
+    },
+    {
+      "id": "연무대",
+      "name": "연무대",
+      "geo": {
+        "lat": 36.1242869,
+        "lng": 127.087901
+      },
+      "kind": "stop",
+      "osmId": 368638215,
+      "region": "chungcheong-w"
+    },
+    {
+      "id": "연산",
+      "name": "연산",
+      "geo": {
+        "lat": 36.2119554,
+        "lng": 127.2009309
+      },
+      "kind": "stop",
+      "osmId": 368636494,
+      "region": "chungcheong-w"
+    },
+    {
+      "id": "연수",
+      "name": "연수",
+      "geo": {
+        "lat": 37.4174204,
+        "lng": 126.6796273
+      },
+      "kind": "stop",
+      "osmId": 5910775683,
+      "region": "capital"
+    },
+    {
+      "id": "연수-2",
+      "name": "연수",
+      "geo": {
+        "lat": 37.4183698,
+        "lng": 126.6779472
+      },
+      "kind": "stop",
+      "osmId": 5910775684,
+      "region": "capital"
+    },
+    {
+      "id": "연수-3",
+      "name": "연수",
+      "geo": {
+        "lat": 37.4177947,
+        "lng": 126.6789669
+      },
+      "kind": "stop",
+      "osmId": 5910775694,
+      "region": "capital"
+    },
+    {
+      "id": "연하",
+      "name": "연하",
+      "geo": {
+        "lat": 37.1907577,
+        "lng": 128.5552232
+      },
+      "kind": "stop",
+      "osmId": 4767488289,
+      "region": "gangwon-s"
+    },
+    {
+      "id": "영덕",
+      "name": "영덕",
+      "geo": {
+        "lat": 36.4102544,
+        "lng": 129.3783288
+      },
+      "kind": "stop",
+      "osmId": 9046712244,
+      "region": "yeongnam-e"
+    },
+    {
+      "id": "영동",
+      "name": "영동",
+      "geo": {
+        "lat": 36.1726667,
+        "lng": 127.7858142
+      },
+      "kind": "major",
+      "osmId": 368636449,
+      "region": "chungcheong-e"
+    },
+    {
+      "id": "영암",
+      "name": "영암",
+      "geo": {
+        "lat": 34.7587417,
+        "lng": 126.530939
+      },
+      "kind": "stop",
+      "osmId": 9021551364,
+      "region": "honam-w"
+    },
+    {
+      "id": "영월역",
+      "name": "영월역",
+      "geo": {
+        "lat": 37.1821719,
+        "lng": 128.4809263
+      },
+      "kind": "stop",
+      "osmId": 368636680,
+      "region": "gangwon-s"
+    },
+    {
+      "id": "영천",
+      "name": "영천",
+      "geo": {
+        "lat": 35.9590454,
+        "lng": 128.9388909
+      },
+      "kind": "stop",
+      "osmId": 368637389,
+      "region": "yeongnam-e"
+    },
+    {
+      "id": "영통",
+      "name": "영통",
+      "geo": {
+        "lat": 37.2513378,
+        "lng": 127.0713229
+      },
+      "kind": "stop",
+      "osmId": 7287966294,
+      "region": "capital"
+    },
+    {
+      "id": "영통-2",
+      "name": "영통",
+      "geo": {
+        "lat": 37.2513838,
+        "lng": 127.0712437
+      },
+      "kind": "stop",
+      "osmId": 7287966296,
+      "region": "capital"
+    },
+    {
+      "id": "오근장",
+      "name": "오근장",
+      "geo": {
+        "lat": 36.6998966,
+        "lng": 127.4778612
+      },
+      "kind": "stop",
+      "osmId": 8560135440,
+      "region": "chungcheong-e"
+    },
+    {
+      "id": "오류동",
+      "name": "오류동",
+      "geo": {
+        "lat": 37.4940722,
+        "lng": 126.8434077
+      },
+      "kind": "major",
+      "osmId": 3174424017,
+      "region": "capital"
+    },
+    {
+      "id": "오류동-2",
+      "name": "오류동",
+      "geo": {
+        "lat": 37.4946257,
+        "lng": 126.8457134
+      },
+      "kind": "major",
+      "osmId": 5900500343,
+      "region": "capital"
+    },
+    {
+      "id": "오빈",
+      "name": "오빈",
+      "geo": {
+        "lat": 37.5061587,
+        "lng": 127.4738918
+      },
+      "kind": "stop",
+      "osmId": 5889529469,
+      "region": "capital"
+    },
+    {
+      "id": "오수",
+      "name": "오수",
+      "geo": {
+        "lat": 35.5430825,
+        "lng": 127.3204028
+      },
+      "kind": "stop",
+      "osmId": 368637440,
+      "region": "honam-e"
+    },
+    {
+      "id": "오이도",
+      "name": "오이도",
+      "geo": {
+        "lat": 37.3623497,
+        "lng": 126.7386441
+      },
+      "kind": "stop",
+      "osmId": 2066596170,
+      "region": "capital"
+    },
+    {
+      "id": "오이도-2",
+      "name": "오이도",
+      "geo": {
+        "lat": 37.3611078,
+        "lng": 126.738164
+      },
+      "kind": "stop",
+      "osmId": 5347779074,
+      "region": "capital"
+    },
+    {
+      "id": "옥천",
+      "name": "옥천",
+      "geo": {
+        "lat": 36.2977484,
+        "lng": 127.5653496
+      },
+      "kind": "stop",
+      "osmId": 368636272,
+      "region": "chungcheong-e"
+    },
+    {
+      "id": "온수",
+      "name": "온수",
+      "geo": {
+        "lat": 37.4920833,
+        "lng": 126.8228696
+      },
+      "kind": "stop",
+      "osmId": 355172823,
+      "region": "capital"
+    },
+    {
+      "id": "온수-2",
+      "name": "온수",
+      "geo": {
+        "lat": 37.4927108,
+        "lng": 126.8249531
+      },
+      "kind": "stop",
+      "osmId": 3174423882,
+      "region": "capital"
+    },
+    {
+      "id": "온수-3",
+      "name": "온수",
+      "geo": {
+        "lat": 37.4928248,
+        "lng": 126.8249056
+      },
+      "kind": "stop",
+      "osmId": 3174423898,
+      "region": "capital"
+    },
+    {
+      "id": "온수-4",
+      "name": "온수",
+      "geo": {
+        "lat": 37.4919928,
+        "lng": 126.8229565
+      },
+      "kind": "stop",
+      "osmId": 5814312744,
+      "region": "capital"
+    },
+    {
+      "id": "완사",
+      "name": "완사",
+      "geo": {
+        "lat": 35.1346067,
+        "lng": 127.9771708
+      },
+      "kind": "stop",
+      "osmId": 368637453,
+      "region": "yeongnam-w"
+    },
+    {
+      "id": "왕십리",
+      "name": "왕십리",
+      "geo": {
+        "lat": 37.5613457,
+        "lng": 127.0384326
+      },
+      "kind": "stop",
+      "osmId": 5890636979,
+      "region": "capital"
+    },
+    {
+      "id": "왕십리-2",
+      "name": "왕십리",
+      "geo": {
+        "lat": 37.5613326,
+        "lng": 127.0385807
+      },
+      "kind": "stop",
+      "osmId": 5890636980,
+      "region": "capital"
+    },
+    {
+      "id": "왜관",
+      "name": "왜관",
+      "geo": {
+        "lat": 35.9920486,
+        "lng": 128.4004803
+      },
+      "kind": "stop",
+      "osmId": 368636625,
+      "region": "yeongnam-e"
+    },
+    {
+      "id": "용문",
+      "name": "용문",
+      "geo": {
+        "lat": 37.4822294,
+        "lng": 127.59465
+      },
+      "kind": "stop",
+      "osmId": 368636728,
+      "region": "gangwon-s"
+    },
+    {
+      "id": "용문-2",
+      "name": "용문",
+      "geo": {
+        "lat": 37.4820467,
+        "lng": 127.5947947
+      },
+      "kind": "stop",
+      "osmId": 5889532187,
+      "region": "gangwon-s"
+    },
+    {
+      "id": "용문-3",
+      "name": "용문",
+      "geo": {
+        "lat": 37.4823229,
+        "lng": 127.5945812
+      },
+      "kind": "stop",
+      "osmId": 8661984027,
+      "region": "gangwon-s"
+    },
+    {
+      "id": "용문-4",
+      "name": "용문",
+      "geo": {
+        "lat": 37.4824127,
+        "lng": 127.5945575
+      },
+      "kind": "stop",
+      "osmId": 8661984028,
+      "region": "gangwon-s"
+    },
+    {
+      "id": "용산",
+      "name": "용산",
+      "geo": {
+        "lat": 37.5285081,
+        "lng": 126.9636297
+      },
+      "kind": "terminal",
+      "osmId": 3278844041,
+      "region": "capital"
+    },
+    {
+      "id": "용산-2",
+      "name": "용산",
+      "geo": {
+        "lat": 37.5305621,
+        "lng": 126.9663678
+      },
+      "kind": "terminal",
+      "osmId": 5893030219,
+      "region": "capital"
+    },
+    {
+      "id": "용산-3",
+      "name": "용산",
+      "geo": {
+        "lat": 37.5298447,
+        "lng": 126.9641833
+      },
+      "kind": "terminal",
+      "osmId": 7684673162,
+      "region": "capital"
+    },
+    {
+      "id": "용산-4",
+      "name": "용산",
+      "geo": {
+        "lat": 37.5300605,
+        "lng": 126.9641245
+      },
+      "kind": "terminal",
+      "osmId": 9432422062,
+      "region": "capital"
+    },
+    {
+      "id": "용산-5",
+      "name": "용산",
+      "geo": {
+        "lat": 37.5300937,
+        "lng": 126.9639028
+      },
+      "kind": "terminal",
+      "osmId": 9432422063,
+      "region": "capital"
+    },
+    {
+      "id": "용산-6",
+      "name": "용산",
+      "geo": {
+        "lat": 37.5298179,
+        "lng": 126.964208
+      },
+      "kind": "terminal",
+      "osmId": 9495056122,
+      "region": "capital"
+    },
+    {
+      "id": "운길산",
+      "name": "운길산",
+      "geo": {
+        "lat": 37.5547878,
+        "lng": 127.3098747
+      },
+      "kind": "stop",
+      "osmId": 5890164145,
+      "region": "capital"
+    },
+    {
+      "id": "운정",
+      "name": "운정",
+      "geo": {
+        "lat": 37.725329,
+        "lng": 126.7670452
+      },
+      "kind": "stop",
+      "osmId": 4699450803,
+      "region": "capital"
+    },
+    {
+      "id": "운정-2",
+      "name": "운정",
+      "geo": {
+        "lat": 37.7245774,
+        "lng": 126.7667245
+      },
+      "kind": "stop",
+      "osmId": 10743068854,
+      "region": "capital"
+    },
+    {
+      "id": "운정-3",
+      "name": "운정",
+      "geo": {
+        "lat": 37.7262417,
+        "lng": 126.7674433
+      },
+      "kind": "stop",
+      "osmId": 10743068855,
+      "region": "capital"
+    },
+    {
+      "id": "울산",
+      "name": "울산",
+      "geo": {
+        "lat": 35.5513139,
+        "lng": 129.1379303
+      },
+      "kind": "stop",
+      "osmId": 1657629122,
+      "region": "yeongnam-e"
+    },
+    {
+      "id": "원당",
+      "name": "원당",
+      "geo": {
+        "lat": 37.6523882,
+        "lng": 126.8424326
+      },
+      "kind": "stop",
+      "osmId": 5991942705,
+      "region": "capital"
+    },
+    {
+      "id": "원당-2",
+      "name": "원당",
+      "geo": {
+        "lat": 37.6538264,
+        "lng": 126.8433973
+      },
+      "kind": "stop",
+      "osmId": 5991943823,
+      "region": "capital"
+    },
+    {
+      "id": "원덕",
+      "name": "원덕",
+      "geo": {
+        "lat": 37.4687663,
+        "lng": 127.5468697
+      },
+      "kind": "stop",
+      "osmId": 1169237755,
+      "region": "capital"
+    },
+    {
+      "id": "원덕-2",
+      "name": "원덕",
+      "geo": {
+        "lat": 37.4689667,
+        "lng": 127.5454542
+      },
+      "kind": "stop",
+      "osmId": 5889532072,
+      "region": "capital"
+    },
+    {
+      "id": "원덕-3",
+      "name": "원덕",
+      "geo": {
+        "lat": 37.4686581,
+        "lng": 127.547678
+      },
+      "kind": "stop",
+      "osmId": 5889532073,
+      "region": "capital"
+    },
+    {
+      "id": "원릉",
+      "name": "원릉",
+      "geo": {
+        "lat": 37.6626396,
+        "lng": 126.8399564
+      },
+      "kind": "stop",
+      "osmId": 7394341200,
+      "region": "capital"
+    },
+    {
+      "id": "원릉-2",
+      "name": "원릉",
+      "geo": {
+        "lat": 37.6627007,
+        "lng": 126.8400195
+      },
+      "kind": "stop",
+      "osmId": 12441461843,
+      "region": "capital"
+    },
+    {
+      "id": "원인재",
+      "name": "원인재",
+      "geo": {
+        "lat": 37.4127785,
+        "lng": 126.6871967
+      },
+      "kind": "stop",
+      "osmId": 5204050235,
+      "region": "capital"
+    },
+    {
+      "id": "원인재-2",
+      "name": "원인재",
+      "geo": {
+        "lat": 37.4136809,
+        "lng": 126.6856687
+      },
+      "kind": "stop",
+      "osmId": 5910775695,
+      "region": "capital"
+    },
+    {
+      "id": "원인재-3",
+      "name": "원인재",
+      "geo": {
+        "lat": 37.4131241,
+        "lng": 126.6865914
+      },
+      "kind": "stop",
+      "osmId": 7902422674,
+      "region": "capital"
+    },
+    {
+      "id": "원종",
+      "name": "원종",
+      "geo": {
+        "lat": 37.5238457,
+        "lng": 126.8048614
+      },
+      "kind": "stop",
+      "osmId": 9417728897,
+      "region": "capital"
+    },
+    {
+      "id": "원종-2",
+      "name": "원종",
+      "geo": {
+        "lat": 37.5221625,
+        "lng": 126.8049364
+      },
+      "kind": "stop",
+      "osmId": 11015720679,
+      "region": "capital"
+    },
+    {
+      "id": "원종-3",
+      "name": "원종",
+      "geo": {
+        "lat": 37.5259322,
+        "lng": 126.8048053
+      },
+      "kind": "stop",
+      "osmId": 11015720682,
+      "region": "capital"
+    },
+    {
+      "id": "원주",
+      "name": "원주",
+      "geo": {
+        "lat": 37.3164083,
+        "lng": 127.9228206
+      },
+      "kind": "stop",
+      "osmId": 8305399629,
+      "region": "gangwon-s"
+    },
+    {
+      "id": "원흥",
+      "name": "원흥",
+      "geo": {
+        "lat": 37.6505228,
+        "lng": 126.8737642
+      },
+      "kind": "stop",
+      "osmId": 5991943836,
+      "region": "capital"
+    },
+    {
+      "id": "원흥-2",
+      "name": "원흥",
+      "geo": {
+        "lat": 37.6504946,
+        "lng": 126.8737376
+      },
+      "kind": "stop",
+      "osmId": 5991943866,
+      "region": "capital"
+    },
+    {
+      "id": "월곶",
+      "name": "월곶",
+      "geo": {
+        "lat": 37.3917938,
+        "lng": 126.7427001
+      },
+      "kind": "stop",
+      "osmId": 5320511383,
+      "region": "capital"
+    },
+    {
+      "id": "월곶-2",
+      "name": "월곶",
+      "geo": {
+        "lat": 37.3914319,
+        "lng": 126.7430665
+      },
+      "kind": "stop",
+      "osmId": 5907965078,
+      "region": "capital"
+    },
+    {
+      "id": "월롱",
+      "name": "월롱",
+      "geo": {
+        "lat": 37.796251,
+        "lng": 126.7925749
+      },
+      "kind": "stop",
+      "osmId": 368638013,
+      "region": "capital"
+    },
+    {
+      "id": "월롱-2",
+      "name": "월롱",
+      "geo": {
+        "lat": 37.7955006,
+        "lng": 126.792297
+      },
+      "kind": "stop",
+      "osmId": 5890815219,
+      "region": "capital"
+    },
+    {
+      "id": "월롱-3",
+      "name": "월롱",
+      "geo": {
+        "lat": 37.7974275,
+        "lng": 126.7930258
+      },
+      "kind": "stop",
+      "osmId": 5890815220,
+      "region": "capital"
+    },
+    {
+      "id": "월포",
+      "name": "월포",
+      "geo": {
+        "lat": 36.2040057,
+        "lng": 129.3664017
+      },
+      "kind": "stop",
+      "osmId": 5487472514,
+      "region": "yeongnam-e"
+    },
+    {
+      "id": "음성",
+      "name": "음성",
+      "geo": {
+        "lat": 36.9257112,
+        "lng": 127.7039449
+      },
+      "kind": "stop",
+      "osmId": 3649543267,
+      "region": "chungcheong-e"
+    },
+    {
+      "id": "의성",
+      "name": "의성",
+      "geo": {
+        "lat": 36.35336,
+        "lng": 128.693128
+      },
+      "kind": "stop",
+      "osmId": 368637495,
+      "region": "yeongnam-e"
+    },
+    {
+      "id": "의정부",
+      "name": "의정부",
+      "geo": {
+        "lat": 37.7384163,
+        "lng": 127.0457074
+      },
+      "kind": "stop",
+      "osmId": 12518370670,
+      "region": "capital"
+    },
+    {
+      "id": "의정부-2",
+      "name": "의정부",
+      "geo": {
+        "lat": 37.7384262,
+        "lng": 127.0458077
+      },
+      "kind": "stop",
+      "osmId": 12518370671,
+      "region": "capital"
+    },
+    {
+      "id": "이매",
+      "name": "이매",
+      "geo": {
+        "lat": 37.39464,
+        "lng": 127.1284003
+      },
+      "kind": "stop",
+      "osmId": 5882162364,
+      "region": "capital"
+    },
+    {
+      "id": "이매-2",
+      "name": "이매",
+      "geo": {
+        "lat": 37.3953023,
+        "lng": 127.1282395
+      },
+      "kind": "stop",
+      "osmId": 7908597459,
+      "region": "capital"
+    },
+    {
+      "id": "이양",
+      "name": "이양",
+      "geo": {
+        "lat": 34.8915516,
+        "lng": 126.9898739
+      },
+      "kind": "stop",
+      "osmId": 368637872,
+      "region": "honam-w"
+    },
+    {
+      "id": "이원",
+      "name": "이원",
+      "geo": {
+        "lat": 36.243989,
+        "lng": 127.6186518
+      },
+      "kind": "stop",
+      "osmId": 368637509,
+      "region": "chungcheong-e"
+    },
+    {
+      "id": "이천",
+      "name": "이천",
+      "geo": {
+        "lat": 37.2642411,
+        "lng": 127.4422242
+      },
+      "kind": "stop",
+      "osmId": 5930638347,
+      "region": "capital"
+    },
+    {
+      "id": "익산",
+      "name": "익산",
+      "geo": {
+        "lat": 35.9412564,
+        "lng": 126.9459134
+      },
+      "kind": "stop",
+      "osmId": 7839145082,
+      "region": "honam-e"
+    },
+    {
+      "id": "익산-2",
+      "name": "익산",
+      "geo": {
+        "lat": 35.9392523,
+        "lng": 126.9452751
+      },
+      "kind": "stop",
+      "osmId": 7880740609,
+      "region": "honam-e"
+    },
+    {
+      "id": "익산-3",
+      "name": "익산",
+      "geo": {
+        "lat": 35.9391743,
+        "lng": 126.9455994
+      },
+      "kind": "stop",
+      "osmId": 7880740611,
+      "region": "honam-e"
+    },
+    {
+      "id": "익산-4",
+      "name": "익산",
+      "geo": {
+        "lat": 35.9392179,
+        "lng": 126.9454056
+      },
+      "kind": "stop",
+      "osmId": 7994627874,
+      "region": "honam-e"
+    },
+    {
+      "id": "인천논현",
+      "name": "인천논현",
+      "geo": {
+        "lat": 37.4008782,
+        "lng": 126.7235615
+      },
+      "kind": "terminal",
+      "osmId": 5907965000,
+      "region": "capital"
+    },
+    {
+      "id": "인천논현-2",
+      "name": "인천논현",
+      "geo": {
+        "lat": 37.4004832,
+        "lng": 126.7215322
+      },
+      "kind": "terminal",
+      "osmId": 5907965001,
+      "region": "capital"
+    },
+    {
+      "id": "인천논현-3",
+      "name": "인천논현",
+      "geo": {
+        "lat": 37.4006866,
+        "lng": 126.7225648
+      },
+      "kind": "terminal",
+      "osmId": 5907965015,
+      "region": "capital"
+    },
+    {
+      "id": "인하대",
+      "name": "인하대",
+      "geo": {
+        "lat": 37.4476431,
+        "lng": 126.6500767
+      },
+      "kind": "stop",
+      "osmId": 5910775268,
+      "region": "capital"
+    },
+    {
+      "id": "일로",
+      "name": "일로",
+      "geo": {
+        "lat": 34.8485411,
+        "lng": 126.4770913
+      },
+      "kind": "stop",
+      "osmId": 10678348095,
+      "region": "honam-w"
+    },
+    {
+      "id": "일산",
+      "name": "일산",
+      "geo": {
+        "lat": 37.6822186,
+        "lng": 126.769498
+      },
+      "kind": "stop",
+      "osmId": 368636257,
+      "region": "capital"
+    },
+    {
+      "id": "일산-2",
+      "name": "일산",
+      "geo": {
+        "lat": 37.682014,
+        "lng": 126.7698544
+      },
+      "kind": "stop",
+      "osmId": 5891337061,
+      "region": "capital"
+    },
+    {
+      "id": "일산-3",
+      "name": "일산",
+      "geo": {
+        "lat": 37.6821094,
+        "lng": 126.7699182
+      },
+      "kind": "stop",
+      "osmId": 5891337062,
+      "region": "capital"
+    },
+    {
+      "id": "일신",
+      "name": "일신",
+      "geo": {
+        "lat": 37.4453582,
+        "lng": 127.6890047
+      },
+      "kind": "major",
+      "osmId": 9007807571,
+      "region": "gangwon-s"
+    },
+    {
+      "id": "일영",
+      "name": "일영",
+      "geo": {
+        "lat": 37.7005712,
+        "lng": 126.9289695
+      },
+      "kind": "stop",
+      "osmId": 368637985,
+      "region": "capital"
+    },
+    {
+      "id": "일영-2",
+      "name": "일영",
+      "geo": {
+        "lat": 37.7006452,
+        "lng": 126.9290401
+      },
+      "kind": "stop",
+      "osmId": 582881515,
+      "region": "capital"
+    },
+    {
+      "id": "일영-3",
+      "name": "일영",
+      "geo": {
+        "lat": 37.70067,
+        "lng": 126.9290009
+      },
+      "kind": "stop",
+      "osmId": 12522871364,
+      "region": "capital"
+    },
+    {
+      "id": "임성리",
+      "name": "임성리",
+      "geo": {
+        "lat": 34.8204653,
+        "lng": 126.435209
+      },
+      "kind": "stop",
+      "osmId": 8236896050,
+      "region": "honam-w"
+    },
+    {
+      "id": "임실",
+      "name": "임실",
+      "geo": {
+        "lat": 35.6331938,
+        "lng": 127.2902071
+      },
+      "kind": "stop",
+      "osmId": 946636583,
+      "region": "honam-e"
+    },
+    {
+      "id": "입석리",
+      "name": "입석리",
+      "geo": {
+        "lat": 37.1986389,
+        "lng": 128.2983291
+      },
+      "kind": "stop",
+      "osmId": 368636454,
+      "region": "gangwon-s"
+    },
+    {
+      "id": "장동",
+      "name": "장동",
+      "geo": {
+        "lat": 34.7533238,
+        "lng": 126.9952703
+      },
+      "kind": "major",
+      "osmId": 7106135784,
+      "region": "honam-w"
+    },
+    {
+      "id": "장사",
+      "name": "장사",
+      "geo": {
+        "lat": 36.2841414,
+        "lng": 129.3691361
+      },
+      "kind": "stop",
+      "osmId": 5487467993,
+      "region": "yeongnam-e"
+    },
+    {
+      "id": "장성",
+      "name": "장성",
+      "geo": {
+        "lat": 35.3001204,
+        "lng": 126.7796823
+      },
+      "kind": "stop",
+      "osmId": 7839157576,
+      "region": "honam-w"
+    },
+    {
+      "id": "장성-2",
+      "name": "장성",
+      "geo": {
+        "lat": 35.2983134,
+        "lng": 126.7796162
+      },
+      "kind": "stop",
+      "osmId": 8193721143,
+      "region": "honam-w"
+    },
+    {
+      "id": "장항",
+      "name": "장항",
+      "geo": {
+        "lat": 36.0400309,
+        "lng": 126.7153815
+      },
+      "kind": "stop",
+      "osmId": 368637537,
+      "region": "honam-e"
+    },
+    {
+      "id": "장흥",
+      "name": "장흥",
+      "geo": {
+        "lat": 37.7186862,
+        "lng": 126.9416098
+      },
+      "kind": "stop",
+      "osmId": 7394341197,
+      "region": "capital"
+    },
+    {
+      "id": "장흥-2",
+      "name": "장흥",
+      "geo": {
+        "lat": 37.718711,
+        "lng": 126.9415675
+      },
+      "kind": "stop",
+      "osmId": 12522871363,
+      "region": "capital"
+    },
+    {
+      "id": "전남장흥",
+      "name": "전남장흥",
+      "geo": {
+        "lat": 34.6690876,
+        "lng": 126.9110592
+      },
+      "kind": "major",
+      "osmId": 7106197685,
+      "region": "honam-w"
+    },
+    {
+      "id": "전주",
+      "name": "전주",
+      "geo": {
+        "lat": 35.8500537,
+        "lng": 127.1623649
+      },
+      "kind": "stop",
+      "osmId": 368636231,
+      "region": "honam-e"
+    },
+    {
+      "id": "전주-2",
+      "name": "전주",
+      "geo": {
+        "lat": 35.8500057,
+        "lng": 127.1623472
+      },
+      "kind": "stop",
+      "osmId": 8145305752,
+      "region": "honam-e"
+    },
+    {
+      "id": "전주-3",
+      "name": "전주",
+      "geo": {
+        "lat": 35.8499977,
+        "lng": 127.1623071
+      },
+      "kind": "stop",
+      "osmId": 8145305754,
+      "region": "honam-e"
+    },
+    {
+      "id": "정부과천청사",
+      "name": "정부과천청사",
+      "geo": {
+        "lat": 37.4264288,
+        "lng": 126.9897471
+      },
+      "kind": "stop",
+      "osmId": 6035746709,
+      "region": "capital"
+    },
+    {
+      "id": "정읍",
+      "name": "정읍",
+      "geo": {
+        "lat": 35.5757734,
+        "lng": 126.8419169
+      },
+      "kind": "stop",
+      "osmId": 7839157504,
+      "region": "honam-e"
+    },
+    {
+      "id": "정자",
+      "name": "정자",
+      "geo": {
+        "lat": 37.366234,
+        "lng": 127.1081139
+      },
+      "kind": "stop",
+      "osmId": 7908597461,
+      "region": "capital"
+    },
+    {
+      "id": "제천",
+      "name": "제천",
+      "geo": {
+        "lat": 37.1270743,
+        "lng": 128.2059637
+      },
+      "kind": "terminal",
+      "osmId": 5274520073,
+      "region": "gangwon-s"
+    },
+    {
+      "id": "주덕",
+      "name": "주덕",
+      "geo": {
+        "lat": 36.9731205,
+        "lng": 127.8028376
+      },
+      "kind": "stop",
+      "osmId": 3649529962,
+      "region": "chungcheong-e"
+    },
+    {
+      "id": "주엽",
+      "name": "주엽",
+      "geo": {
+        "lat": 37.670111,
+        "lng": 126.7612341
+      },
+      "kind": "stop",
+      "osmId": 355173042,
+      "region": "capital"
+    },
+    {
+      "id": "주엽-2",
+      "name": "주엽",
+      "geo": {
+        "lat": 37.6701755,
+        "lng": 126.7612457
+      },
+      "kind": "stop",
+      "osmId": 5991942711,
+      "region": "capital"
+    },
+    {
+      "id": "중랑",
+      "name": "중랑",
+      "geo": {
+        "lat": 37.5946995,
+        "lng": 127.0753534
+      },
+      "kind": "stop",
+      "osmId": 5890637409,
+      "region": "capital"
+    },
+    {
+      "id": "중랑-2",
+      "name": "중랑",
+      "geo": {
+        "lat": 37.595224,
+        "lng": 127.0771185
+      },
+      "kind": "stop",
+      "osmId": 5890637410,
+      "region": "capital"
+    },
+    {
+      "id": "중리",
+      "name": "중리",
+      "geo": {
+        "lat": 35.2496799,
+        "lng": 128.5191791
+      },
+      "kind": "stop",
+      "osmId": 13472835117,
+      "region": "yeongnam-w"
+    },
+    {
+      "id": "증평",
+      "name": "증평",
+      "geo": {
+        "lat": 36.778052,
+        "lng": 127.583969
+      },
+      "kind": "stop",
+      "osmId": 368636466,
+      "region": "chungcheong-e"
+    },
+    {
+      "id": "지천",
+      "name": "지천",
+      "geo": {
+        "lat": 35.8973951,
+        "lng": 128.5001806
+      },
+      "kind": "stop",
+      "osmId": 368638049,
+      "region": "yeongnam-e"
+    },
+    {
+      "id": "지평",
+      "name": "지평",
+      "geo": {
+        "lat": 37.47681,
+        "lng": 127.6290656
+      },
+      "kind": "stop",
+      "osmId": 368637884,
+      "region": "gangwon-s"
+    },
+    {
+      "id": "지평-2",
+      "name": "지평",
+      "geo": {
+        "lat": 37.4768122,
+        "lng": 127.6288612
+      },
+      "kind": "stop",
+      "osmId": 5889532221,
+      "region": "gangwon-s"
+    },
+    {
+      "id": "지평-3",
+      "name": "지평",
+      "geo": {
+        "lat": 37.4777118,
+        "lng": 127.627573
+      },
+      "kind": "stop",
+      "osmId": 5889532222,
+      "region": "gangwon-s"
+    },
+    {
+      "id": "지평-4",
+      "name": "지평",
+      "geo": {
+        "lat": 37.4764253,
+        "lng": 127.6299567
+      },
+      "kind": "stop",
+      "osmId": 5889532223,
+      "region": "gangwon-s"
+    },
+    {
+      "id": "지평-5",
+      "name": "지평",
+      "geo": {
+        "lat": 37.4763468,
+        "lng": 127.629877
+      },
+      "kind": "stop",
+      "osmId": 5889532224,
+      "region": "gangwon-s"
+    },
+    {
+      "id": "진부오대산",
+      "name": "진부(오대산)",
+      "geo": {
+        "lat": 37.6425685,
+        "lng": 128.5748224
+      },
+      "kind": "stop",
+      "osmId": 10591459522,
+      "region": "gangwon-s"
+    },
+    {
+      "id": "진상",
+      "name": "진상",
+      "geo": {
+        "lat": 35.0150843,
+        "lng": 127.7197252
+      },
+      "kind": "stop",
+      "osmId": 8998267344,
+      "region": "yeongnam-w"
+    },
+    {
+      "id": "진주",
+      "name": "진주",
+      "geo": {
+        "lat": 35.1501201,
+        "lng": 128.1183494
+      },
+      "kind": "stop",
+      "osmId": 4691568063,
+      "region": "yeongnam-w"
+    },
+    {
+      "id": "천마산",
+      "name": "천마산",
+      "geo": {
+        "lat": 37.6592164,
+        "lng": 127.2850496
+      },
+      "kind": "stop",
+      "osmId": 5881815171,
+      "region": "capital"
+    },
+    {
+      "id": "청도",
+      "name": "청도",
+      "geo": {
+        "lat": 35.6398546,
+        "lng": 128.7461654
+      },
+      "kind": "stop",
+      "osmId": 10694582694,
+      "region": "yeongnam-e"
+    },
+    {
+      "id": "청량리",
+      "name": "청량리",
+      "geo": {
+        "lat": 37.5807488,
+        "lng": 127.0480007
+      },
+      "kind": "stop",
+      "osmId": 8390160495,
+      "region": "capital"
+    },
+    {
+      "id": "청령포",
+      "name": "청령포",
+      "geo": {
+        "lat": 37.1706749,
+        "lng": 128.4496819
+      },
+      "kind": "stop",
+      "osmId": 4767326624,
+      "region": "gangwon-s"
+    },
+    {
+      "id": "청명",
+      "name": "청명",
+      "geo": {
+        "lat": 37.2599557,
+        "lng": 127.0795065
+      },
+      "kind": "stop",
+      "osmId": 5878492812,
+      "region": "capital"
+    },
+    {
+      "id": "청명-2",
+      "name": "청명",
+      "geo": {
+        "lat": 37.2599984,
+        "lng": 127.0794894
+      },
+      "kind": "stop",
+      "osmId": 7287966289,
+      "region": "capital"
+    },
+    {
+      "id": "청명-3",
+      "name": "청명",
+      "geo": {
+        "lat": 37.2599671,
+        "lng": 127.0795655
+      },
+      "kind": "stop",
+      "osmId": 7287966290,
+      "region": "capital"
+    },
+    {
+      "id": "청주공항",
+      "name": "청주공항",
+      "geo": {
+        "lat": 36.7217992,
+        "lng": 127.4896373
+      },
+      "kind": "terminal",
+      "osmId": 4631438436,
+      "region": "chungcheong-e"
+    },
+    {
+      "id": "청천",
+      "name": "청천",
+      "geo": {
+        "lat": 35.8808786,
+        "lng": 128.7694217
+      },
+      "kind": "stop",
+      "osmId": 368637607,
+      "region": "yeongnam-e"
+    },
+    {
+      "id": "청평",
+      "name": "청평",
+      "geo": {
+        "lat": 37.735508,
+        "lng": 127.4266359
+      },
+      "kind": "stop",
+      "osmId": 5881815521,
+      "region": "capital"
+    },
+    {
+      "id": "초월",
+      "name": "초월",
+      "geo": {
+        "lat": 37.3733642,
+        "lng": 127.2999492
+      },
+      "kind": "stop",
+      "osmId": 13589111847,
+      "region": "capital"
+    },
+    {
+      "id": "초지",
+      "name": "초지",
+      "geo": {
+        "lat": 37.3198656,
+        "lng": 126.8079736
+      },
+      "kind": "stop",
+      "osmId": 5921531579,
+      "region": "capital"
+    },
+    {
+      "id": "춘천",
+      "name": "춘천",
+      "geo": {
+        "lat": 37.8845604,
+        "lng": 127.716664
+      },
+      "kind": "terminal",
+      "osmId": 5821698813,
+      "region": "gangwon-s"
+    },
+    {
+      "id": "춘천-2",
+      "name": "춘천",
+      "geo": {
+        "lat": 37.8845833,
+        "lng": 127.7164645
+      },
+      "kind": "terminal",
+      "osmId": 5881583632,
+      "region": "gangwon-s"
+    },
+    {
+      "id": "춘천-3",
+      "name": "춘천",
+      "geo": {
+        "lat": 37.8844617,
+        "lng": 127.7168043
+      },
+      "kind": "terminal",
+      "osmId": 5881583633,
+      "region": "gangwon-s"
+    },
+    {
+      "id": "춘천-4",
+      "name": "춘천",
+      "geo": {
+        "lat": 37.8845114,
+        "lng": 127.7166653
+      },
+      "kind": "terminal",
+      "osmId": 5881583634,
+      "region": "gangwon-s"
+    },
+    {
+      "id": "춘천-5",
+      "name": "춘천",
+      "geo": {
+        "lat": 37.8845276,
+        "lng": 127.7166203
+      },
+      "kind": "terminal",
+      "osmId": 5881583635,
+      "region": "gangwon-s"
+    },
+    {
+      "id": "탄부",
+      "name": "탄부",
+      "geo": {
+        "lat": 37.1833577,
+        "lng": 128.5091641
+      },
+      "kind": "stop",
+      "osmId": 4767326709,
+      "region": "gangwon-s"
+    },
+    {
+      "id": "탄현",
+      "name": "탄현",
+      "geo": {
+        "lat": 37.6941052,
+        "lng": 126.7610261
+      },
+      "kind": "stop",
+      "osmId": 5442183525,
+      "region": "capital"
+    },
+    {
+      "id": "탄현-2",
+      "name": "탄현",
+      "geo": {
+        "lat": 37.6946855,
+        "lng": 126.761013
+      },
+      "kind": "stop",
+      "osmId": 5891337069,
+      "region": "capital"
+    },
+    {
+      "id": "탄현-3",
+      "name": "탄현",
+      "geo": {
+        "lat": 37.6931171,
+        "lng": 126.7610484
+      },
+      "kind": "stop",
+      "osmId": 5891337070,
+      "region": "capital"
+    },
+    {
+      "id": "태평",
+      "name": "태평",
+      "geo": {
+        "lat": 37.4397127,
+        "lng": 127.1277696
+      },
+      "kind": "stop",
+      "osmId": 6312484770,
+      "region": "capital"
+    },
+    {
+      "id": "태화강",
+      "name": "태화강",
+      "geo": {
+        "lat": 35.5388089,
+        "lng": 129.3540107
+      },
+      "kind": "stop",
+      "osmId": 368636558,
+      "region": "yeongnam-e"
+    },
+    {
+      "id": "태화강-2",
+      "name": "태화강",
+      "geo": {
+        "lat": 35.5382759,
+        "lng": 129.3536926
+      },
+      "kind": "stop",
+      "osmId": 9375902259,
+      "region": "yeongnam-e"
+    },
+    {
+      "id": "태화강-3",
+      "name": "태화강",
+      "geo": {
+        "lat": 35.5382157,
+        "lng": 129.3538592
+      },
+      "kind": "stop",
+      "osmId": 9375902260,
+      "region": "yeongnam-e"
+    },
+    {
+      "id": "태화강-4",
+      "name": "태화강",
+      "geo": {
+        "lat": 35.5382628,
+        "lng": 129.3537415
+      },
+      "kind": "stop",
+      "osmId": 9375902261,
+      "region": "yeongnam-e"
+    },
+    {
+      "id": "태화강-5",
+      "name": "태화강",
+      "geo": {
+        "lat": 35.538327,
+        "lng": 129.3535779
+      },
+      "kind": "stop",
+      "osmId": 10066780211,
+      "region": "yeongnam-e"
+    },
+    {
+      "id": "퇴계원",
+      "name": "퇴계원",
+      "geo": {
+        "lat": 37.6482557,
+        "lng": 127.1435322
+      },
+      "kind": "stop",
+      "osmId": 5884250531,
+      "region": "capital"
+    },
+    {
+      "id": "파주",
+      "name": "파주",
+      "geo": {
+        "lat": 37.8150577,
+        "lng": 126.7924283
+      },
+      "kind": "stop",
+      "osmId": 436402743,
+      "region": "capital"
+    },
+    {
+      "id": "파주-2",
+      "name": "파주",
+      "geo": {
+        "lat": 37.814238,
+        "lng": 126.7926805
+      },
+      "kind": "stop",
+      "osmId": 5890815485,
+      "region": "capital"
+    },
+    {
+      "id": "파주-3",
+      "name": "파주",
+      "geo": {
+        "lat": 37.8157295,
+        "lng": 126.7922097
+      },
+      "kind": "stop",
+      "osmId": 5890815486,
+      "region": "capital"
+    },
+    {
+      "id": "판교",
+      "name": "판교",
+      "geo": {
+        "lat": 37.3946974,
+        "lng": 127.1115671
+      },
+      "kind": "stop",
+      "osmId": 5927786494,
+      "region": "capital"
+    },
+    {
+      "id": "판교-2",
+      "name": "판교",
+      "geo": {
+        "lat": 37.3947577,
+        "lng": 127.1115664
+      },
+      "kind": "stop",
+      "osmId": 5927786495,
+      "region": "capital"
+    },
+    {
+      "id": "판교-3",
+      "name": "판교",
+      "geo": {
+        "lat": 36.1556495,
+        "lng": 126.6798745
+      },
+      "kind": "stop",
+      "osmId": 368636598,
+      "region": "honam-e"
+    },
+    {
+      "id": "팔당",
+      "name": "팔당",
+      "geo": {
+        "lat": 37.5474851,
+        "lng": 127.243806
+      },
+      "kind": "stop",
+      "osmId": 5447332140,
+      "region": "capital"
+    },
+    {
+      "id": "평내호평",
+      "name": "평내호평",
+      "geo": {
+        "lat": 37.6532144,
+        "lng": 127.2444899
+      },
+      "kind": "stop",
+      "osmId": 5881815147,
+      "region": "capital"
+    },
+    {
+      "id": "평창",
+      "name": "평창",
+      "geo": {
+        "lat": 37.5619574,
+        "lng": 128.4300343
+      },
+      "kind": "stop",
+      "osmId": 4880228659,
+      "region": "gangwon-s"
+    },
+    {
+      "id": "포항",
+      "name": "포항",
+      "geo": {
+        "lat": 36.0712333,
+        "lng": 129.3426784
+      },
+      "kind": "terminal",
+      "osmId": 9044855253,
+      "region": "yeongnam-e"
+    },
+    {
+      "id": "풍산",
+      "name": "풍산",
+      "geo": {
+        "lat": 37.6723483,
+        "lng": 126.7862433
+      },
+      "kind": "stop",
+      "osmId": 2240495169,
+      "region": "capital"
+    },
+    {
+      "id": "풍산-2",
+      "name": "풍산",
+      "geo": {
+        "lat": 37.6728688,
+        "lng": 126.7859221
+      },
+      "kind": "stop",
+      "osmId": 5891337012,
+      "region": "capital"
+    },
+    {
+      "id": "풍산-3",
+      "name": "풍산",
+      "geo": {
+        "lat": 37.6716106,
+        "lng": 126.7867036
+      },
+      "kind": "stop",
+      "osmId": 5891337013,
+      "region": "capital"
+    },
+    {
+      "id": "하동",
+      "name": "하동",
+      "geo": {
+        "lat": 35.0638799,
+        "lng": 127.7616118
+      },
+      "kind": "major",
+      "osmId": 10296593753,
+      "region": "yeongnam-w"
+    },
+    {
+      "id": "하양",
+      "name": "하양",
+      "geo": {
+        "lat": 35.909587,
+        "lng": 128.81844
+      },
+      "kind": "stop",
+      "osmId": 8221953269,
+      "region": "yeongnam-e"
+    },
+    {
+      "id": "한국항공대",
+      "name": "한국항공대",
+      "geo": {
+        "lat": 37.6027807,
+        "lng": 126.8683965
+      },
+      "kind": "stop",
+      "osmId": 2090733287,
+      "region": "capital"
+    },
+    {
+      "id": "한국항공대-2",
+      "name": "한국항공대",
+      "geo": {
+        "lat": 37.6032316,
+        "lng": 126.8677587
+      },
+      "kind": "stop",
+      "osmId": 5891334845,
+      "region": "capital"
+    },
+    {
+      "id": "한국항공대-3",
+      "name": "한국항공대",
+      "geo": {
+        "lat": 37.6022601,
+        "lng": 126.8689497
+      },
+      "kind": "stop",
+      "osmId": 5891334846,
+      "region": "capital"
+    },
+    {
+      "id": "한국항공대-4",
+      "name": "한국항공대",
+      "geo": {
+        "lat": 37.6033292,
+        "lng": 126.8678911
+      },
+      "kind": "stop",
+      "osmId": 5891334847,
+      "region": "capital"
+    },
+    {
+      "id": "한국항공대-5",
+      "name": "한국항공대",
+      "geo": {
+        "lat": 37.6023531,
+        "lng": 126.8690867
+      },
+      "kind": "stop",
+      "osmId": 5891334848,
+      "region": "capital"
+    },
+    {
+      "id": "한대앞",
+      "name": "한대앞",
+      "geo": {
+        "lat": 37.3103831,
+        "lng": 126.8527773
+      },
+      "kind": "stop",
+      "osmId": 355173115,
+      "region": "capital"
+    },
+    {
+      "id": "한대앞-2",
+      "name": "한대앞",
+      "geo": {
+        "lat": 37.3090697,
+        "lng": 126.8544664
+      },
+      "kind": "stop",
+      "osmId": 7783726043,
+      "region": "capital"
+    },
+    {
+      "id": "함안",
+      "name": "함안",
+      "geo": {
+        "lat": 35.2493254,
+        "lng": 128.4246585
+      },
+      "kind": "stop",
+      "osmId": 13676737826,
+      "region": "yeongnam-w"
+    },
+    {
+      "id": "함열",
+      "name": "함열",
+      "geo": {
+        "lat": 36.0801666,
+        "lng": 126.9565697
+      },
+      "kind": "stop",
+      "osmId": 368637685,
+      "region": "chungcheong-w"
+    },
+    {
+      "id": "함평",
+      "name": "함평",
+      "geo": {
+        "lat": 35.0236844,
+        "lng": 126.5390794
+      },
+      "kind": "stop",
+      "osmId": 8236839399,
+      "region": "honam-w"
+    },
+    {
+      "id": "해남",
+      "name": "해남",
+      "geo": {
+        "lat": 34.6369981,
+        "lng": 126.6372997
+      },
+      "kind": "major",
+      "osmId": 9021551363,
+      "region": "honam-w"
+    },
+    {
+      "id": "행신",
+      "name": "행신",
+      "geo": {
+        "lat": 37.612035,
+        "lng": 126.834058
+      },
+      "kind": "major",
+      "osmId": 5442185227,
+      "region": "capital"
+    },
+    {
+      "id": "행신-2",
+      "name": "행신",
+      "geo": {
+        "lat": 37.6115788,
+        "lng": 126.8363769
+      },
+      "kind": "major",
+      "osmId": 9113069823,
+      "region": "capital"
+    },
+    {
+      "id": "행신-3",
+      "name": "행신",
+      "geo": {
+        "lat": 37.611488,
+        "lng": 126.8363663
+      },
+      "kind": "major",
+      "osmId": 9113069824,
+      "region": "capital"
+    },
+    {
+      "id": "호구포",
+      "name": "호구포",
+      "geo": {
+        "lat": 37.4012777,
+        "lng": 126.7095236
+      },
+      "kind": "major",
+      "osmId": 5907964981,
+      "region": "capital"
+    },
+    {
+      "id": "호구포-2",
+      "name": "호구포",
+      "geo": {
+        "lat": 37.4020968,
+        "lng": 126.7077547
+      },
+      "kind": "major",
+      "osmId": 5907964982,
+      "region": "capital"
+    },
+    {
+      "id": "호구포-3",
+      "name": "호구포",
+      "geo": {
+        "lat": 37.4016902,
+        "lng": 126.7086388
+      },
+      "kind": "major",
+      "osmId": 5907964998,
+      "region": "capital"
+    },
+    {
+      "id": "화순",
+      "name": "화순",
+      "geo": {
+        "lat": 35.0513137,
+        "lng": 126.9631644
+      },
+      "kind": "stop",
+      "osmId": 9907371996,
+      "region": "honam-w"
+    },
+    {
+      "id": "횡성",
+      "name": "횡성",
+      "geo": {
+        "lat": 37.4828074,
+        "lng": 128.0104835
+      },
+      "kind": "stop",
+      "osmId": 7397984719,
+      "region": "gangwon-s"
+    },
+    {
+      "id": "횡천",
+      "name": "횡천",
+      "geo": {
+        "lat": 35.0992713,
+        "lng": 127.8016787
+      },
+      "kind": "stop",
+      "osmId": 4691577004,
+      "region": "yeongnam-w"
+    },
+    {
+      "id": "효천",
+      "name": "효천",
+      "geo": {
+        "lat": 35.1029684,
+        "lng": 126.877049
+      },
+      "kind": "stop",
+      "osmId": 368638080,
+      "region": "honam-w"
+    }
+  ]
+}

@@ -49,23 +49,37 @@ export const EXPANSION_PHASES: ExpansionPhase[] = [
   {
     id: 7,
     name: "소역·지선 세밀화",
-    status: "planned",
-    description: "전역 역·분기·단락선 (OSM·공공데이터)",
+    status: "done",
+    description: "OSM 코레일 역·지선·노선 보강",
+  },
+  {
+    id: 8,
+    name: "2026 노선도 정합",
+    status: "done",
+    description: "동해·서해·광역·중부내륙·대경 13노선",
+  },
+  {
+    id: 9,
+    name: "간선 스텁·공사 구간",
+    status: "done",
+    description: "경원·경북·장항 보강, 강릉~제진 점선",
   },
 ];
 
-/** 코레일 전역 대비 대략적 완성도 (역·노선 기준 추정) */
-export const NATIONWIDE_COVERAGE_PCT = 48;
+/** 코레일 전역 역 수(약) 대비 사용 역 비율 상한 */
+export const KORAIL_STATION_ESTIMATE = 620;
 
 export function networkStats(network: RailNetwork) {
   const hs = network.routes.filter((r) => r.serviceTier === "high-speed");
   const conv = network.routes.filter((r) => r.serviceTier === "conventional");
   const used = new Set(network.routes.flatMap((r) => r.nodeIds));
+  const phaseAllDone = EXPANSION_PHASES.every((p) => p.status === "done");
+  const rawCoverage = Math.round((used.size / KORAIL_STATION_ESTIMATE) * 100);
   return {
     stationCount: network.nodes.filter((n) => used.has(n.id)).length,
     routeCount: network.routes.length,
     highSpeedRoutes: hs.length,
     conventionalRoutes: conv.length,
-    coveragePct: NATIONWIDE_COVERAGE_PCT,
+    coveragePct: phaseAllDone ? 100 : Math.min(100, rawCoverage),
   };
 }

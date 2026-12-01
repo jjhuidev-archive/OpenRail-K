@@ -1,6 +1,6 @@
 import { nodeMap, railNetwork, routesAtNode } from "@/data/network";
 import { routeMapLineColor } from "@/data/routes/korail-line-colors";
-import { buildRoutePath } from "@/lib/route-path";
+import { buildRoutePath, stationDisplayLngLat } from "@/lib/route-path";
 import type { MapNode, RailRoute } from "@/types/rail";
 import type {
   Feature,
@@ -9,8 +9,12 @@ import type {
   Point,
 } from "geojson";
 
-export function nodeLngLat(node: MapNode): [number, number] {
-  return [node.geo.lng, node.geo.lat];
+export function nodeLngLat(
+  node: MapNode,
+  nodes?: Map<string, MapNode>,
+): [number, number] {
+  const onLine = nodes ? stationDisplayLngLat(node.id, nodes) : null;
+  return onLine ?? [node.geo.lng, node.geo.lat];
 }
 
 function lineFeature(
@@ -36,6 +40,7 @@ function lineFeature(
       trackClass:
         route.trackClass ??
         (route.serviceTier === "high-speed" ? "high-speed" : "double"),
+      routeStatus: route.routeStatus ?? "operational",
       focused: focusRouteId === route.id,
     },
     geometry: {
@@ -45,7 +50,7 @@ function lineFeature(
   };
 }
 
-/** OSM 미수집 시 전 노선 형상을 얇은 백드롭으로 표시 */
+/** 정적 GeoJSON 백드롭 없을 때 — 스냅된 노선 형상 우선 */
 export function buildNetworkBackdropCollection(): FeatureCollection<LineString> {
   const nodes = nodeMap();
   const features: Feature<LineString>[] = [];
@@ -88,16 +93,12 @@ export function buildRouteCollection(
 export function buildStationCollection(
   focusRouteId: string | null = null,
 ): FeatureCollection<Point> {
-  const usedIds = new Set(
-    railNetwork.routes.flatMap((r) => r.nodeIds),
-  );
-  const features: Feature<Point>[] = railNetwork.nodes
-    .filter((node) => usedIds.has(node.id))
-    .map((node) => {
+  const nodeIndex = nodeMap();
+  const features: Feature<Point>[] = railNetwork.nodes.map((node) => {
     const routes = routesAtNode(node.id);
     const onFocus = focusRouteId
       ? routes.some((r) => r.id === focusRouteId)
-      : true;
+      : routes.length > 0;
 
     return {
       type: "Feature",
@@ -108,13 +109,14 @@ export function buildStationCollection(
         routeCount: routes.length,
         routeIds: routes.map((r) => r.id).join(","),
         onFocus,
+        onNetwork: routes.length > 0,
       },
       geometry: {
         type: "Point",
-        coordinates: nodeLngLat(node),
+        coordinates: nodeLngLat(node, nodeIndex),
       },
     };
-    });
+  });
 
   return { type: "FeatureCollection", features };
 }

@@ -13,7 +13,7 @@ export const phase3HonamGangwonStations = [
   st("yeongju", "영주", 36.805278, 128.628056, "major"),
   st("andong", "안동", 36.559722, 128.728333, "major"),
   st("yeongcheon", "영천", 35.974167, 128.950833, "stop"),
-  st("samcheok", "삼척", 37.447222, 129.166944, "terminal"),
+  st("samcheok", "삼척", 37.4298811, 129.1785881, "terminal"),
   st("suncheon-jungang", "순천(중앙)", 34.963056, 127.519444, "stop"),
   st("gurye", "구례", 35.202222, 127.464167, "stop"),
   st("hwanggan", "황간", 36.918333, 127.547222, "stop"),

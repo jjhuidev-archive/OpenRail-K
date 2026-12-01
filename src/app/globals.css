@@ -40,9 +40,41 @@ body {
   padding-right: max(1rem, env(safe-area-inset-right));
 }
 
+/* 지도·패널 공통 아이콘 버튼 (터치 44px, 아이콘 가운데 정렬) */
+.chrome-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 2.75rem;
+  height: 2.75rem;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.chrome-icon-btn svg {
+  display: block;
+}
+
+.map-menu-open-btn {
+  position: fixed;
+  z-index: 60;
+  top: max(0.75rem, env(safe-area-inset-top, 0px));
+  left: max(0.75rem, env(safe-area-inset-left, 0px));
+  pointer-events: auto;
+}
+
 .maplibregl-ctrl-bottom-right {
-  bottom: calc(env(safe-area-inset-bottom, 0px) + 10.5rem);
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 6.5rem);
   right: max(0.5rem, env(safe-area-inset-right, 0px));
+}
+
+@media (min-width: 768px) {
+  .maplibregl-ctrl-bottom-right {
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 5.5rem);
+  }
 }
 
 .maplibregl-ctrl-group {
@@ -51,4 +83,123 @@ body {
   box-shadow:
     0 4px 12px rgb(0 0 0 / 0.08),
     0 0 0 1px rgb(0 0 0 / 0.04) !important;
+}
+
+/* 선택 역 — 네이버지도 스타일 핀·라벨 */
+.maplibregl-map[data-map-theme="light"],
+.maplibregl-map:not([data-map-theme]) {
+  --station-marker-pin: #004898;
+  --station-marker-pin-dot: #e31837;
+  --station-marker-pin-stroke: #ffffff;
+  --station-marker-label-bg: #e8f1fb;
+  --station-marker-label-border: rgb(0 72 152 / 0.45);
+  --station-marker-label-text: #0f172a;
+  --station-marker-pulse: rgb(227 24 55 / 0.45);
+}
+
+.maplibregl-map[data-map-theme="dark"] {
+  --station-marker-pin: #3b8bed;
+  --station-marker-pin-dot: #ff4d5e;
+  --station-marker-pin-stroke: #f1f5f9;
+  --station-marker-label-bg: rgb(15 23 42 / 0.96);
+  --station-marker-label-border: rgb(96 165 250 / 0.55);
+  --station-marker-label-text: #f1f5f9;
+  --station-marker-pulse: rgb(255 77 94 / 0.5);
+}
+
+/* MapLibre Marker 루트 — transform은 라이브러리 전용 */
+.station-active-marker {
+  pointer-events: none;
+}
+
+.station-active-marker__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  filter: drop-shadow(0 2px 6px rgb(0 0 0 / 0.22));
+  animation: station-marker-enter 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.station-active-marker__label {
+  max-width: 11rem;
+  margin-bottom: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1.5px solid var(--station-marker-label-border);
+  background: var(--station-marker-label-bg);
+  color: var(--station-marker-label-text);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.1);
+}
+
+.station-active-marker__pin-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 40px;
+}
+
+.station-active-marker__pin {
+  position: relative;
+  z-index: 1;
+  line-height: 0;
+}
+
+.station-active-marker__pin-body {
+  fill: var(--station-marker-pin);
+  stroke: var(--station-marker-pin-stroke);
+  stroke-width: 1.75px;
+  paint-order: stroke fill;
+}
+
+.station-active-marker__pin-dot {
+  fill: var(--station-marker-pin-dot);
+  stroke: var(--station-marker-pin-stroke);
+  stroke-width: 1.25px;
+}
+
+.station-active-marker__pulse {
+  position: absolute;
+  bottom: 2px;
+  left: 50%;
+  width: 14px;
+  height: 14px;
+  margin-left: -7px;
+  border-radius: 50%;
+  background: var(--station-marker-pulse);
+  animation: station-marker-pulse 1.6s ease-out infinite;
+}
+
+@keyframes station-marker-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes station-marker-pulse {
+  0% {
+    opacity: 0.55;
+    transform: scale(0.65);
+  }
+  70% {
+    opacity: 0;
+    transform: scale(2.4);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.4);
+  }
 }

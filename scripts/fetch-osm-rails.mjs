@@ -16,15 +16,20 @@ const REGIONS = [
   { name: "chungcheong", bbox: [36.0, 126.8, 37.2, 127.9] },
   { name: "honam", bbox: [34.5, 126.0, 36.2, 127.8] },
   { name: "yeongnam", bbox: [34.8, 127.5, 36.5, 129.6] },
+  /** 영덕~삼척 신설 동해선: yeongnam(북한 36.5)·gangwon(남한 37.0) 사이 공백 */
+  { name: "donghae-coast", bbox: [36.35, 128.85, 37.25, 129.65] },
   { name: "gangwon", bbox: [37.0, 127.4, 38.6, 129.0] },
 ];
 
-const ENDPOINT = "https://overpass-api.de/api/interpreter";
+const ENDPOINTS = [
+  "https://overpass-api.de/api/interpreter",
+  "https://overpass.kumi.systems/api/interpreter",
+];
 
 function query(bbox) {
   const [s, w, n, e] = bbox;
   return `[out:json][timeout:55];
-way["railway"="rail"](${s},${w},${n},${e});
+way["railway"~"^(rail|light_rail|narrow_gauge)$"](${s},${w},${n},${e});
 out geom;`;
 }
 
@@ -32,19 +37,31 @@ async function sleep(ms) {
   return new Promise((r) => setTimeout(r, ms));
 }
 
-const features = [];
 const existing = existsSync(OUT)
   ? JSON.parse(readFileSync(OUT, "utf8"))
   : { type: "FeatureCollection", features: [] };
 const seen = new Set(existing.features.map((f) => f.properties?.osmId));
+const regionsDone = new Set(
+  existing.features.map((f) => f.properties?.region).filter(Boolean),
+);
+
+/** @type {typeof existing.features} */
+const features = [];
 
 for (const region of REGIONS) {
+  if (regionsDone.has(region.name)) {
+    console.log(`Skip ${region.name} (already in file)`);
+    continue;
+  }
   let attempts = 0;
-  while (attempts < 3) {
+  let endpointIdx = 0;
+  while (attempts < 5) {
     attempts++;
+    const endpoint = ENDPOINTS[endpointIdx % ENDPOINTS.length];
+    endpointIdx++;
     try {
-      console.log(`Fetch ${region.name} (try ${attempts})…`);
-      const res = await fetch(ENDPOINT, {
+      console.log(`Fetch ${region.name} (try ${attempts}, ${endpoint})…`);
+      const res = await fetch(endpoint, {
         method: "POST",
         headers: {
           "Content-Type": "application/x-www-form-urlencoded",
