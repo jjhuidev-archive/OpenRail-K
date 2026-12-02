@@ -25,7 +25,10 @@ const CENTERLINE = join(__dirname, "../public/data/korea-rail-centerline.geojson
 const OSM = join(__dirname, "../public/data/korea-rail-backdrop.geojson");
 
 const nodeIdOverrides = routeNodeIds as Record<string, string[]>;
-const snappedByRouteId = snappedPaths as Record<string, [number, number][]>;
+const snappedByRouteId = snappedPaths as unknown as Record<
+  string,
+  [number, number][]
+>;
 
 const SKIP_DENSIFY_MIN_ANCHORS = 18;
 

@@ -89,7 +89,11 @@ function loadRails(bbox?: { west: number; south: number; east: number; north: nu
       `BBox clip: ${clipped.length}/${features.length} features (${bbox.west.toFixed(2)},${bbox.south.toFixed(2)}..${bbox.east.toFixed(2)},${bbox.north.toFixed(2)})`,
     );
   }
-  return { type: "FeatureCollection", features: clipped };
+  const collection: FeatureCollection<LineString> = {
+    type: "FeatureCollection",
+    features: clipped,
+  };
+  return collection;
 }
 
 function main() {
