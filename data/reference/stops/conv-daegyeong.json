@@ -1,0 +1,29 @@
+{
+  "routeId": "conv-daegyeong",
+  "verified": false,
+  "checkedAt": "2026-12-02",
+  "source": "openrail-k conv-daegyeong 베이스 nodeIds (2026-12-02 자동 생성)",
+  "notes": "nodeIds에 OSM 역 slug 포함 — 예매 정차 확정 전. 수동 교체 필요.",
+  "stops": [
+    {
+      "order": 1,
+      "name": "구미",
+      "stationId": "gumi"
+    },
+    {
+      "order": 2,
+      "name": "왜관",
+      "stationId": "osm-368636625"
+    },
+    {
+      "order": 3,
+      "name": "경산",
+      "stationId": "osm-366677068"
+    },
+    {
+      "order": 4,
+      "name": "동대구",
+      "stationId": "dongdaegu"
+    }
+  ]
+}

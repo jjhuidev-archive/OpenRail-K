@@ -1,0 +1,49 @@
+{
+  "routeId": "conv-gwacheon",
+  "verified": false,
+  "checkedAt": "2026-12-02",
+  "source": "openrail-k conv-gwacheon 베이스 nodeIds (2026-12-02 자동 생성)",
+  "notes": "nodeIds에 OSM 역 slug 포함 — 예매 정차 확정 전. 수동 교체 필요.",
+  "stops": [
+    {
+      "order": 1,
+      "name": "금정",
+      "stationId": "osm-5896399335"
+    },
+    {
+      "order": 2,
+      "name": "의왕",
+      "stationId": "uiwang"
+    },
+    {
+      "order": 3,
+      "name": "평촌",
+      "stationId": "pyeongchon"
+    },
+    {
+      "order": 4,
+      "name": "인덕원",
+      "stationId": "indukwon"
+    },
+    {
+      "order": 5,
+      "name": "과천",
+      "stationId": "gwacheon-city"
+    },
+    {
+      "order": 6,
+      "name": "대공원",
+      "stationId": "seoul-grand-park"
+    },
+    {
+      "order": 7,
+      "name": "선바위",
+      "stationId": "seonbawi"
+    },
+    {
+      "order": 8,
+      "name": "남태령",
+      "stationId": "namtaeryeong"
+    }
+  ]
+}

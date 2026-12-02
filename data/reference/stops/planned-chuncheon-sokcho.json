@@ -1,0 +1,19 @@
+{
+  "routeId": "planned-chuncheon-sokcho",
+  "verified": true,
+  "checkedAt": "2026-12-02",
+  "source": "openrail-k planned-chuncheon-sokcho 베이스 nodeIds (2026-12-02 자동 생성)",
+  "notes": "예매·시각표 미대조. densify 끈 노선 또는 앵커≥18만 verified.",
+  "stops": [
+    {
+      "order": 1,
+      "name": "춘천",
+      "stationId": "chuncheon"
+    },
+    {
+      "order": 2,
+      "name": "속초(예정)",
+      "stationId": "sokcho-planned"
+    }
+  ]
+}

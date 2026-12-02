@@ -34,7 +34,33 @@ function resolveCoord(id: string): [number, number] | null {
   return null;
 }
 
-function loadRails(): FeatureCollection<LineString> {
+function clipToBbox(
+  features: FeatureCollection<LineString>["features"],
+  west: number,
+  south: number,
+  east: number,
+  north: number,
+) {
+  return features.filter((f) => {
+    const g = f.geometry;
+    if (!g) return false;
+    const lines =
+      g.type === "LineString"
+        ? [g.coordinates]
+        : g.type === "MultiLineString"
+          ? g.coordinates
+          : [];
+    for (const line of lines) {
+      for (const c of line) {
+        const [lng, lat] = c as [number, number];
+        if (lng >= west && lng <= east && lat >= south && lat <= north) return true;
+      }
+    }
+    return false;
+  });
+}
+
+function loadRails(bbox?: { west: number; south: number; east: number; north: number }) {
   const paths = [
     { path: CENTERLINE, label: "vworld centerline" },
     { path: OSM, label: "osm" },
@@ -55,11 +81,57 @@ function loadRails(): FeatureCollection<LineString> {
       }
     }
   }
-  return { type: "FeatureCollection", features };
+  const clipped = bbox
+    ? clipToBbox(features, bbox.west, bbox.south, bbox.east, bbox.north)
+    : features;
+  if (bbox) {
+    console.log(
+      `BBox clip: ${clipped.length}/${features.length} features (${bbox.west.toFixed(2)},${bbox.south.toFixed(2)}..${bbox.east.toFixed(2)},${bbox.north.toFixed(2)})`,
+    );
+  }
+  return { type: "FeatureCollection", features: clipped };
 }
 
 function main() {
-  const collection = loadRails();
+  const routesForSnap = [
+    ...highSpeedRoutes,
+    ...conventionalLineRoutes,
+    ...phase4Routes,
+    ...phase5Routes,
+    ...phase7Routes,
+    ...phase8Map2026Routes,
+    ...phase9StubRoutes,
+    ...plannedRoutes,
+  ];
+
+  const only = process.env.SNAP_ROUTES?.split(",").map((s) => s.trim()).filter(Boolean);
+  const snapList = only?.length
+    ? routesForSnap.filter((r) => only.includes(r.id))
+    : routesForSnap;
+
+  let bbox: { west: number; south: number; east: number; north: number } | undefined;
+  if (only?.length) {
+    let west = Infinity;
+    let south = Infinity;
+    let east = -Infinity;
+    let north = -Infinity;
+    for (const route of snapList) {
+      const sequence = route.pathIds ?? route.nodeIds;
+      for (const id of sequence) {
+        const c = resolveCoord(id);
+        if (!c) continue;
+        const [lng, lat] = c;
+        west = Math.min(west, lng);
+        south = Math.min(south, lat);
+        east = Math.max(east, lng);
+        north = Math.max(north, lat);
+      }
+    }
+    const pad = Number(process.env.SNAP_BBOX_PAD ?? 0.28);
+    bbox = { west: west - pad, south: south - pad, east: east + pad, north: north + pad };
+  }
+
+  const collection = loadRails(bbox);
   if (collection.features.length < 10) {
     console.error(
       "Not enough rail geometry. Run:\n  npm run fetch:osm-rails\n  or add VWorld SHP → npm run ingest:vworld-rails",
@@ -76,18 +148,7 @@ function main() {
   let ok = 0;
   let fallback = 0;
 
-  const routesForSnap = [
-    ...highSpeedRoutes,
-    ...conventionalLineRoutes,
-    ...phase4Routes,
-    ...phase5Routes,
-    ...phase7Routes,
-    ...phase8Map2026Routes,
-    ...phase9StubRoutes,
-    ...plannedRoutes,
-  ];
-
-  for (const route of routesForSnap) {
+  for (const route of snapList) {
     const sequence = route.pathIds ?? route.nodeIds;
     const waypoints = sequence
       .map((id) => resolveCoord(id))
@@ -99,6 +160,10 @@ function main() {
       steinerStepKm: 2.5,
     });
     if (coords.length < 2) {
+      if (only?.length) {
+        console.warn(`Skip ${route.id}: no rail path (no straight fallback in SNAP_ROUTES mode)`);
+        continue;
+      }
       coords = densifyPath(waypoints, 10);
       fallback++;
     } else {
@@ -107,7 +172,11 @@ function main() {
     output[route.id] = coords;
   }
 
-  writeFileSync(OUT, JSON.stringify(output, null, 2));
+  const prev = existsSync(OUT)
+    ? (JSON.parse(readFileSync(OUT, "utf8")) as Record<string, [number, number][]>)
+    : {};
+  const merged = only?.length ? { ...prev, ...output } : output;
+  writeFileSync(OUT, JSON.stringify(merged, null, 2));
   console.log(
     `Wrote ${Object.keys(output).length} routes (${ok} snapped, ${fallback} fallback) → ${OUT}`,
   );

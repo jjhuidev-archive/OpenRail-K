@@ -1,0 +1,44 @@
+{
+  "routeId": "conv-ansan",
+  "verified": false,
+  "checkedAt": "2026-12-02",
+  "source": "openrail-k conv-ansan 베이스 nodeIds (2026-12-02 자동 생성)",
+  "notes": "nodeIds에 OSM 역 slug 포함 — 예매 정차 확정 전. 수동 교체 필요.",
+  "stops": [
+    {
+      "order": 1,
+      "name": "금정",
+      "stationId": "osm-5896399335"
+    },
+    {
+      "order": 2,
+      "name": "당정",
+      "stationId": "dangjeong"
+    },
+    {
+      "order": 3,
+      "name": "석수",
+      "stationId": "seoksu"
+    },
+    {
+      "order": 4,
+      "name": "수리산",
+      "stationId": "surisan"
+    },
+    {
+      "order": 5,
+      "name": "안산",
+      "stationId": "ansan-station"
+    },
+    {
+      "order": 6,
+      "name": "신길온천",
+      "stationId": "singil-oncheon"
+    },
+    {
+      "order": 7,
+      "name": "오이도",
+      "stationId": "osm-2066596170"
+    }
+  ]
+}

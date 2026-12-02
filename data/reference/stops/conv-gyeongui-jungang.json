@@ -1,0 +1,69 @@
+{
+  "routeId": "conv-gyeongui-jungang",
+  "verified": false,
+  "checkedAt": "2026-12-02",
+  "source": "openrail-k conv-gyeongui-jungang 베이스 nodeIds (2026-12-02 자동 생성)",
+  "notes": "예매·시각표 미대조. densify 끈 노선 또는 앵커≥18만 verified.",
+  "stops": [
+    {
+      "order": 1,
+      "name": "문산",
+      "stationId": "munsan"
+    },
+    {
+      "order": 2,
+      "name": "임진강",
+      "stationId": "imjingang"
+    },
+    {
+      "order": 3,
+      "name": "행신",
+      "stationId": "haengsin"
+    },
+    {
+      "order": 4,
+      "name": "서울",
+      "stationId": "seoul"
+    },
+    {
+      "order": 5,
+      "name": "왕십리",
+      "stationId": "wangsimni"
+    },
+    {
+      "order": 6,
+      "name": "청량리",
+      "stationId": "cheongnyangni"
+    },
+    {
+      "order": 7,
+      "name": "덕소",
+      "stationId": "deokso"
+    },
+    {
+      "order": 8,
+      "name": "양평",
+      "stationId": "yangpyeong"
+    },
+    {
+      "order": 9,
+      "name": "원주",
+      "stationId": "wonju"
+    },
+    {
+      "order": 10,
+      "name": "제천",
+      "stationId": "jecheon"
+    },
+    {
+      "order": 11,
+      "name": "단양",
+      "stationId": "danyang"
+    },
+    {
+      "order": 12,
+      "name": "태백",
+      "stationId": "taebaek"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "routeId": "conv-chungnam-loop",
+  "verified": false,
+  "checkedAt": "2026-12-02",
+  "source": "openrail-k conv-chungnam-loop 베이스 nodeIds (2026-12-02 자동 생성)",
+  "notes": "예매·시각표 미대조. densify 끈 노선 또는 앵커≥18만 verified.",
+  "stops": [
+    {
+      "order": 1,
+      "name": "천안",
+      "stationId": "cheonan"
+    },
+    {
+      "order": 2,
+      "name": "온양온천",
+      "stationId": "onyang-oncheon"
+    },
+    {
+      "order": 3,
+      "name": "아산",
+      "stationId": "asan"
+    },
+    {
+      "order": 4,
+      "name": "황간",
+      "stationId": "hwanggan"
+    },
+    {
+      "order": 5,
+      "name": "논산",
+      "stationId": "nonsan"
+    }
+  ]
+}

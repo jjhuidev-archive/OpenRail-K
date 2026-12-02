@@ -7,6 +7,7 @@ import { useCallback, useEffect, useMemo, useRef } from "react";
 import { nodeMap, routesAtNode } from "@/data/network";
 import { configureMapLibreWorker } from "@/lib/configure-maplibre";
 import { stationBoundsPadding } from "@/lib/geojson";
+import { routeBoundsPadding } from "@/lib/route-focus";
 import { easeMapToStation } from "@/lib/map-station-focus";
 import {
   KOREA_MAX_BOUNDS,
@@ -24,28 +25,37 @@ import {
   removeStationActiveMarker,
   syncStationActiveMarker,
 } from "@/components/map/station-active-marker";
+import { MapToolButton } from "@/components/map/MapToolButton";
 import type { RailOperator, RailRoute } from "@/types/rail";
 
 export type GeographicRailMapProps = {
   selectedNodeId: string | null;
   onSelectedNodeIdChange: (id: string | null) => void;
   focusRouteId: string | null;
+  onFocusRoute?: (id: string | null) => void;
   mapTheme: MapTheme;
   showConventional: boolean;
   /** 증가할 때마다 전국 뷰로 리셋 */
   resetToken: number;
   /** 검색 등으로 같은 역을 다시 고를 때 지도 이동 재실행 */
   stationFocusToken?: number;
+  /** 노선 강조 시 구간 맞춤 */
+  routeFocusToken?: number;
+  /** 역 패널이 열렸을 때 하단 전국 보기 (고정 버튼 대신) */
+  onResetView?: () => void;
 };
 
 export function GeographicRailMap({
   selectedNodeId,
   onSelectedNodeIdChange,
   focusRouteId,
+  onFocusRoute,
   mapTheme,
   showConventional,
   resetToken,
   stationFocusToken = 0,
+  routeFocusToken = 0,
+  onResetView,
 }: GeographicRailMapProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<Map | null>(null);
@@ -220,6 +230,20 @@ export function GeographicRailMap({
     });
   }, [resetToken]);
 
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !mapReadyRef.current || routeFocusToken === 0 || !focusRouteId) {
+      return;
+    }
+    const bounds = routeBoundsPadding(focusRouteId);
+    if (!bounds) return;
+    map.fitBounds(bounds, {
+      padding: 56,
+      maxZoom: 10,
+      duration: 650,
+    });
+  }, [routeFocusToken, focusRouteId]);
+
   return (
     <div className="absolute inset-0">
       <div
@@ -229,13 +253,13 @@ export function GeographicRailMap({
         aria-label="철도 노선 지도"
       />
 
-      <div className="pointer-events-none absolute inset-0 z-10 flex flex-col justify-end">
-        <div className="safe-area-px safe-area-pb pointer-events-auto p-3 pt-0 md:max-w-md md:pb-4">
-          <div
-            className="rounded-2xl border border-zinc-200/80 bg-white/95 px-4 py-3.5 shadow-lg shadow-zinc-900/8 backdrop-blur-md dark:border-zinc-700/80 dark:bg-zinc-900/95 dark:shadow-black/40"
-            aria-live="polite"
-          >
-            {selectedNode ? (
+      {selectedNode ? (
+        <div className="pointer-events-none absolute inset-0 z-10 flex flex-col justify-end">
+          <div className="safe-area-px safe-area-pb pointer-events-auto flex w-full flex-col items-center gap-2 p-3 pt-0">
+            <div
+              className="w-full rounded-2xl border border-zinc-200/80 bg-white/95 px-4 py-3.5 shadow-lg shadow-zinc-900/8 backdrop-blur-md md:max-w-md dark:border-zinc-700/80 dark:bg-zinc-900/95 dark:shadow-black/40"
+              aria-live="polite"
+            >
               <div className="flex flex-col gap-2.5">
                 <div className="flex items-start justify-between gap-3">
                   <p className="text-lg font-semibold leading-snug text-zinc-900 dark:text-zinc-50">
@@ -251,34 +275,79 @@ export function GeographicRailMap({
                 </div>
                 <div className="flex flex-wrap gap-2">
                   {selectedRoutes.map((route) => (
-                    <RouteChip key={route.id} route={route} />
+                    <RouteChip
+                      key={route.id}
+                      route={route}
+                      active={focusRouteId === route.id}
+                      onFocus={
+                        onFocusRoute
+                          ? () => onFocusRoute(route.id)
+                          : undefined
+                      }
+                    />
                   ))}
                 </div>
               </div>
-            ) : (
-              <p className="text-sm leading-relaxed text-zinc-500 dark:text-zinc-400">
-                지도에서 역을 탭하거나 메뉴에서 검색하세요.
-              </p>
-            )}
+            </div>
+            {onResetView ? (
+              <MapToolButton
+                onClick={onResetView}
+                label="전국 보기"
+                className="w-full shadow-lg shadow-zinc-900/8 backdrop-blur-md md:max-w-md dark:shadow-black/40"
+              />
+            ) : null}
           </div>
         </div>
-      </div>
+      ) : null}
     </div>
   );
 }
 
-function RouteChip({ route }: { route: RailRoute }) {
+function RouteChip({
+  route,
+  active,
+  onFocus,
+}: {
+  route: RailRoute;
+  active?: boolean;
+  onFocus?: () => void;
+}) {
   const operatorLabel: Record<RailOperator, string> = {
     korail: "KORAIL",
     sr: "SR",
   };
-  return (
-    <span
-      className="inline-flex min-h-9 items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-medium text-white"
-      style={{ backgroundColor: route.color }}
-    >
+  const className = `inline-flex min-h-9 items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-medium text-white ${
+    onFocus ? "cursor-pointer ring-offset-2 transition hover:brightness-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/80" : ""
+  } ${active ? "ring-2 ring-white/90" : ""}`;
+
+  const content = (
+    <>
       {operatorLabel[route.operator]} {route.shortName}
       <span className="opacity-80">{route.trainTypes.join("·")}</span>
-    </span>
+      {onFocus && !active ? (
+        <span className="sr-only">노선 강조</span>
+      ) : null}
+    </>
+  );
+
+  if (!onFocus) {
+    return (
+      <span className={className} style={{ backgroundColor: route.color }}>
+        {content}
+      </span>
+    );
+  }
+
+  return (
+    <button
+      type="button"
+      onClick={onFocus}
+      className={className}
+      style={{ backgroundColor: route.color }}
+      aria-pressed={active}
+      title={`${route.name} 강조`}
+    >
+      {content}
+    </button>
   );
 }

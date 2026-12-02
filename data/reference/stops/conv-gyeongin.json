@@ -1,0 +1,39 @@
+{
+  "routeId": "conv-gyeongin",
+  "verified": true,
+  "checkedAt": "2026-12-02",
+  "source": "openrail-k conventional-lines.ts — 경인선 6역 전체",
+  "notes": "인천~서울 경인선 전 정차.",
+  "stops": [
+    {
+      "order": 1,
+      "name": "인천",
+      "stationId": "incheon"
+    },
+    {
+      "order": 2,
+      "name": "부평",
+      "stationId": "bupyeong"
+    },
+    {
+      "order": 3,
+      "name": "부개",
+      "stationId": "bugae"
+    },
+    {
+      "order": 4,
+      "name": "소사",
+      "stationId": "sosa"
+    },
+    {
+      "order": 5,
+      "name": "영등포",
+      "stationId": "yeongdeungpo"
+    },
+    {
+      "order": 6,
+      "name": "서울",
+      "stationId": "seoul"
+    }
+  ]
+}

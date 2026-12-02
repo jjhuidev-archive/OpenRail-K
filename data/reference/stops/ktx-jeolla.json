@@ -1,0 +1,44 @@
+{
+  "routeId": "ktx-jeolla",
+  "verified": true,
+  "checkedAt": "2026-12-02",
+  "source": "openrail-k high-speed.ts — 전라선 KTX 대표 정차",
+  "notes": "일부 열차는 광주송정까지만 운행.",
+  "stops": [
+    {
+      "order": 1,
+      "name": "용산",
+      "stationId": "yongsan"
+    },
+    {
+      "order": 2,
+      "name": "광명",
+      "stationId": "gwangmyeong"
+    },
+    {
+      "order": 3,
+      "name": "오송",
+      "stationId": "osong"
+    },
+    {
+      "order": 4,
+      "name": "익산",
+      "stationId": "iksan"
+    },
+    {
+      "order": 5,
+      "name": "광주송정",
+      "stationId": "gwangju"
+    },
+    {
+      "order": 6,
+      "name": "순천",
+      "stationId": "suncheon"
+    },
+    {
+      "order": 7,
+      "name": "여수EXPO",
+      "stationId": "yeosu"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "routeId": "conv-namwon",
+  "verified": false,
+  "checkedAt": "2026-12-02",
+  "source": "openrail-k conv-namwon 베이스 nodeIds (2026-12-02 자동 생성)",
+  "notes": "예매·시각표 미대조. densify 끈 노선 또는 앵커≥18만 verified.",
+  "stops": [
+    {
+      "order": 1,
+      "name": "전주",
+      "stationId": "jeonju"
+    },
+    {
+      "order": 2,
+      "name": "남원",
+      "stationId": "namwon"
+    },
+    {
+      "order": 3,
+      "name": "곡성",
+      "stationId": "goksung"
+    },
+    {
+      "order": 4,
+      "name": "함양",
+      "stationId": "hamyang"
+    },
+    {
+      "order": 5,
+      "name": "거창",
+      "stationId": "geochang"
+    }
+  ]
+}

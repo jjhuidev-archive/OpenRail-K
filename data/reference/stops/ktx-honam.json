@@ -1,0 +1,49 @@
+{
+  "routeId": "ktx-honam",
+  "verified": true,
+  "checkedAt": "2026-12-02",
+  "source": "openrail-k high-speed.ts + 코레일 호남고속선 대표 정차(용산/광명·오송·대전·익산·광주송정·나주·목포)",
+  "notes": "KTX-청룡 등 최소정차 열차는 대전·광주 등만 정차할 수 있음.",
+  "stops": [
+    {
+      "order": 1,
+      "name": "용산",
+      "stationId": "yongsan"
+    },
+    {
+      "order": 2,
+      "name": "광명",
+      "stationId": "gwangmyeong"
+    },
+    {
+      "order": 3,
+      "name": "오송",
+      "stationId": "osong"
+    },
+    {
+      "order": 4,
+      "name": "대전",
+      "stationId": "daejeon"
+    },
+    {
+      "order": 5,
+      "name": "익산",
+      "stationId": "iksan"
+    },
+    {
+      "order": 6,
+      "name": "광주송정",
+      "stationId": "gwangju"
+    },
+    {
+      "order": 7,
+      "name": "나주",
+      "stationId": "naju"
+    },
+    {
+      "order": 8,
+      "name": "목포",
+      "stationId": "mokpo"
+    }
+  ]
+}

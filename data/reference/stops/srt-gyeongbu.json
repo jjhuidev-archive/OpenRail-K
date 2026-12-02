@@ -1,0 +1,64 @@
+{
+  "routeId": "srt-gyeongbu",
+  "verified": true,
+  "checkedAt": "2026-12-02",
+  "source": "openrail-k high-speed.ts — SRT·수서발 경부 대표 정차(수서평택고속선+경부고속)",
+  "notes": "일부 열차는 김천구미·경주 생략 또는 경부선 경유역(서대구 등) 추가. 지도는 대표 고속 정차만 표시.",
+  "stops": [
+    {
+      "order": 1,
+      "name": "수서",
+      "stationId": "suseo"
+    },
+    {
+      "order": 2,
+      "name": "동탄",
+      "stationId": "dongtan"
+    },
+    {
+      "order": 3,
+      "name": "평택지제",
+      "stationId": "pyeongtaek-jije"
+    },
+    {
+      "order": 4,
+      "name": "천안아산",
+      "stationId": "cheonan-asan"
+    },
+    {
+      "order": 5,
+      "name": "오송",
+      "stationId": "osong"
+    },
+    {
+      "order": 6,
+      "name": "대전",
+      "stationId": "daejeon"
+    },
+    {
+      "order": 7,
+      "name": "김천구미",
+      "stationId": "gimcheon-gumi"
+    },
+    {
+      "order": 8,
+      "name": "동대구",
+      "stationId": "dongdaegu"
+    },
+    {
+      "order": 9,
+      "name": "신경주",
+      "stationId": "singyeongju"
+    },
+    {
+      "order": 10,
+      "name": "울산(통도사)",
+      "stationId": "ulsan"
+    },
+    {
+      "order": 11,
+      "name": "부산",
+      "stationId": "busan"
+    }
+  ]
+}

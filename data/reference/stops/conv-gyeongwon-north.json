@@ -1,0 +1,44 @@
+{
+  "routeId": "conv-gyeongwon-north",
+  "verified": false,
+  "checkedAt": "2026-12-02",
+  "source": "openrail-k conv-gyeongwon-north 베이스 nodeIds (2026-12-02 자동 생성)",
+  "notes": "nodeIds에 OSM 역 slug 포함 — 예매 정차 확정 전. 수동 교체 필요.",
+  "stops": [
+    {
+      "order": 1,
+      "name": "청량리",
+      "stationId": "cheongnyangni"
+    },
+    {
+      "order": 2,
+      "name": "회기",
+      "stationId": "hoegi"
+    },
+    {
+      "order": 3,
+      "name": "의정부",
+      "stationId": "osm-12518370670"
+    },
+    {
+      "order": 4,
+      "name": "양주",
+      "stationId": "yangju"
+    },
+    {
+      "order": 5,
+      "name": "동두천",
+      "stationId": "dongducheon"
+    },
+    {
+      "order": 6,
+      "name": "소요산",
+      "stationId": "soyosan"
+    },
+    {
+      "order": 7,
+      "name": "백마고지",
+      "stationId": "baengmagoji"
+    }
+  ]
+}

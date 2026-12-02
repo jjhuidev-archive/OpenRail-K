@@ -11,6 +11,7 @@ export function conventionalRoute(
   nodeIds: string[],
   trainTypes: string[] = ["무궁화", "ITX"],
   pathIds?: string[],
+  options?: { densify?: boolean },
 ): RailRoute {
   return {
     id,
@@ -23,5 +24,7 @@ export function conventionalRoute(
     trainTypes,
     nodeIds,
     pathIds: pathIds ?? nodeIds,
+    /** OSM 역 자동 보강은 기본 끔 — 예매 정차만 nodeIds에 둠 */
+    densify: options?.densify === true,
   };
 }

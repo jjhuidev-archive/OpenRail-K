@@ -1,0 +1,34 @@
+{
+  "routeId": "ktx-gyeongjeon",
+  "verified": true,
+  "checkedAt": "2026-12-02",
+  "source": "openrail-k high-speed.ts — 경전선 KTX 대표 정차",
+  "notes": "동대구~여수 경전 고속 구간.",
+  "stops": [
+    {
+      "order": 1,
+      "name": "동대구",
+      "stationId": "dongdaegu"
+    },
+    {
+      "order": 2,
+      "name": "창원중앙",
+      "stationId": "masan"
+    },
+    {
+      "order": 3,
+      "name": "진주",
+      "stationId": "jinju"
+    },
+    {
+      "order": 4,
+      "name": "순천",
+      "stationId": "suncheon"
+    },
+    {
+      "order": 5,
+      "name": "여수EXPO",
+      "stationId": "yeosu"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "routeId": "conv-jungbu-naeryuk",
+  "verified": false,
+  "checkedAt": "2026-12-02",
+  "source": "openrail-k conv-jungbu-naeryuk 베이스 nodeIds (2026-12-02 자동 생성)",
+  "notes": "nodeIds에 OSM 역 slug 포함 — 예매 정차 확정 전. 수동 교체 필요.",
+  "stops": [
+    {
+      "order": 1,
+      "name": "부발",
+      "stationId": "buphal"
+    },
+    {
+      "order": 2,
+      "name": "가남",
+      "stationId": "osm-9008200149"
+    },
+    {
+      "order": 3,
+      "name": "이천",
+      "stationId": "osm-5930638347"
+    },
+    {
+      "order": 4,
+      "name": "증평",
+      "stationId": "osm-368636466"
+    },
+    {
+      "order": 5,
+      "name": "충주",
+      "stationId": "chungju"
+    },
+    {
+      "order": 6,
+      "name": "제천",
+      "stationId": "jecheon"
+    },
+    {
+      "order": 7,
+      "name": "영월",
+      "stationId": "yeongwol"
+    },
+    {
+      "order": 8,
+      "name": "문경",
+      "stationId": "mun-gyul"
+    }
+  ]
+}

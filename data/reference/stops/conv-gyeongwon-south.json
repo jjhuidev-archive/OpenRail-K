@@ -1,0 +1,29 @@
+{
+  "routeId": "conv-gyeongwon-south",
+  "verified": false,
+  "checkedAt": "2026-12-02",
+  "source": "openrail-k conv-gyeongwon-south 베이스 nodeIds (2026-12-02 자동 생성)",
+  "notes": "예매·시각표 미대조. densify 끈 노선 또는 앵커≥18만 verified.",
+  "stops": [
+    {
+      "order": 1,
+      "name": "용산",
+      "stationId": "yongsan"
+    },
+    {
+      "order": 2,
+      "name": "수원",
+      "stationId": "suwon"
+    },
+    {
+      "order": 3,
+      "name": "천안",
+      "stationId": "cheonan"
+    },
+    {
+      "order": 4,
+      "name": "평택지제",
+      "stationId": "pyeongtaek-jije"
+    }
+  ]
+}

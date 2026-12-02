@@ -1,0 +1,24 @@
+{
+  "routeId": "ktx-donghae",
+  "verified": true,
+  "checkedAt": "2026-12-02",
+  "source": "openrail-k high-speed.ts — 동해선 KTX(동대구·포항·강릉)",
+  "notes": "운행 편·시기에 따라 정차 역 수 상이.",
+  "stops": [
+    {
+      "order": 1,
+      "name": "동대구",
+      "stationId": "dongdaegu"
+    },
+    {
+      "order": 2,
+      "name": "포항",
+      "stationId": "pohang"
+    },
+    {
+      "order": 3,
+      "name": "강릉",
+      "stationId": "gangneung"
+    }
+  ]
+}

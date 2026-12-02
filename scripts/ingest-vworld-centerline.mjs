@@ -144,8 +144,20 @@ async function main() {
   }
 
   const zips = readdirSync(RAW_DIR).filter((f) => f.toLowerCase().endsWith(".zip"));
-  if (!zips.length) {
-    console.log("No .zip in", RAW_DIR, "— skip VWorld ingest.");
+  /** 압축 해제한 SHP 폴더 (예: N3L_A0171119/) */
+  const shpDirs = [];
+  for (const name of readdirSync(RAW_DIR)) {
+    const full = join(RAW_DIR, name);
+    try {
+      if (!readdirSync(full).some((f) => f.toLowerCase().endsWith(".shp"))) continue;
+      shpDirs.push(full);
+    } catch {
+      /* file */
+    }
+  }
+
+  if (!zips.length && !shpDirs.length) {
+    console.log("No .zip or .shp folder in", RAW_DIR, "— skip VWorld ingest.");
     return;
   }
 
@@ -153,6 +165,12 @@ async function main() {
   for (const z of zips) {
     console.log("Ingest", z, "…");
     const features = await ingestZip(join(RAW_DIR, z));
+    console.log(" ", features.length, "lines");
+    all.push(...features);
+  }
+  for (const dir of shpDirs) {
+    console.log("Ingest folder", dir, "…");
+    const features = await readShpDir(dir);
     console.log(" ", features.length, "lines");
     all.push(...features);
   }
@@ -165,6 +183,7 @@ async function main() {
       updatedAt: new Date().toISOString(),
       featureCount: all.length,
       zipCount: zips.length,
+      shpDirCount: shpDirs.length,
     },
   };
 

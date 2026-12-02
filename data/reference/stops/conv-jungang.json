@@ -1,0 +1,34 @@
+{
+  "routeId": "conv-jungang",
+  "verified": false,
+  "checkedAt": "2026-12-02",
+  "source": "openrail-k conv-jungang 베이스 nodeIds (2026-12-02 자동 생성)",
+  "notes": "예매·시각표 미대조. densify 끈 노선 또는 앵커≥18만 verified.",
+  "stops": [
+    {
+      "order": 1,
+      "name": "청량리",
+      "stationId": "cheongnyangni"
+    },
+    {
+      "order": 2,
+      "name": "원주",
+      "stationId": "wonju"
+    },
+    {
+      "order": 3,
+      "name": "제천",
+      "stationId": "jecheon"
+    },
+    {
+      "order": 4,
+      "name": "단양",
+      "stationId": "danyang"
+    },
+    {
+      "order": 5,
+      "name": "태백",
+      "stationId": "taebaek"
+    }
+  ]
+}

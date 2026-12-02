@@ -66,6 +66,20 @@ body {
   pointer-events: auto;
 }
 
+/* 지도 main 전체 오버레이 — 사이드 메뉴 열려도 지도 영역만 기준 */
+.map-chrome-layer {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom, 0px));
+}
+
+.map-reset-view-btn {
+  position: relative;
+  pointer-events: auto;
+}
+
 .maplibregl-ctrl-bottom-right {
   bottom: calc(env(safe-area-inset-bottom, 0px) + 6.5rem);
   right: max(0.5rem, env(safe-area-inset-right, 0px));

@@ -1,0 +1,39 @@
+{
+  "routeId": "conv-su-in",
+  "verified": false,
+  "checkedAt": "2026-12-02",
+  "source": "openrail-k conv-su-in 베이스 nodeIds (2026-12-02 자동 생성)",
+  "notes": "예매·시각표 미대조. densify 끈 노선 또는 앵커≥18만 verified.",
+  "stops": [
+    {
+      "order": 1,
+      "name": "인천",
+      "stationId": "incheon"
+    },
+    {
+      "order": 2,
+      "name": "안정",
+      "stationId": "suin-anjeong"
+    },
+    {
+      "order": 3,
+      "name": "인화",
+      "stationId": "suin-inha"
+    },
+    {
+      "order": 4,
+      "name": "오라",
+      "stationId": "suin-ora"
+    },
+    {
+      "order": 5,
+      "name": "월곶",
+      "stationId": "suin-wolgot"
+    },
+    {
+      "order": 6,
+      "name": "수원",
+      "stationId": "suwon"
+    }
+  ]
+}

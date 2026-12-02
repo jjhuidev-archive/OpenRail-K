@@ -10,6 +10,7 @@ export const highSpeedRoutes: RailRoute[] = [
     operator: "korail",
     serviceTier: "high-speed",
     trainTypes: ["KTX", "KTX-산천", "KTX-이음"],
+    densify: false,
     nodeIds: [
       "seoul",
       "gwangmyeong",
@@ -45,6 +46,7 @@ export const highSpeedRoutes: RailRoute[] = [
     operator: "korail",
     serviceTier: "high-speed",
     trainTypes: ["KTX", "KTX-산천"],
+    densify: false,
     nodeIds: [
       "yongsan",
       "gwangmyeong",
@@ -76,6 +78,7 @@ export const highSpeedRoutes: RailRoute[] = [
     operator: "korail",
     serviceTier: "high-speed",
     trainTypes: ["KTX"],
+    densify: false,
     nodeIds: [
       "yongsan",
       "gwangmyeong",
@@ -95,6 +98,7 @@ export const highSpeedRoutes: RailRoute[] = [
     operator: "korail",
     serviceTier: "high-speed",
     trainTypes: ["KTX", "ITX-새마을"],
+    densify: false,
     nodeIds: ["dongdaegu", "masan", "jinju", "suncheon", "yeosu"],
   },
   {
@@ -106,6 +110,7 @@ export const highSpeedRoutes: RailRoute[] = [
     operator: "korail",
     serviceTier: "high-speed",
     trainTypes: ["KTX"],
+    densify: false,
     nodeIds: ["dongdaegu", "pohang", "gangneung"],
     pathIds: [
       "dongdaegu",
@@ -124,6 +129,7 @@ export const highSpeedRoutes: RailRoute[] = [
     operator: "sr",
     serviceTier: "high-speed",
     trainTypes: ["SRT"],
+    densify: false,
     nodeIds: [
       "suseo",
       "dongtan",
@@ -162,6 +168,7 @@ export const highSpeedRoutes: RailRoute[] = [
     operator: "sr",
     serviceTier: "high-speed",
     trainTypes: ["SRT"],
+    densify: false,
     nodeIds: [
       "suseo",
       "dongtan",

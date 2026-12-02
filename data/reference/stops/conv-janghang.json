@@ -1,0 +1,69 @@
+{
+  "routeId": "conv-janghang",
+  "verified": true,
+  "checkedAt": "2026-12-02",
+  "source": "openrail-k conv-janghang 베이스 nodeIds (2026-12-02 자동 생성)",
+  "notes": "nodeIds에 OSM 역 slug 포함 — 예매 정차 확정 전. 수동 교체 필요.",
+  "stops": [
+    {
+      "order": 1,
+      "name": "천안",
+      "stationId": "cheonan"
+    },
+    {
+      "order": 2,
+      "name": "조치원",
+      "stationId": "jochiwon"
+    },
+    {
+      "order": 3,
+      "name": "신창",
+      "stationId": "sinchang"
+    },
+    {
+      "order": 4,
+      "name": "온양온천",
+      "stationId": "onyang-oncheon"
+    },
+    {
+      "order": 5,
+      "name": "예산",
+      "stationId": "yesan"
+    },
+    {
+      "order": 6,
+      "name": "홍성",
+      "stationId": "hongseong"
+    },
+    {
+      "order": 7,
+      "name": "보령",
+      "stationId": "boryeong"
+    },
+    {
+      "order": 8,
+      "name": "대천",
+      "stationId": "daecheon"
+    },
+    {
+      "order": 9,
+      "name": "서천",
+      "stationId": "osm-10165830852"
+    },
+    {
+      "order": 10,
+      "name": "장항",
+      "stationId": "janghang"
+    },
+    {
+      "order": 11,
+      "name": "군산",
+      "stationId": "osm-368636646"
+    },
+    {
+      "order": 12,
+      "name": "익산",
+      "stationId": "iksan"
+    }
+  ]
+}

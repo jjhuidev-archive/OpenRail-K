@@ -56,4 +56,38 @@ export const viaCatalog: Record<string, Omit<MapNode, "kind"> & { kind: "via" }>
     geo: { lat: 38.1, lng: 128.45 },
     kind: "via",
   },
+  /** 동해선 해안(흥부~삼척) 그래프 단절 구간 */
+  "via-donghae-imwon-coast": {
+    id: "via-donghae-imwon-coast",
+    name: "임원 해안",
+    geo: { lat: 37.248, lng: 129.318 },
+    kind: "via",
+  },
+  "via-donghae-geundeok-pass": {
+    id: "via-donghae-geundeok-pass",
+    name: "근덕 고개",
+    geo: { lat: 37.355, lng: 129.218 },
+    kind: "via",
+  },
+  /** 수인선: 인천역(VWorld) ↔ 서해안 OSM 그래프 접합 (~120m 단절) */
+  "via-su-in-incheon-join": {
+    id: "via-su-in-incheon-join",
+    name: "수인 인천 접합",
+    geo: { lat: 37.4335394, lng: 126.6482627 },
+    kind: "via",
+  },
+  /** 수인선 안정 — OSM 선로 상 형상용(역 좌표는 PDF 기준 유지) */
+  "via-su-in-anjeong-rail": {
+    id: "via-su-in-anjeong-rail",
+    name: "안정(선로)",
+    geo: { lat: 37.236073, lng: 126.786849 },
+    kind: "via",
+  },
+  /** 수인선 인화 — OSM 선로 상 형상용 */
+  "via-su-in-inha-rail": {
+    id: "via-su-in-inha-rail",
+    name: "인화(선로)",
+    geo: { lat: 37.299355, lng: 126.78525 },
+    kind: "via",
+  },
 };

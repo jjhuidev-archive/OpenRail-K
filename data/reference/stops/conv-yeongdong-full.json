@@ -1,0 +1,64 @@
+{
+  "routeId": "conv-yeongdong-full",
+  "verified": false,
+  "checkedAt": "2026-12-02",
+  "source": "openrail-k conv-yeongdong-full 베이스 nodeIds (2026-12-02 자동 생성)",
+  "notes": "예매·시각표 미대조. densify 끈 노선 또는 앵커≥18만 verified.",
+  "stops": [
+    {
+      "order": 1,
+      "name": "동대구",
+      "stationId": "dongdaegu"
+    },
+    {
+      "order": 2,
+      "name": "범어",
+      "stationId": "daegu-beomeo"
+    },
+    {
+      "order": 3,
+      "name": "대구",
+      "stationId": "daegu"
+    },
+    {
+      "order": 4,
+      "name": "동천",
+      "stationId": "daegu-dongcheon"
+    },
+    {
+      "order": 5,
+      "name": "영천",
+      "stationId": "yeongcheon"
+    },
+    {
+      "order": 6,
+      "name": "안동",
+      "stationId": "andong"
+    },
+    {
+      "order": 7,
+      "name": "영주",
+      "stationId": "yeongju"
+    },
+    {
+      "order": 8,
+      "name": "영일",
+      "stationId": "pohang-yeongil"
+    },
+    {
+      "order": 9,
+      "name": "흥해",
+      "stationId": "pohang-heunghae"
+    },
+    {
+      "order": 10,
+      "name": "포항",
+      "stationId": "pohang"
+    },
+    {
+      "order": 11,
+      "name": "강릉",
+      "stationId": "gangneung"
+    }
+  ]
+}

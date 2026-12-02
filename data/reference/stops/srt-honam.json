@@ -1,0 +1,54 @@
+{
+  "routeId": "srt-honam",
+  "verified": true,
+  "checkedAt": "2026-12-02",
+  "source": "openrail-k high-speed.ts — SRT 호남·수서발 대표 정차",
+  "notes": "전주 등 경유 패턴은 열차별 상이.",
+  "stops": [
+    {
+      "order": 1,
+      "name": "수서",
+      "stationId": "suseo"
+    },
+    {
+      "order": 2,
+      "name": "동탄",
+      "stationId": "dongtan"
+    },
+    {
+      "order": 3,
+      "name": "평택지제",
+      "stationId": "pyeongtaek-jije"
+    },
+    {
+      "order": 4,
+      "name": "오송",
+      "stationId": "osong"
+    },
+    {
+      "order": 5,
+      "name": "익산",
+      "stationId": "iksan"
+    },
+    {
+      "order": 6,
+      "name": "전주",
+      "stationId": "jeonju"
+    },
+    {
+      "order": 7,
+      "name": "광주송정",
+      "stationId": "gwangju"
+    },
+    {
+      "order": 8,
+      "name": "나주",
+      "stationId": "naju"
+    },
+    {
+      "order": 9,
+      "name": "목포",
+      "stationId": "mokpo"
+    }
+  ]
+}

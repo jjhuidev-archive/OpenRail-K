@@ -1,0 +1,59 @@
+{
+  "routeId": "ktx-gyeongbu",
+  "verified": true,
+  "checkedAt": "2026-12-02",
+  "source": "한국민족문화대백과사전 경부고속철도(2024-08) 정차역 목록과 openrail-k high-speed.ts 대조",
+  "notes": "고속선 전구간 대표 정차. KTX·KTX-산천 일반 패턴. 경부선 재래(구포·밀양 등) 경유·청룡 최소정차 열차는 별도 패턴.",
+  "stops": [
+    {
+      "order": 1,
+      "name": "서울",
+      "stationId": "seoul"
+    },
+    {
+      "order": 2,
+      "name": "광명",
+      "stationId": "gwangmyeong"
+    },
+    {
+      "order": 3,
+      "name": "천안아산",
+      "stationId": "cheonan-asan"
+    },
+    {
+      "order": 4,
+      "name": "오송",
+      "stationId": "osong"
+    },
+    {
+      "order": 5,
+      "name": "대전",
+      "stationId": "daejeon"
+    },
+    {
+      "order": 6,
+      "name": "김천구미",
+      "stationId": "gimcheon-gumi"
+    },
+    {
+      "order": 7,
+      "name": "동대구",
+      "stationId": "dongdaegu"
+    },
+    {
+      "order": 8,
+      "name": "신경주",
+      "stationId": "singyeongju"
+    },
+    {
+      "order": 9,
+      "name": "울산(통도사)",
+      "stationId": "ulsan"
+    },
+    {
+      "order": 10,
+      "name": "부산",
+      "stationId": "busan"
+    }
+  ]
+}

@@ -11,6 +11,8 @@ type PanelRenderProps = {
 type MapAppLayoutProps = {
   renderSidePanel: (props: PanelRenderProps) => ReactNode;
   map: ReactNode;
+  /** 지도 위 고정 크롬(메뉴 버튼과 동일 레벨) */
+  mapChrome?: ReactNode;
 };
 
 function useNarrowViewport() {
@@ -27,7 +29,7 @@ function useNarrowViewport() {
   return narrow;
 }
 
-export function MapAppLayout({ renderSidePanel, map }: MapAppLayoutProps) {
+export function MapAppLayout({ renderSidePanel, map, mapChrome }: MapAppLayoutProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [desktopOpen, setDesktopOpen] = useState(true);
   const narrow = useNarrowViewport();
@@ -123,16 +125,21 @@ export function MapAppLayout({ renderSidePanel, map }: MapAppLayoutProps) {
 
       <main className="relative min-h-0 min-w-0 flex-1">
         {map}
+        <div className="map-chrome-layer pointer-events-none absolute inset-0 z-[60]">
+          {mapChrome}
+        </div>
 
-        <button
-          type="button"
-          onClick={toggleMenu}
-          className={menuBtnClass}
-          aria-label={menuIsOpen ? "메뉴 닫기" : "메뉴 열기"}
-          aria-expanded={menuIsOpen}
-        >
-          {menuIsOpen ? <CloseIcon /> : <MenuIcon />}
-        </button>
+        {!menuIsOpen ? (
+          <button
+            type="button"
+            onClick={toggleMenu}
+            className={menuBtnClass}
+            aria-label="메뉴 열기"
+            aria-expanded={false}
+          >
+            <MenuIcon />
+          </button>
+        ) : null}
       </main>
     </div>
   );
@@ -143,19 +150,6 @@ function MenuIcon() {
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden>
       <path
         d="M4 7h16M4 12h16M4 17h16"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-      />
-    </svg>
-  );
-}
-
-function CloseIcon() {
-  return (
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden>
-      <path
-        d="M6 6l12 12M18 6L6 18"
         stroke="currentColor"
         strokeWidth="2"
         strokeLinecap="round"

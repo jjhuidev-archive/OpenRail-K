@@ -46,7 +46,21 @@ const regionsDone = new Set(
 );
 
 /** @type {typeof existing.features} */
-const features = [];
+const persisted = [...existing.features];
+let regionAdded = 0;
+
+function flushCollection() {
+  const collection = {
+    type: "FeatureCollection",
+    features: persisted,
+    meta: {
+      updatedAt: new Date().toISOString(),
+      featureCount: persisted.length,
+    },
+  };
+  mkdirSync(dirname(OUT), { recursive: true });
+  writeFileSync(OUT, JSON.stringify(collection));
+}
 
 for (const region of REGIONS) {
   if (regionsDone.has(region.name)) {
@@ -71,11 +85,12 @@ for (const region of REGIONS) {
       });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
+      regionAdded = 0;
       for (const el of data.elements ?? []) {
         if (el.type !== "way" || !el.geometry || seen.has(el.id)) continue;
         seen.add(el.id);
         if (el.geometry.length < 2) continue;
-        features.push({
+        const feature = {
           type: "Feature",
           properties: {
             osmId: el.id,
@@ -86,8 +101,12 @@ for (const region of REGIONS) {
             type: "LineString",
             coordinates: el.geometry.map((g) => [g.lon, g.lat]),
           },
-        });
+        };
+        persisted.push(feature);
+        regionAdded++;
       }
+      flushCollection();
+      console.log(`${region.name}: +${regionAdded} ways (total ${persisted.length})`);
       break;
     } catch (err) {
       console.warn(region.name, err);
@@ -97,18 +116,4 @@ for (const region of REGIONS) {
   await sleep(3000);
 }
 
-const collection = {
-  type: "FeatureCollection",
-  features: [...existing.features, ...features],
-  meta: {
-    updatedAt: new Date().toISOString(),
-    featureCount: existing.features.length + features.length,
-  },
-};
-
-mkdirSync(dirname(OUT), { recursive: true });
-writeFileSync(OUT, JSON.stringify(collection));
-
-console.log(
-  `Wrote ${features.length} new ways (total ${collection.features.length}) → ${OUT}`,
-);
+console.log(`Done → ${OUT} (${persisted.length} ways)`);

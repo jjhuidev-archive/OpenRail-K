@@ -1,0 +1,54 @@
+{
+  "routeId": "conv-suin-bundang",
+  "verified": false,
+  "checkedAt": "2026-12-02",
+  "source": "openrail-k conv-suin-bundang 베이스 nodeIds (2026-12-02 자동 생성)",
+  "notes": "예매·시각표 미대조. densify 끈 노선 또는 앵커≥18만 verified.",
+  "stops": [
+    {
+      "order": 1,
+      "name": "왕십리",
+      "stationId": "wangsimni"
+    },
+    {
+      "order": 2,
+      "name": "분당",
+      "stationId": "bundang"
+    },
+    {
+      "order": 3,
+      "name": "보정",
+      "stationId": "bojeong"
+    },
+    {
+      "order": 4,
+      "name": "수원",
+      "stationId": "suwon"
+    },
+    {
+      "order": 5,
+      "name": "월곶",
+      "stationId": "suin-wolgot"
+    },
+    {
+      "order": 6,
+      "name": "오라",
+      "stationId": "suin-ora"
+    },
+    {
+      "order": 7,
+      "name": "인화",
+      "stationId": "suin-inha"
+    },
+    {
+      "order": 8,
+      "name": "안정",
+      "stationId": "suin-anjeong"
+    },
+    {
+      "order": 9,
+      "name": "인천",
+      "stationId": "incheon"
+    }
+  ]
+}

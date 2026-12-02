@@ -14,6 +14,16 @@ export const phase7Routes = [
       "suwon",
     ],
     ["무궁화", "ITX"],
+    [
+      "incheon",
+      "via-su-in-incheon-join",
+      "via-su-in-anjeong-rail",
+      "via-su-in-inha-rail",
+      "osm-2066596170",
+      "suin-ora",
+      "suin-wolgot",
+      "suwon",
+    ],
   ),
   conventionalRoute(
     "conv-jungang-full",

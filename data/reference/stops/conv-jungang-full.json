@@ -1,0 +1,79 @@
+{
+  "routeId": "conv-jungang-full",
+  "verified": false,
+  "checkedAt": "2026-12-02",
+  "source": "openrail-k conv-jungang-full 베이스 nodeIds (2026-12-02 자동 생성)",
+  "notes": "예매·시각표 미대조. densify 끈 노선 또는 앵커≥18만 verified.",
+  "stops": [
+    {
+      "order": 1,
+      "name": "청량리",
+      "stationId": "cheongnyangni"
+    },
+    {
+      "order": 2,
+      "name": "구의",
+      "stationId": "jungang-guui"
+    },
+    {
+      "order": 3,
+      "name": "왕십리",
+      "stationId": "wangsimni"
+    },
+    {
+      "order": 4,
+      "name": "덕소",
+      "stationId": "deokso"
+    },
+    {
+      "order": 5,
+      "name": "양평",
+      "stationId": "yangpyeong"
+    },
+    {
+      "order": 6,
+      "name": "양원",
+      "stationId": "jungang-yangwon"
+    },
+    {
+      "order": 7,
+      "name": "용문",
+      "stationId": "jungang-yongmun"
+    },
+    {
+      "order": 8,
+      "name": "월정",
+      "stationId": "woljeong"
+    },
+    {
+      "order": 9,
+      "name": "서원주",
+      "stationId": "seowonju"
+    },
+    {
+      "order": 10,
+      "name": "만종",
+      "stationId": "manjong"
+    },
+    {
+      "order": 11,
+      "name": "원주",
+      "stationId": "wonju"
+    },
+    {
+      "order": 12,
+      "name": "제천",
+      "stationId": "jecheon"
+    },
+    {
+      "order": 13,
+      "name": "단양",
+      "stationId": "danyang"
+    },
+    {
+      "order": 14,
+      "name": "태백",
+      "stationId": "taebaek"
+    }
+  ]
+}

@@ -12,7 +12,6 @@ export type MapSidePanelProps = {
   onToggleConventional: () => void;
   mapTheme: MapTheme;
   onToggleMapTheme: () => void;
-  onResetView: () => void;
   onPickStation: (nodeId: string) => void;
   onPickRoute: (routeId: string) => void;
   onCloseMobile?: () => void;
@@ -27,7 +26,6 @@ export function MapSidePanel({
   onToggleConventional,
   mapTheme,
   onToggleMapTheme,
-  onResetView,
   onPickStation,
   onPickRoute,
   onCloseMobile,
@@ -46,7 +44,7 @@ export function MapSidePanel({
               전국 철도 노선도
             </h1>
             <p className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">
-              고속·간선·지선
+              노선 강조 · 역 검색
             </p>
           </div>
           {onCloseMobile && (
@@ -97,16 +95,9 @@ export function MapSidePanel({
             지도
           </h2>
           <div className="flex flex-col gap-2">
-            <MapToolButton onClick={onResetView} label="전국 보기" className="w-full" />
             <MapToolButton
               onClick={onToggleMapTheme}
               label={mapTheme === "light" ? "다크 모드" : "라이트 모드"}
-              className="w-full"
-            />
-            <MapToolButton
-              onClick={onToggleConventional}
-              label={showConventional ? "일반선 숨기기" : "일반선 표시"}
-              active={showConventional}
               className="w-full"
             />
           </div>
