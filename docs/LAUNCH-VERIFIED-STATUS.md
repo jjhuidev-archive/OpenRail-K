@@ -4,9 +4,9 @@
 
 | routeId | lines.json | reference `verified` | 비고 |
 |---------|------------|----------------------|------|
-| conv-gyeongbu-main | ✓ | false | 33역 스냅 ≤150m, 41역 전수 검수 대기 |
+| conv-gyeongbu-main | ✓ | false | 33역 스냅 목표 달성, 41역·시간표 검수 대기 |
 | ktx-gyeongbu | ✓ | true | META 고속 |
-| conv-donghae-coast | ✓ | false | 포항 지선 좌표·스냅 재검수 |
+| conv-donghae-coast | ✓ | false | 31역 스냅 OK, 시간표 검수 대기 |
 | planned-gangneung-jejin | ✓ | false | 연안 corridor path |
 | planned-nambu-inland | ✓ | false | corridor 정렬·152점 (공식 km 검수 전) |
 
