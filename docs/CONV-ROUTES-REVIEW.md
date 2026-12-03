@@ -5,8 +5,8 @@
 | 우선 | routeId | 증상 | 권장 조치 |
 |------|---------|------|-----------|
 | P0 | ~~conv-tongyeong~~ | 37 km 역 이탈, 가상 진주–순천–통영 | **완료** → `planned-nambu-inland` |
-| P1 | conv-gyeongbuk | 영주·봉화 등 수만 m 이탈 | 영동선·중앙선 역순 대조 후 pathIds/via 재작성 |
-| P1 | conv-yeongdong / conv-yeongdong-full | 영주 32 km 이탈, 중복 루트 | 하나로 통합 또는 역할 분리 문서화 |
+| P1 | ~~conv-gyeongbuk~~ | 김천·약목·봉화 혼입 | **완료** — 영주~안동(중앙)만 |
+| P1 | ~~conv-yeongdong / conv-yeongdong-full~~ | 영주 32 km 이탈 | **완료** — 영주 제거, 영동 축 |
 | P2 | conv-namwon | 함양·거창 20–29 km | 전북남부 지선 공식도 대조 |
 | P2 | conv-gyeongnam-daegu | 거창·하동(상주) 이탈 | 대구남부 가상 루트 폐기 또는 재정의 |
 | P2 | conv-goesan / conv-daegaya | 괴산·보은·의성 이탈 | 충북 내륙 단선 정정 |

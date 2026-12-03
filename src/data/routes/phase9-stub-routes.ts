@@ -24,13 +24,17 @@ export const phase9StubRoutes = [
     ],
     ["무궁화", "ITX"],
   ),
-  conventionalRoute(
-    "conv-gyeongbuk",
-    "경북선",
-    "경북",
-    ["gimcheon", "apbaek", "yeongju", "bonghwa", "andong"],
-    ["무궁화", "ITX"],
-  ),
+  {
+    ...conventionalRoute(
+      "conv-gyeongbuk",
+      "중앙선(영주~안동)",
+      "영주안동",
+      ["yeongju", "andong"],
+      ["무궁화", "ITX"],
+      ["yeongju", "via-gyeongbuk-yeongju-andong", "andong"],
+    ),
+    densify: false,
+  },
   {
     ...conventionalRoute(
     "conv-janghang",

@@ -87,14 +87,15 @@ export const conventionalLineRoutes = [
     "danyang",
     "taebaek",
   ]),
-  conventionalRoute("conv-yeongdong", "영동선", "영동", [
-    "yeongju",
-    "andong",
-    "yeongcheon",
-    "dongdaegu",
-    "pohang",
-    "gangneung",
-  ]),
+  conventionalRoute(
+    "conv-yeongdong",
+    "영동선",
+    "영동",
+    ["andong", "yeongcheon", "dongdaegu", "pohang", "gangneung"],
+    ["무궁화", "ITX"],
+    ["andong", "yeongcheon", "dongdaegu", "pohang", "gangneung"],
+    { densify: false },
+  ),
   conventionalRoute("conv-honam", "호남선", "호남", [
     "yongsan",
     "nonsan",

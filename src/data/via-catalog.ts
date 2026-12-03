@@ -115,4 +115,11 @@ export const viaCatalog: Record<string, Omit<MapNode, "kind"> & { kind: "via" }>
     geo: { lat: 34.85, lng: 128.55 },
     kind: "via",
   },
+  /** 중앙선 영주~안동 (2021 이설 구간) */
+  "via-gyeongbuk-yeongju-andong": {
+    id: "via-gyeongbuk-yeongju-andong",
+    name: "영주~안동",
+    geo: { lat: 36.68, lng: 128.66 },
+    kind: "via",
+  },
 };
