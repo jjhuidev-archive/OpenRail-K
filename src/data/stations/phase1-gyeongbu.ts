@@ -24,9 +24,9 @@ export const phase1GyeongbuStations = [
   st("apbaek", "약목", 36.099722, 128.238056, "stop"),
   st("gyeongju", "경주", 35.800556, 129.138889, "major"),
   st("daegu", "대구", 35.876389, 128.628611, "major"),
-  st("miryang", "밀양", 35.493333, 128.754167, "major"),
-  st("samnangjin", "삼랑진", 35.216667, 128.883333, "stop"),
-  st("mulgeum", "물금", 35.133333, 128.916667, "stop"),
+  st("miryang", "밀양", 35.494481, 128.764726, "major"),
+  st("samnangjin", "삼랑진", 35.226439, 128.883832, "stop"),
+  st("mulgeum", "물금", 35.171458, 128.948918, "stop"),
   st("gupo", "구포", 35.145556, 128.996111, "major"),
   st("sasang", "사상", 35.163056, 128.980278, "major"),
 ];
