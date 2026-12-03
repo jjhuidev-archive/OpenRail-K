@@ -174,13 +174,34 @@ function main() {
       ok++;
     }
     const minPlannedPoints = Number(process.env.PLANNED_MIN_SNAP_POINTS ?? 50);
-    if (
-      route.routeStatus === "under-construction" &&
-      coords.length < minPlannedPoints
-    ) {
-      coords = densifyPath(waypoints, 1.0);
-      if (ok > 0) ok--;
-      fallback++;
+    const maxStopOffsetM = () => {
+      let maxM = 0;
+      for (const id of route.nodeIds) {
+        const c = resolveCoord(id);
+        if (!c) continue;
+        const [wpLng, wpLat] = c;
+        let best = Infinity;
+        for (const [lng, lat] of coords) {
+          const midLat = (lat + wpLat) / 2;
+          const d = Math.hypot(
+            (lng - wpLng) * 111000 * Math.cos((midLat * Math.PI) / 180),
+            (lat - wpLat) * 111000,
+          );
+          best = Math.min(best, d);
+        }
+        maxM = Math.max(maxM, best);
+      }
+      return maxM;
+    };
+    const maxPlannedStopM = Number(process.env.PLANNED_MAX_STOP_OFFSET_M ?? 1500);
+    if (route.routeStatus === "under-construction") {
+      const useCorridor =
+        coords.length < minPlannedPoints || maxStopOffsetM() > maxPlannedStopM;
+      if (useCorridor) {
+        coords = densifyPath(waypoints, 1.2);
+        if (ok > 0) ok--;
+        fallback++;
+      }
     }
     output[route.id] = coords;
   }

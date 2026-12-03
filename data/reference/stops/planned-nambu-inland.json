@@ -3,7 +3,7 @@
   "verified": false,
   "checkedAt": "2026-12-03",
   "source": "코레일 2026.01.01 노선도 점선(남부내륙철도) + 국토교통부 기본계획(김천~거제 7역) 초안",
-  "notes": "기존 conv-tongyeong(진주–순천–여천–통영 가상 연결) 폐기. 신설역 좌표는 예비; 공식도 km·신호장(산청 등) 미반영.",
+  "notes": "예정역은 via corridor 앵커 정렬(2026-12-04). 미운선은 스냅>1.5km 이탈 시 corridor densify.",
   "stops": [
     { "order": 1, "name": "김천", "stationId": "gimcheon" },
     { "order": 2, "name": "성주(예정)", "stationId": "seongju-planned" },

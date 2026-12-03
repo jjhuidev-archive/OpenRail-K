@@ -13,9 +13,9 @@ export const phase9StubStations = [
   st("jejin", "제진", 38.202778, 128.598889, "stop"),
   st("sokcho-planned", "속초(예정)", 38.204167, 128.591944, "stop"),
   /** 남부내륙철도(김천~거제) 신설 예정역 — 2026.01.01 노선도 점선 */
-  st("seongju-planned", "성주(예정)", 35.933, 128.295, "stop"),
+  st("seongju-planned", "성주(예정)", 35.915, 128.285, "stop"),
   st("hapcheon-planned", "합천(예정)", 35.569, 128.165, "stop"),
-  st("goseong-planned", "고성(예정)", 34.973, 128.323, "stop"),
-  st("tongyeong-planned", "통영(예정)", 34.782, 128.395, "stop"),
-  st("geoje-planned", "거제(예정)", 34.875, 128.692, "stop"),
+  st("goseong-planned", "고성(예정)", 35.05, 128.18, "stop"),
+  st("tongyeong-planned", "통영(예정)", 34.815, 128.48, "stop"),
+  st("geoje-planned", "거제(예정)", 34.85, 128.55, "stop"),
 ];
