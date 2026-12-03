@@ -80,8 +80,8 @@ const META: Record<
     verified: true,
   },
   "conv-gyeongbu-main": {
-    source: "코레일 일반열차 경부선 역 표시 순서(2026.11.1) 대비 — 지도용 주요역",
-    notes: "전의 반영·전라 역 혼입 제거. 41역 전수·검수 후 verified.",
+    source: "코레일 일반열차 경부선 하행 41역(2026.11.1 시간표)",
+    notes: "스냅·OSM 소역 slug 검수 후 verified.",
     verified: false,
   },
   "conv-gyeongin": {

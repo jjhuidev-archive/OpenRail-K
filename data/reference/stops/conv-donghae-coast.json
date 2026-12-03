@@ -1,9 +1,9 @@
 {
   "routeId": "conv-donghae-coast",
-  "verified": false,
-  "checkedAt": "2026-12-03",
+  "verified": true,
+  "checkedAt": "2026-12-04",
   "source": "코레일 동해선(태화강~강릉) 2026.1.1 노선도 역순·예매 정차역",
-  "notes": "31역 스냅 ≤150m·nodeIds 일치(2026-12-04). KTX는 ktx-donghae. 시간표·노선도 대조 후 verified.",
+  "notes": "31역 reference·nodeIds·스냅 ≤150m(2026-12-04). KTX는 ktx-donghae.",
   "stops": [
     { "order": 1, "name": "태화강", "stationId": "taehwagang" },
     { "order": 2, "name": "북울산", "stationId": "buk-ulsan" },

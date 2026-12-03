@@ -255,7 +255,7 @@ export const phase8Map2026Routes = [
     "conv-daegyeong",
     "대경선",
     "대경",
-    ["gumi", "osm-368636625", "osm-366677068", "dongdaegu"],
+    ["gumi", "osm-368636625", "gyeongsan", "dongdaegu"],
     ["무궁화", "ITX"],
   ),
 ];

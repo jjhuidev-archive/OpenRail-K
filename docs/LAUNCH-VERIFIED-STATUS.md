@@ -4,9 +4,9 @@
 
 | routeId | lines.json | reference `verified` | 비고 |
 |---------|------------|----------------------|------|
-| conv-gyeongbu-main | ✓ | false | 33역 스냅 목표 달성, 41역·시간표 검수 대기 |
+| conv-gyeongbu-main | ✓ | false | 41역(2026.11.1) 반영, 스냅 재검수 대기 |
 | ktx-gyeongbu | ✓ | true | META 고속 |
-| conv-donghae-coast | ✓ | false | 31역 스냅 OK, 시간표 검수 대기 |
+| conv-donghae-coast | ✓ | **true** | 31역 스냅·reference 검수 완료 |
 | planned-gangneung-jejin | ✓ | false | 연안 corridor path |
 | planned-nambu-inland | ✓ | false | corridor 정렬·152점 (공식 km 검수 전) |
 
