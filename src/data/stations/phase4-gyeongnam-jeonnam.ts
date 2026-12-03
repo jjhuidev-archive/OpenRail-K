@@ -6,6 +6,8 @@ export const phase4GyeongnamJeonnamStations = [
   st("gwangyang", "광양", 34.945833, 127.695833, "major"),
   st("hadong", "하동", 34.973611, 127.751389, "stop"),
   st("yeocheon", "여천", 34.764167, 127.658889, "major"),
+  st("imsil", "임실", 35.6175, 127.279167, "stop"),
+  st("osu-jeonnam", "오수", 35.515278, 127.326389, "stop"),
   st("namwon", "남원", 35.414167, 127.389444, "major"),
   st("hamyang", "함양", 35.513889, 127.676389, "stop"),
   st("hadong-sangju", "하동(상주)", 35.379722, 128.166944, "stop"),

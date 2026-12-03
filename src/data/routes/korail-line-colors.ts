@@ -40,7 +40,6 @@ const BRANCH_ROUTE_IDS: ReadonlySet<string> = new Set([
   "conv-hadong",
   "conv-honam-branch",
   "conv-namwon",
-  "conv-gyeongnam-daegu",
   "conv-goesan",
   "conv-daegaya",
   "conv-gyeongsan",

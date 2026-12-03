@@ -1,34 +1,14 @@
 {
   "routeId": "conv-namwon",
   "verified": false,
-  "checkedAt": "2026-12-02",
-  "source": "openrail-k conv-namwon 베이스 nodeIds (2026-12-02 자동 생성)",
-  "notes": "예매·시각표 미대조. densify 끈 노선 또는 앵커≥18만 verified.",
+  "checkedAt": "2026-12-03",
+  "source": "일반열차 전라선(2026.11.1) — 전주~곡성 구간",
+  "notes": "함양·거창 가상 연결 제거. conv-jeolla 본선과 중복 최소화. 검수 전 verified false.",
   "stops": [
-    {
-      "order": 1,
-      "name": "전주",
-      "stationId": "jeonju"
-    },
-    {
-      "order": 2,
-      "name": "남원",
-      "stationId": "namwon"
-    },
-    {
-      "order": 3,
-      "name": "곡성",
-      "stationId": "goksung"
-    },
-    {
-      "order": 4,
-      "name": "함양",
-      "stationId": "hamyang"
-    },
-    {
-      "order": 5,
-      "name": "거창",
-      "stationId": "geochang"
-    }
+    { "order": 1, "name": "전주", "stationId": "jeonju" },
+    { "order": 2, "name": "임실", "stationId": "imsil" },
+    { "order": 3, "name": "오수", "stationId": "osu-jeonnam" },
+    { "order": 4, "name": "남원", "stationId": "namwon" },
+    { "order": 5, "name": "곡성", "stationId": "goksung" }
   ]
 }

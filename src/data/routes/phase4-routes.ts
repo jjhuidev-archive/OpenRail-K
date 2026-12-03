@@ -22,18 +22,14 @@ export const phase4Routes = [
     ["suncheon", "gurye", "boseong-songjeong", "goheung"],
     ["무궁화"],
   ),
-  conventionalRoute(
-    "conv-namwon",
-    "전북남부",
-    "남원",
-    ["jeonju", "namwon", "goksung", "hamyang", "geochang"],
-    ["무궁화"],
-  ),
-  conventionalRoute(
-    "conv-gyeongnam-daegu",
-    "대구남부",
-    "대구남",
-    ["dongdaegu", "geochang", "hadong-sangju", "sangju"],
-    ["무궁화"],
-  ),
+  {
+    ...conventionalRoute(
+      "conv-namwon",
+      "전라선(전주~곡성)",
+      "남원",
+      ["jeonju", "imsil", "osu-jeonnam", "namwon", "goksung"],
+      ["무궁화", "ITX"],
+    ),
+    densify: false,
+  },
 ];

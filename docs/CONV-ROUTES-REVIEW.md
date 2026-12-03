@@ -7,8 +7,8 @@
 | P0 | ~~conv-tongyeong~~ | 37 km 역 이탈, 가상 진주–순천–통영 | **완료** → `planned-nambu-inland` |
 | P1 | ~~conv-gyeongbuk~~ | 김천·약목·봉화 혼입 | **완료** — 영주~안동(중앙)만 |
 | P1 | ~~conv-yeongdong / conv-yeongdong-full~~ | 영주 32 km 이탈 | **완료** — 영주 제거, 영동 축 |
-| P2 | conv-namwon | 함양·거창 20–29 km | 전북남부 지선 공식도 대조 |
-| P2 | conv-gyeongnam-daegu | 거창·하동(상주) 이탈 | 대구남부 가상 루트 폐기 또는 재정의 |
+| P2 | ~~conv-namwon~~ | 함양·거창 혼입 | **완료** — 전라선 전주~곡성 |
+| P2 | ~~conv-gyeongnam-daegu~~ | 동대구–거창 가상 | **삭제** |
 | P2 | conv-goesan / conv-daegaya | 괴산·보은·의성 이탈 | 충북 내륙 단선 정정 |
 | P2 | conv-honam-branch / conv-honam-west | 고흥·부안 이탈 | 호남 지선 분리 유지 |
 | P3 | conv-janghang | 홍성 14 km | 장항선 해안 스냅 |
