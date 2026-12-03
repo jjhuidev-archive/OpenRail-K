@@ -50,6 +50,25 @@ export const viaCatalog: Record<string, Omit<MapNode, "kind"> & { kind: "via" }>
     geo: { lat: 38.05, lng: 128.62 },
     kind: "via",
   },
+  /** 강릉~제진(공사) 동해안 계획 연안 */
+  "via-gangneung-coast-north": {
+    id: "via-gangneung-coast-north",
+    name: "강릉 북해안",
+    geo: { lat: 37.88, lng: 128.84 },
+    kind: "via",
+  },
+  "via-gangneung-coast-mid": {
+    id: "via-gangneung-coast-mid",
+    name: "동해 중부 연안",
+    geo: { lat: 37.98, lng: 128.74 },
+    kind: "via",
+  },
+  "via-jejin-approach": {
+    id: "via-jejin-approach",
+    name: "제진 접근",
+    geo: { lat: 38.18, lng: 128.58 },
+    kind: "via",
+  },
   "via-chuncheon-sokcho": {
     id: "via-chuncheon-sokcho",
     name: "강원 동해",

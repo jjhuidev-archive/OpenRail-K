@@ -33,7 +33,14 @@ export const plannedRoutes: RailRoute[] = [
     "강릉~제진(공사)",
     "제진",
     ["gangneung", "jejin"],
-    ["gangneung", "via-gangneung-jejin", "jejin"],
+    [
+      "gangneung",
+      "via-gangneung-coast-north",
+      "via-gangneung-coast-mid",
+      "via-gangneung-jejin",
+      "via-jejin-approach",
+      "jejin",
+    ],
   ),
   plannedRoute(
     "planned-chuncheon-sokcho",

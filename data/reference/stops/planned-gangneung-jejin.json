@@ -1,19 +1,11 @@
 {
   "routeId": "planned-gangneung-jejin",
-  "verified": true,
-  "checkedAt": "2026-12-02",
-  "source": "openrail-k planned-gangneung-jejin 베이스 nodeIds (2026-12-02 자동 생성)",
-  "notes": "예매·시각표 미대조. densify 끈 노선 또는 앵커≥18만 verified.",
+  "verified": false,
+  "checkedAt": "2026-12-03",
+  "source": "코레일 2026.01.01 노선도 점선 — 강릉·제진(건설)",
+  "notes": "미운선 구간. pathIds 연안 via + 스냅<50점 시 corridor densify(1.2km). 검수 전 verified false.",
   "stops": [
-    {
-      "order": 1,
-      "name": "강릉",
-      "stationId": "gangneung"
-    },
-    {
-      "order": 2,
-      "name": "제진",
-      "stationId": "jejin"
-    }
+    { "order": 1, "name": "강릉", "stationId": "gangneung" },
+    { "order": 2, "name": "제진", "stationId": "jejin" }
   ]
 }

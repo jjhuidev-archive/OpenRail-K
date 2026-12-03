@@ -173,6 +173,15 @@ function main() {
     } else {
       ok++;
     }
+    const minPlannedPoints = Number(process.env.PLANNED_MIN_SNAP_POINTS ?? 50);
+    if (
+      route.routeStatus === "under-construction" &&
+      coords.length < minPlannedPoints
+    ) {
+      coords = densifyPath(waypoints, 1.0);
+      if (ok > 0) ok--;
+      fallback++;
+    }
     output[route.id] = coords;
   }
 
