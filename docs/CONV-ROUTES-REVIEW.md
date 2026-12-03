@@ -9,7 +9,8 @@
 | P1 | ~~conv-yeongdong / conv-yeongdong-full~~ | 영주 32 km 이탈 | **완료** — 영주 제거, 영동 축 |
 | P2 | ~~conv-namwon~~ | 함양·거창 혼입 | **완료** — 전라선 전주~곡성 |
 | P2 | ~~conv-gyeongnam-daegu~~ | 동대구–거창 가상 | **삭제** |
-| P2 | conv-goesan / conv-daegaya | 괴산·보은·의성 이탈 | 충북 내륙 단선 정정 |
+| P2 | ~~conv-goesan~~ | 제천–괴산–영동–청주 가상 | **삭제** (conv-chungbuk 사용) |
+| P2 | ~~conv-daegaya~~ | 김천·문경 혼입 | **완료** — 상주~의성~동대구 |
 | P2 | conv-honam-branch / conv-honam-west | 고흥·부안 이탈 | 호남 지선 분리 유지 |
 | P3 | conv-janghang | 홍성 14 km | 장항선 해안 스냅 |
 | P3 | conv-seohae-* | 서해 직선 (별도 이슈) | bbox OSM·via 보강 |
