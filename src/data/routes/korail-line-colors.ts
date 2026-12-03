@@ -36,7 +36,6 @@ const BY_ROUTE_ID: Record<string, string> = {
 
 /** 단선·지선 (4~5단계 확장 노선) */
 const BRANCH_ROUTE_IDS: ReadonlySet<string> = new Set([
-  "conv-tongyeong",
   "conv-gwangyang",
   "conv-hadong",
   "conv-honam-branch",
@@ -61,6 +60,7 @@ const BRANCH_ROUTE_IDS: ReadonlySet<string> = new Set([
   "conv-gyeongwon-south",
   "planned-gangneung-jejin",
   "planned-chuncheon-sokcho",
+  "planned-nambu-inland",
 ]);
 
 export type TrackClass = "high-speed" | "double" | "single";

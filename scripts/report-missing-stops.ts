@@ -359,4 +359,43 @@ for (const f of far.slice(0, 15)) {
 }
 if (!far.length) console.log("(없음)");
 
+const linesPath = join(__dirname, "../data/reference/lines.json");
+if (existsSync(linesPath)) {
+  const launch = JSON.parse(readFileSync(linesPath, "utf8")) as {
+    launchVersion: string;
+    lines: {
+      routeId: string;
+      korailLineName?: string;
+      minStopCoverageRatio: number;
+    }[];
+  };
+  const refDir = join(__dirname, "../data/reference/stops");
+  console.log(`\n--- lines.json 런칭 커버리지 (${launch.launchVersion}) ---`);
+  for (const line of launch.lines) {
+    const refPath = join(refDir, `${line.routeId}.json`);
+    const route = baseRoutes.find((r) => r.id === line.routeId);
+    if (!route) {
+      console.log(`${line.routeId}: route 없음`);
+      continue;
+    }
+    if (!existsSync(refPath)) {
+      console.log(`${line.routeId}: reference/stops 없음`);
+      continue;
+    }
+    const ref = JSON.parse(readFileSync(refPath, "utf8")) as {
+      verified?: boolean;
+      stops: { stationId: string }[];
+    };
+    const refIds = ref.stops.map((s) => s.stationId);
+    const onRoute = new Set(effectiveNodeIds(route));
+    const hit = refIds.filter((id) => onRoute.has(id)).length;
+    const ratio = refIds.length ? hit / refIds.length : 0;
+    const ok = ratio >= line.minStopCoverageRatio;
+    const mark = ok ? "✓" : "✗";
+    console.log(
+      `${mark} ${line.routeId} (${line.korailLineName ?? "—"}): ref ${hit}/${refIds.length} (${(ratio * 100).toFixed(0)}%, 기준 ${(line.minStopCoverageRatio * 100).toFixed(0)}%) · verified=${ref.verified === true}`,
+    );
+  }
+}
+
 console.log("\nreport:gaps done (exit 0)");

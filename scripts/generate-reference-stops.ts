@@ -19,7 +19,6 @@ import type { RailRoute } from "../src/types/rail";
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const OUT_DIR = join(__dirname, "../data/reference/stops");
 
-const SKIP_DENSIFY_MIN_ANCHORS = 18;
 const CHECKED_AT = "2026-12-02";
 
 const stationById = new Map(allStations.map((s) => [s.id, s]));
@@ -81,9 +80,9 @@ const META: Record<
     verified: true,
   },
   "conv-gyeongbu-main": {
-    source: "openrail-k conventional-lines.ts — 경부 본선 수동 정차 순서",
-    notes: "고속·일반 혼용 구간 포함. 열차별 통과 역 있음.",
-    verified: true,
+    source: "코레일 일반열차 경부선 역 표시 순서(2026.11.1) 대비 — 지도용 주요역",
+    notes: "전의 반영·전라 역 혼입 제거. 41역 전수·검수 후 verified.",
+    verified: false,
   },
   "conv-gyeongin": {
     source: "openrail-k conventional-lines.ts — 경인선 6역 전체",
@@ -97,19 +96,14 @@ function defaultMeta(route: RailRoute): {
   notes: string;
   verified: boolean;
 } {
-  const anchors = route.nodeIds.filter((id) => stationById.has(id));
   const hasOsmAnchor = route.nodeIds.some((id) => id.startsWith("osm-"));
-  const verified =
-    route.serviceTier === "high-speed" ||
-    (route.densify === false && !hasOsmAnchor) ||
-    (anchors.length >= SKIP_DENSIFY_MIN_ANCHORS && !hasOsmAnchor);
 
   return {
     source: `openrail-k ${route.id} 베이스 nodeIds (${CHECKED_AT} 자동 생성)`,
     notes: hasOsmAnchor
       ? "nodeIds에 OSM 역 slug 포함 — 예매 정차 확정 전. 수동 교체 필요."
-      : "예매·시각표 미대조. densify 끈 노선 또는 앵커≥18만 verified.",
-    verified,
+      : "예매·시각표 미대조. reference/stops 공식도 대조·수동 검수 후 verified.",
+    verified: false,
   };
 }
 
@@ -131,7 +125,11 @@ for (const route of baseRoutes) {
   const meta = META[route.id] ?? defaultMeta(route);
   const prior = loadExistingVerified(route.id);
   const verified =
-    META[route.id]?.verified ?? (prior === true ? true : meta.verified);
+    META[route.id]?.verified === true
+      ? true
+      : prior === true
+        ? true
+        : false;
 
   const stops = route.nodeIds.map((stationId, idx) => {
     const st = stationById.get(stationId);

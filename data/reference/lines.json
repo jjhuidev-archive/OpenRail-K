@@ -1,0 +1,45 @@
+{
+  "launchVersion": "2026.01.01-korail-map",
+  "lines": [
+    {
+      "routeId": "conv-gyeongbu-main",
+      "korailLineName": "경부선",
+      "officialMapRef": "경부선 본선(서울–부산) 주요 정차역",
+      "includeMinorStops": true,
+      "minStopCoverageRatio": 0.8,
+      "allowPlannedOnly": false
+    },
+    {
+      "routeId": "ktx-gyeongbu",
+      "korailLineName": "경부고속선",
+      "officialMapRef": "고속열차 운행구간(적색)",
+      "includeMinorStops": false,
+      "minStopCoverageRatio": 1,
+      "allowPlannedOnly": false
+    },
+    {
+      "routeId": "conv-donghae-coast",
+      "korailLineName": "동해선",
+      "officialMapRef": "동해안 해안 구간",
+      "includeMinorStops": true,
+      "minStopCoverageRatio": 0.75,
+      "allowPlannedOnly": false
+    },
+    {
+      "routeId": "planned-gangneung-jejin",
+      "korailLineName": "강릉–제진(건설)",
+      "officialMapRef": "2026 점선 계획 노선",
+      "includeMinorStops": true,
+      "minStopCoverageRatio": 0.6,
+      "allowPlannedOnly": true
+    },
+    {
+      "routeId": "planned-nambu-inland",
+      "korailLineName": "남부내륙철도(공사)",
+      "officialMapRef": "2026 점선 — 김천~거제 7역",
+      "includeMinorStops": true,
+      "minStopCoverageRatio": 1,
+      "allowPlannedOnly": true
+    }
+  ]
+}

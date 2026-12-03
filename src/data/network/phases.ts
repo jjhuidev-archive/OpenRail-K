@@ -32,7 +32,7 @@ export const EXPANSION_PHASES: ExpansionPhase[] = [
     id: 4,
     name: "경남·전남 지선",
     status: "done",
-    description: "통영·광양·하동·남원",
+    description: "광양·하동·남원(가상 통영선 제거)",
   },
   {
     id: 5,

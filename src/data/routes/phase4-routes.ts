@@ -2,13 +2,6 @@ import { conventionalRoute } from "./helpers";
 
 export const phase4Routes = [
   conventionalRoute(
-    "conv-tongyeong",
-    "통영선",
-    "통영",
-    ["jinju", "suncheon", "yeocheon", "tongyeong"],
-    ["무궁화"],
-  ),
-  conventionalRoute(
     "conv-gwangyang",
     "광양선",
     "광양",

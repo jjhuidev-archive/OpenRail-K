@@ -85,7 +85,9 @@ export function buildRoutePath(
 
   if (coords.length < 2) return [];
 
-  return densifyPath(coords, 12);
+  const stepKm =
+    route.routeStatus === "under-construction" ? 3 : 12;
+  return densifyPath(coords, stepKm);
 }
 
 function closestPointOnSegment(

@@ -1,0 +1,16 @@
+{
+  "routeId": "planned-nambu-inland",
+  "verified": false,
+  "checkedAt": "2026-12-03",
+  "source": "코레일 2026.01.01 노선도 점선(남부내륙철도) + 국토교통부 기본계획(김천~거제 7역) 초안",
+  "notes": "기존 conv-tongyeong(진주–순천–여천–통영 가상 연결) 폐기. 신설역 좌표는 예비; 공식도 km·신호장(산청 등) 미반영.",
+  "stops": [
+    { "order": 1, "name": "김천", "stationId": "gimcheon" },
+    { "order": 2, "name": "성주(예정)", "stationId": "seongju-planned" },
+    { "order": 3, "name": "합천(예정)", "stationId": "hapcheon-planned" },
+    { "order": 4, "name": "진주", "stationId": "jinju" },
+    { "order": 5, "name": "고성(예정)", "stationId": "goseong-planned" },
+    { "order": 6, "name": "통영(예정)", "stationId": "tongyeong-planned" },
+    { "order": 7, "name": "거제(예정)", "stationId": "geoje-planned" }
+  ]
+}

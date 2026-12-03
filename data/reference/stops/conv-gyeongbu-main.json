@@ -1,179 +1,42 @@
 {
   "routeId": "conv-gyeongbu-main",
-  "verified": true,
-  "checkedAt": "2026-12-02",
-  "source": "openrail-k conventional-lines.ts — 경부 본선 수동 정차 순서",
-  "notes": "고속·일반 혼용 구간 포함. 열차별 통과 역 있음.",
+  "verified": false,
+  "checkedAt": "2026-12-03",
+  "source": "코레일 일반열차 경부선 역 표시 순서(2026.11.1 시간표) 대비 — 지도용 주요역 부분집합",
+  "notes": "곡성·순성(전라) 혼입 제거, 온양온천–조치원 사이 전의 반영. 41역 전수·무인역은 추후. 수동 검수 전 verified false.",
   "stops": [
-    {
-      "order": 1,
-      "name": "서울",
-      "stationId": "seoul"
-    },
-    {
-      "order": 2,
-      "name": "노량진",
-      "stationId": "noryangjin"
-    },
-    {
-      "order": 3,
-      "name": "영등포",
-      "stationId": "yeongdeungpo"
-    },
-    {
-      "order": 4,
-      "name": "구로",
-      "stationId": "guro"
-    },
-    {
-      "order": 5,
-      "name": "광명",
-      "stationId": "gwangmyeong"
-    },
-    {
-      "order": 6,
-      "name": "수원",
-      "stationId": "suwon"
-    },
-    {
-      "order": 7,
-      "name": "화서",
-      "stationId": "hwaseo"
-    },
-    {
-      "order": 8,
-      "name": "송탄",
-      "stationId": "songtan"
-    },
-    {
-      "order": 9,
-      "name": "평택",
-      "stationId": "pyeongtaek"
-    },
-    {
-      "order": 10,
-      "name": "평택지제",
-      "stationId": "pyeongtaek-jije"
-    },
-    {
-      "order": 11,
-      "name": "서정리",
-      "stationId": "seojeong-ri"
-    },
-    {
-      "order": 12,
-      "name": "천안",
-      "stationId": "cheonan"
-    },
-    {
-      "order": 13,
-      "name": "아산",
-      "stationId": "asan"
-    },
-    {
-      "order": 14,
-      "name": "천안아산",
-      "stationId": "cheonan-asan"
-    },
-    {
-      "order": 15,
-      "name": "직산",
-      "stationId": "jiksan"
-    },
-    {
-      "order": 16,
-      "name": "탕정",
-      "stationId": "tangjeong"
-    },
-    {
-      "order": 17,
-      "name": "온양온천",
-      "stationId": "onyang-oncheon"
-    },
-    {
-      "order": 18,
-      "name": "곡성",
-      "stationId": "gokseong"
-    },
-    {
-      "order": 19,
-      "name": "순성",
-      "stationId": "sunseong"
-    },
-    {
-      "order": 20,
-      "name": "조치원",
-      "stationId": "jochiwon"
-    },
-    {
-      "order": 21,
-      "name": "부강",
-      "stationId": "bugang"
-    },
-    {
-      "order": 22,
-      "name": "신탄진",
-      "stationId": "sintanjin"
-    },
-    {
-      "order": 23,
-      "name": "대전",
-      "stationId": "daejeon"
-    },
-    {
-      "order": 24,
-      "name": "옥천",
-      "stationId": "okcheon"
-    },
-    {
-      "order": 25,
-      "name": "김천구미",
-      "stationId": "gimcheon-gumi"
-    },
-    {
-      "order": 26,
-      "name": "약목",
-      "stationId": "apbaek"
-    },
-    {
-      "order": 27,
-      "name": "경주",
-      "stationId": "gyeongju"
-    },
-    {
-      "order": 28,
-      "name": "동대구",
-      "stationId": "dongdaegu"
-    },
-    {
-      "order": 29,
-      "name": "밀양",
-      "stationId": "miryang"
-    },
-    {
-      "order": 30,
-      "name": "삼랑진",
-      "stationId": "samnangjin"
-    },
-    {
-      "order": 31,
-      "name": "물금",
-      "stationId": "mulgeum"
-    },
-    {
-      "order": 32,
-      "name": "구포",
-      "stationId": "gupo"
-    },
-    {
-      "order": 33,
-      "name": "사상",
-      "stationId": "sasang"
-    },
-    {
-      "order": 34,
-      "name": "부산",
-      "stationId": "busan"
-    }
+    { "order": 1, "name": "서울", "stationId": "seoul" },
+    { "order": 2, "name": "노량진", "stationId": "noryangjin" },
+    { "order": 3, "name": "영등포", "stationId": "yeongdeungpo" },
+    { "order": 4, "name": "구로", "stationId": "guro" },
+    { "order": 5, "name": "광명", "stationId": "gwangmyeong" },
+    { "order": 6, "name": "수원", "stationId": "suwon" },
+    { "order": 7, "name": "화서", "stationId": "hwaseo" },
+    { "order": 8, "name": "송탄", "stationId": "songtan" },
+    { "order": 9, "name": "평택", "stationId": "pyeongtaek" },
+    { "order": 10, "name": "평택지제", "stationId": "pyeongtaek-jije" },
+    { "order": 11, "name": "서정리", "stationId": "seojeong-ri" },
+    { "order": 12, "name": "천안", "stationId": "cheonan" },
+    { "order": 13, "name": "아산", "stationId": "asan" },
+    { "order": 14, "name": "천안아산", "stationId": "cheonan-asan" },
+    { "order": 15, "name": "직산", "stationId": "jiksan" },
+    { "order": 16, "name": "탕정", "stationId": "tangjeong" },
+    { "order": 17, "name": "온양온천", "stationId": "onyang-oncheon" },
+    { "order": 18, "name": "전의", "stationId": "jeonui" },
+    { "order": 19, "name": "조치원", "stationId": "jochiwon" },
+    { "order": 20, "name": "부강", "stationId": "bugang" },
+    { "order": 21, "name": "신탄진", "stationId": "sintanjin" },
+    { "order": 22, "name": "대전", "stationId": "daejeon" },
+    { "order": 23, "name": "옥천", "stationId": "okcheon" },
+    { "order": 24, "name": "김천구미", "stationId": "gimcheon-gumi" },
+    { "order": 25, "name": "약목", "stationId": "apbaek" },
+    { "order": 26, "name": "경주", "stationId": "gyeongju" },
+    { "order": 27, "name": "동대구", "stationId": "dongdaegu" },
+    { "order": 28, "name": "밀양", "stationId": "miryang" },
+    { "order": 29, "name": "삼랑진", "stationId": "samnangjin" },
+    { "order": 30, "name": "물금", "stationId": "mulgeum" },
+    { "order": 31, "name": "구포", "stationId": "gupo" },
+    { "order": 32, "name": "사상", "stationId": "sasang" },
+    { "order": 33, "name": "부산", "stationId": "busan" }
   ]
 }

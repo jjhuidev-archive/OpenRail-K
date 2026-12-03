@@ -90,4 +90,29 @@ export const viaCatalog: Record<string, Omit<MapNode, "kind"> & { kind: "via" }>
     geo: { lat: 37.299355, lng: 126.78525 },
     kind: "via",
   },
+  /** 남부내륙철도(공사) 형상 — 기존 운영선 스냅 혼선 방지 */
+  "via-nambu-seongju-corridor": {
+    id: "via-nambu-seongju-corridor",
+    name: "남부내륙 북부",
+    geo: { lat: 36.02, lng: 128.28 },
+    kind: "via",
+  },
+  "via-nambu-hapcheon-corridor": {
+    id: "via-nambu-hapcheon-corridor",
+    name: "남부내륙 중부",
+    geo: { lat: 35.75, lng: 128.12 },
+    kind: "via",
+  },
+  "via-nambu-goseong-corridor": {
+    id: "via-nambu-goseong-corridor",
+    name: "남부내륙 남부",
+    geo: { lat: 35.05, lng: 128.18 },
+    kind: "via",
+  },
+  "via-nambu-geoje-corridor": {
+    id: "via-nambu-geoje-corridor",
+    name: "거제 해저",
+    geo: { lat: 34.85, lng: 128.55 },
+    kind: "via",
+  },
 };
