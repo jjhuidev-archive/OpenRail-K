@@ -1,29 +1,11 @@
 {
   "routeId": "conv-honam-west",
   "verified": false,
-  "checkedAt": "2026-12-02",
-  "source": "openrail-k conv-honam-west 베이스 nodeIds (2026-12-02 자동 생성)",
-  "notes": "예매·시각표 미대조. densify 끈 노선 또는 앵커≥18만 verified.",
+  "checkedAt": "2026-12-03",
+  "source": "일반열차 호남선(2026.11.1) — 익산·김제 (김제분기)",
+  "notes": "부안·고창은 선로 백드롭 미포함. 김제분기까지 축소. 검수 전 verified false.",
   "stops": [
-    {
-      "order": 1,
-      "name": "익산",
-      "stationId": "iksan"
-    },
-    {
-      "order": 2,
-      "name": "김제",
-      "stationId": "gimje"
-    },
-    {
-      "order": 3,
-      "name": "부안",
-      "stationId": "buan"
-    },
-    {
-      "order": 4,
-      "name": "고창",
-      "stationId": "gochang"
-    }
+    { "order": 1, "name": "익산", "stationId": "iksan" },
+    { "order": 2, "name": "김제", "stationId": "gimje" }
   ]
 }

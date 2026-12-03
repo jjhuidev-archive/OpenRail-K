@@ -1,9 +1,9 @@
 {
   "routeId": "conv-janghang",
-  "verified": true,
-  "checkedAt": "2026-12-02",
-  "source": "openrail-k conv-janghang 베이스 nodeIds (2026-12-02 자동 생성)",
-  "notes": "nodeIds에 OSM 역 slug 포함 — 예매 정차 확정 전. 수동 교체 필요.",
+  "verified": false,
+  "checkedAt": "2026-12-03",
+  "source": "일반열차 장항선(2026.11.1)",
+  "notes": "pathIds 예산~홍성 via-seohae-hongseong. 서천·군산은 OSM 역 slug 유지. 검수 전 verified false.",
   "stops": [
     {
       "order": 1,

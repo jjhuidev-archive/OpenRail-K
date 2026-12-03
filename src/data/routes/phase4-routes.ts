@@ -15,13 +15,16 @@ export const phase4Routes = [
     ["masan", "jinju", "hadong"],
     ["무궁화"],
   ),
-  conventionalRoute(
-    "conv-honam-branch",
-    "보성·고흥",
-    "보성",
-    ["suncheon", "gurye", "boseong-songjeong", "goheung"],
-    ["무궁화"],
-  ),
+  {
+    ...conventionalRoute(
+      "conv-honam-branch",
+      "경전선(순천~보성송정)",
+      "보성",
+      ["suncheon", "gurye", "boseong-songjeong"],
+      ["무궁화"],
+    ),
+    densify: false,
+  },
   {
     ...conventionalRoute(
       "conv-namwon",

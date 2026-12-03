@@ -25,13 +25,16 @@ export const phase5Routes = [
     ["dongdaegu", "gyeongsan", "gyeongju"],
     ["무궁화"],
   ),
-  conventionalRoute(
-    "conv-honam-west",
-    "전북서해",
-    "전북서",
-    ["iksan", "gimje", "buan", "gochang"],
-    ["무궁화"],
-  ),
+  {
+    ...conventionalRoute(
+      "conv-honam-west",
+      "호남선(익산~김제)",
+      "김제",
+      ["iksan", "gimje"],
+      ["무궁화", "ITX"],
+    ),
+    densify: false,
+  },
   conventionalRoute(
     "conv-chungnam-loop",
     "충남내륙",

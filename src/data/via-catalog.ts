@@ -122,4 +122,25 @@ export const viaCatalog: Record<string, Omit<MapNode, "kind"> & { kind: "via" }>
     geo: { lat: 36.68, lng: 128.66 },
     kind: "via",
   },
+  /** 김제분기~부안 지선 (호남 본선과 분리) */
+  "via-gimje-buan-rail": {
+    id: "via-gimje-buan-rail",
+    name: "김제~부안",
+    geo: { lat: 35.772, lng: 126.802 },
+    kind: "via",
+  },
+  /** 부안~고창 연장 */
+  "via-buan-gochang-rail": {
+    id: "via-buan-gochang-rail",
+    name: "부안~고창",
+    geo: { lat: 35.582, lng: 126.718 },
+    kind: "via",
+  },
+  /** 보성~고흥 지선 (경전선 보성송정 이후) */
+  "via-boseong-goheung-rail": {
+    id: "via-boseong-goheung-rail",
+    name: "보성~고흥",
+    geo: { lat: 34.705, lng: 127.42 },
+    kind: "via",
+  },
 };

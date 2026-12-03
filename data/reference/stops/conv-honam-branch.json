@@ -1,29 +1,12 @@
 {
   "routeId": "conv-honam-branch",
   "verified": false,
-  "checkedAt": "2026-12-02",
-  "source": "openrail-k conv-honam-branch 베이스 nodeIds (2026-12-02 자동 생성)",
-  "notes": "예매·시각표 미대조. densify 끈 노선 또는 앵커≥18만 verified.",
+  "checkedAt": "2026-12-03",
+  "source": "일반열차 경전선(2026.11.1) — 순천·구례·보성송정",
+  "notes": "고흥역은 OSM/VWorld 선로 미포함으로 별도 노선 분리 전까지 제외. 검수 전 verified false.",
   "stops": [
-    {
-      "order": 1,
-      "name": "순천",
-      "stationId": "suncheon"
-    },
-    {
-      "order": 2,
-      "name": "구례",
-      "stationId": "gurye"
-    },
-    {
-      "order": 3,
-      "name": "보성송정",
-      "stationId": "boseong-songjeong"
-    },
-    {
-      "order": 4,
-      "name": "고흥",
-      "stationId": "goheung"
-    }
+    { "order": 1, "name": "순천", "stationId": "suncheon" },
+    { "order": 2, "name": "구례", "stationId": "gurye" },
+    { "order": 3, "name": "보성송정", "stationId": "boseong-songjeong" }
   ]
 }

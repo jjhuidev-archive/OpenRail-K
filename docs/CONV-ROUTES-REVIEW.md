@@ -11,8 +11,8 @@
 | P2 | ~~conv-gyeongnam-daegu~~ | 동대구–거창 가상 | **삭제** |
 | P2 | ~~conv-goesan~~ | 제천–괴산–영동–청주 가상 | **삭제** (conv-chungbuk 사용) |
 | P2 | ~~conv-daegaya~~ | 김천·문경 혼입 | **완료** — 상주~의성~동대구 |
-| P2 | conv-honam-branch / conv-honam-west | 고흥·부안 이탈 | 호남 지선 분리 유지 |
-| P3 | conv-janghang | 홍성 14 km | 장항선 해안 스냅 |
+| P2 | ~~conv-honam-branch / conv-honam-west~~ | 고흥·부안 이탈 | **완료** — 순천~보성송정·익산~김제 (지선 OSM 공백) |
+| P3 | ~~conv-janghang~~ | 홍성 14 km | **완료** — 예산~홍성 via-seohae-hongseong |
 | P3 | conv-seohae-* | 서해 직선 (별도 이슈) | bbox OSM·via 보강 |
 
 신규 `conv-*` 추가 시 `data/reference/stops` + `lines.json` 등록 전 **운행/예매 역 존재** 검증 필수.
