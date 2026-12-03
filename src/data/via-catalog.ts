@@ -143,4 +143,18 @@ export const viaCatalog: Record<string, Omit<MapNode, "kind"> & { kind: "via" }>
     geo: { lat: 34.705, lng: 127.42 },
     kind: "via",
   },
+  /** 서해선 홍성역 인접 선로 (OSM 스냅 앵커) */
+  "via-hongseong-seohae-rail": {
+    id: "via-hongseong-seohae-rail",
+    name: "홍성(선로)",
+    geo: { lat: 36.6006032, lng: 126.6808416 },
+    kind: "via",
+  },
+  /** 서해선 송산 접근 */
+  "via-seohae-songsan-approach": {
+    id: "via-seohae-songsan-approach",
+    name: "송산 접근",
+    geo: { lat: 36.7142, lng: 126.7325 },
+    kind: "via",
+  },
 };

@@ -1,19 +1,11 @@
 {
   "routeId": "conv-seohae-daegok-wonsi",
   "verified": false,
-  "checkedAt": "2026-12-02",
-  "source": "openrail-k conv-seohae-daegok-wonsi 베이스 nodeIds (2026-12-02 자동 생성)",
-  "notes": "nodeIds에 OSM 역 slug 포함 — 예매 정차 확정 전. 수동 교체 필요.",
+  "checkedAt": "2026-12-03",
+  "source": "일반열차 서해선(2026.11.1) — 대곡·원시",
+  "notes": "pathIds에 시우 경유. 검수 전 verified false.",
   "stops": [
-    {
-      "order": 1,
-      "name": "대곡",
-      "stationId": "osm-2090733291"
-    },
-    {
-      "order": 2,
-      "name": "원시",
-      "stationId": "wonsi"
-    }
+    { "order": 1, "name": "대곡", "stationId": "daegok" },
+    { "order": 2, "name": "원시", "stationId": "wonsi" }
   ]
 }

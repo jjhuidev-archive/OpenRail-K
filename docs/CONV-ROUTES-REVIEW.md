@@ -13,6 +13,6 @@
 | P2 | ~~conv-daegaya~~ | 김천·문경 혼입 | **완료** — 상주~의성~동대구 |
 | P2 | ~~conv-honam-branch / conv-honam-west~~ | 고흥·부안 이탈 | **완료** — 순천~보성송정·익산~김제 (지선 OSM 공백) |
 | P3 | ~~conv-janghang~~ | 홍성 14 km | **완료** — 예산~홍성 via-seohae-hongseong |
-| P3 | conv-seohae-* | 서해 직선 (별도 이슈) | bbox OSM·via 보강 |
+| P3 | ~~conv-seohae-*~~ | 서해 선로 단절·장거리 우회 | **완료** — OSM 남부 bbox, 대곡·대화 slug, via |
 
 신규 `conv-*` 추가 시 `data/reference/stops` + `lines.json` 등록 전 **운행/예매 역 존재** 검증 필수.

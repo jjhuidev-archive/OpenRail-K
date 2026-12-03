@@ -1,19 +1,11 @@
 {
   "routeId": "conv-seohae-hongseong",
   "verified": false,
-  "checkedAt": "2026-12-02",
-  "source": "openrail-k conv-seohae-hongseong 베이스 nodeIds (2026-12-02 자동 생성)",
-  "notes": "예매·시각표 미대조. densify 끈 노선 또는 앵커≥18만 verified.",
+  "checkedAt": "2026-12-03",
+  "source": "일반열차 서해선(2026.11.1) — 홍성·송산",
+  "notes": "홍성~송산 OSM bbox 보강 + pathIds via. 검수 전 verified false.",
   "stops": [
-    {
-      "order": 1,
-      "name": "홍성",
-      "stationId": "hongseong"
-    },
-    {
-      "order": 2,
-      "name": "송산",
-      "stationId": "songsan"
-    }
+    { "order": 1, "name": "홍성", "stationId": "hongseong" },
+    { "order": 2, "name": "송산", "stationId": "songsan" }
   ]
 }

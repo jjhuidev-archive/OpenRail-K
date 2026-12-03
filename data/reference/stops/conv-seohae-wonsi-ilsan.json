@@ -1,34 +1,14 @@
 {
   "routeId": "conv-seohae-wonsi-ilsan",
   "verified": false,
-  "checkedAt": "2026-12-02",
-  "source": "openrail-k conv-seohae-wonsi-ilsan 베이스 nodeIds (2026-12-02 자동 생성)",
-  "notes": "nodeIds에 OSM 역 slug 포함 — 예매 정차 확정 전. 수동 교체 필요.",
+  "checkedAt": "2026-12-03",
+  "source": "일반열차 서해선(2026.11.1) — 원시·시우·지축·일산·대화",
+  "notes": "검수 전 verified false.",
   "stops": [
-    {
-      "order": 1,
-      "name": "원시",
-      "stationId": "wonsi"
-    },
-    {
-      "order": 2,
-      "name": "시우",
-      "stationId": "siu"
-    },
-    {
-      "order": 3,
-      "name": "지축",
-      "stationId": "jichuk"
-    },
-    {
-      "order": 4,
-      "name": "일산",
-      "stationId": "ilsan"
-    },
-    {
-      "order": 5,
-      "name": "대화",
-      "stationId": "osm-355173041"
-    }
+    { "order": 1, "name": "원시", "stationId": "wonsi" },
+    { "order": 2, "name": "시우", "stationId": "siu" },
+    { "order": 3, "name": "지축", "stationId": "jichuk" },
+    { "order": 4, "name": "일산", "stationId": "ilsan" },
+    { "order": 5, "name": "대화", "stationId": "daehwa" }
   ]
 }
