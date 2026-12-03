@@ -3,7 +3,7 @@
   "verified": false,
   "checkedAt": "2026-12-03",
   "source": "코레일 일반열차 경부선 역 표시 순서(2026.11.1 시간표) 대비 — 지도용 주요역 부분집합",
-  "notes": "곡성·순성(전라) 혼입 제거, 온양온천–조치원 사이 전의 반영. 41역 전수·무인역은 추후. 수동 검수 전 verified false.",
+  "notes": "전의·포항군 역 좌표 OSM 선로 정렬(2026-12-03). 33역 부분집합, 41역·검수 후 verified.",
   "stops": [
     { "order": 1, "name": "서울", "stationId": "seoul" },
     { "order": 2, "name": "노량진", "stationId": "noryangjin" },

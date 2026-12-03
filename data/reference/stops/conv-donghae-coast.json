@@ -3,7 +3,7 @@
   "verified": false,
   "checkedAt": "2026-12-03",
   "source": "코레일 동해선(태화강~강릉) 2026.1.1 노선도 역순·예매 정차역",
-  "notes": "osm-* slug → 공식 역 id(taehwagang 등) 교체. 무궁화·ITX 전 구간; KTX-이음 11역은 ktx-donghae. 검수 전 verified false.",
+  "notes": "포항·흥해·영일 좌표 선로 정렬. KTX는 ktx-donghae. 스냅 재검수 후 verified.",
   "stops": [
     { "order": 1, "name": "태화강", "stationId": "taehwagang" },
     { "order": 2, "name": "북울산", "stationId": "buk-ulsan" },

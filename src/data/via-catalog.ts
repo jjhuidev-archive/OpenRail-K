@@ -169,6 +169,13 @@ export const viaCatalog: Record<string, Omit<MapNode, "kind"> & { kind: "via" }>
     geo: { lat: 36.6006032, lng: 126.6808416 },
     kind: "via",
   },
+  /** 경부선 전의(선로 스냅) */
+  "via-jeonui-rail": {
+    id: "via-jeonui-rail",
+    name: "전의(선로)",
+    geo: { lat: 36.2228723, lng: 127.2254316 },
+    kind: "via",
+  },
   /** 서해선 송산 접근 */
   "via-seohae-songsan-approach": {
     id: "via-seohae-songsan-approach",

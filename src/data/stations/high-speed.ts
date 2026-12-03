@@ -16,7 +16,7 @@ export const highSpeedStations: MapNode[] = [
   st("jeonju", "전주", 35.838889, 127.136389, "major"),
   st("gimcheon-gumi", "김천구미", 36.127953, 128.116741, "stop"),
   st("dongdaegu", "동대구", 35.879527, 128.628327, "major"),
-  st("pohang", "포항", 36.071742, 129.381943, "major"),
+  st("pohang", "포항", 36.071233, 129.342678, "major"),
   st("singyeongju", "신경주", 35.812455, 129.138506, "stop"),
   st("ulsan", "울산(통도사)", 35.550935, 129.138506, "stop"),
   st("busan", "부산", 35.11509, 129.041412, "terminal"),
