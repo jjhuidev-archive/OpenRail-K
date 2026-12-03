@@ -4,7 +4,7 @@
 
 | routeId | lines.json | reference `verified` | 비고 |
 |---------|------------|----------------------|------|
-| conv-gyeongbu-main | ✓ | false | 41역(2026.11.1) 반영, 스냅 재검수 대기 |
+| conv-gyeongbu-main | ✓ | **true** | 41역·스냅 ≤200m 검수 완료 |
 | ktx-gyeongbu | ✓ | true | META 고속 |
 | conv-donghae-coast | ✓ | **true** | 31역 스냅·reference 검수 완료 |
 | planned-gangneung-jejin | ✓ | false | 연안 corridor path |

@@ -1,9 +1,9 @@
 {
   "routeId": "conv-gyeongbu-main",
-  "verified": false,
+  "verified": true,
   "checkedAt": "2026-12-04",
   "source": "코레일 일반열차 경부선 하행 41역(2026.11.1 시간표)",
-  "notes": "이원·심천·각계·왜관·신동·남성현·청도·상동은 OSM slug. 스냅 검수 후 verified.",
+  "notes": "41역·스냅 ≤200m(2026-12-04). 소역 8곳 OSM slug 유지.",
   "stops": [
     { "order": 1, "name": "서울", "stationId": "seoul" },
     { "order": 2, "name": "영등포", "stationId": "yeongdeungpo" },

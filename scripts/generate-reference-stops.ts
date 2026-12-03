@@ -81,8 +81,8 @@ const META: Record<
   },
   "conv-gyeongbu-main": {
     source: "코레일 일반열차 경부선 하행 41역(2026.11.1 시간표)",
-    notes: "스냅·OSM 소역 slug 검수 후 verified.",
-    verified: false,
+    notes: "41역·스냅 ≤200m. 소역 OSM slug 8곳.",
+    verified: true,
   },
   "conv-gyeongin": {
     source: "openrail-k conventional-lines.ts — 경인선 6역 전체",
