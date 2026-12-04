@@ -1,45 +1,50 @@
 # OpenRail-K 이후 작업 (에이전트용 프롬프트)
 
-> `docs/OPENRAIL-K-MASTER-PROMPT.md`와 함께 사용. 기준일: **2026.12.04**.
+> `docs/OPENRAIL-K-MASTER-PROMPT.md`와 함께 사용. 기준일: **2026.12.05** (세션 종료 시점).
 
 ---
 
-## 복사용 실행 지시 (다음 세션에 붙여넣기)
+## 복사용 실행 지시 (내일 세션에 붙여넣기)
 
 ```
-OpenRail-K 런칭 마무리를 이어서 진행해줘.
+OpenRail-K 런칭 마무리를 이어서 진행해줘. (2026-12-05 이후 작업)
 
 현황:
-- lines.json 5노선 중 verified 3/5 (ktx-gyeongbu, conv-gyeongbu-main, conv-donghae-coast)
-- CONV-ROUTES-REVIEW.md P0~P3 conv 백로그는 완료
-- 다수 feature 브랜치(cursor/*-63b8)가 main 미머지일 수 있음
+- lines.json 5노선 verified 5/5 · launch-gate 반영
+- `npm run validate:network` 통과 (stations ~420, routes 52)
+- P1 고이탈: 상위 **~500m 이하**까지 축소 (2026-12-04~05 좌표·재스냅 배치)
+- **로컬 미커밋** — `src/data/stations/*`, `snapped-paths.json`, `phase8-map2026-routes.ts` 등 대량 변경. 커밋은 내가 요청할 때만.
+
+직전 세션에서 완료(요약):
+- 2km대 이탈 제거: 창전·배전, 인덕원·선바위·수리산·남창, 영천·김제·정읍·신경주(경주), 논산(순환 앵커), 춘천·영월
+- 1km대 이탈 제거: 보성송정, 동탄, 월정, 나주·목포, 의성(OSM), 상주·시우·대공원·동천, conv-gumi-pohang `yeongcheon`
+- 재스냅: conv-daegaya, conv-jungang-full, conv-honam-branch, conv-gwacheon, planned-chuncheon-sokcho(4 snapped / 1 fallback)
+
+report:gaps 상위 (다음 배치):
+1) suncheon ~509m — ktx-jeolla, ktx-gyeongjeon, conv-jeolla, conv-gyeongjeon, conv-honam-branch (공통 `high-speed.ts` 순천 vs 지선 스냅)
+2) conv-donghae-busan — bujeon ~518m, centum ~481m, sinhaeundae ~433m (`phase8-map2026.ts` 동해 부산 축)
+3) wonsi ~407m — conv-seohae-daegok-wonsi, conv-seohae-wonsi-ilsan
+4) manjong ~431m — conv-jungang-full
+5) 그 외: sosa ~488m, dongducheon ~446m, seoksu ~388m, bojeong ~370m
 
 우선순위:
-1) planned-gangneung-jejin · planned-nambu-inland — 2026.01.01 노선도·시간표 대조 후 reference verified:true, LAUNCH-CHECKLIST 갱신
-2) 전역 런칭 게이트 5/5 verified 시 UI/문구 게이트 해제 여부 확인 (main 앱 코드)
-3) npm run report:gaps — 잔여 고이탈 노선(conv-chungnam-loop hwanggan, 장항 대천, honam 축소 구간 등) 2차 튜닝
-4) OSM bbox 복구 후 지선 재연결: 고흥선·김제~부안~고창 (conv-honam-branch/west 축소분)
-5) main ← cursor/* PR 정리·머지 (노선 단위 리뷰 유지)
+1) 순천 좌표/스냅 + 동해(부전~해운대) + 원시·만종
+2) OSM bbox 복구 → honam-branch/west 고흥·부안·고창 지선
+3) cursor/*-63b8 PR 정리 (snapped-paths 충돌 주의)
 
 워크플로:
-- data/reference/stops → nodeIds/pathIds → SNAP_ROUTES=… npm run snap:routes (또는 npx tsx scripts/snap-routes-to-rails.ts)
-- npm run validate:network && npm run report:gaps
-- 노선당 1 PR, 브랜치 cursor/<설명>-63b8, 한글 커밋
-- verified:true는 수동 검수·스냅 합격 후만
+npm run validate:network && npm run report:gaps
+SNAP_ROUTES=<routeId,...> SNAP_BBOX_PAD=0.12~0.18 npx tsx scripts/snap-routes-to-rails.ts
+data/reference/stops ↔ nodeIds · 필요 시 `src/data/generated/korail-stations.json` OSM 앵커
 
 참고: docs/LAUNCH-CHECKLIST.md, docs/LAUNCH-VERIFIED-STATUS.md
 ```
 
 ---
 
-## 1. 런칭 게이트 (P0)
+## 1. 런칭 게이트 (P0) — **완료 2026-12-04**
 
-| routeId | 남은 일 | 완료 조건 |
-|---------|---------|-----------|
-| **planned-gangneung-jejin** | 코레일 2026 점선·공사 구간 역·km 대조 | `verified: true`, corridor path 유지(≥50점) |
-| **planned-nambu-inland** | 김천~거제 7역 좌표·신설역명 공식도 대조 | `verified: true`, corridor 정차역 0m 이탈 유지 |
-
-**전역 오픈** (`OPENRAIL-K-MASTER-PROMPT.md` §6): 위 2노선까지 포함해 **lines.json 5노선 100% verified** 후에만 정식 오픈 문구/기능 게이트 해제.
+5/5 verified · LAUNCH-CHECKLIST · `launch-gate` UI/메타데이터 반영.
 
 ---
 
@@ -47,19 +52,31 @@ OpenRail-K 런칭 마무리를 이어서 진행해줘.
 
 | 항목 | 내용 |
 |------|------|
-| **conv-chungnam-loop** | `hwanggan` — 충남 황간 vs `hwanggan-gyeongbu` 혼동 점검, 스냅 이탈 |
-| **conv-janghang** | 대천 등 잔여 이탈 (`report:gaps`) |
-| **conv-honam-branch / west** | OSM `fetch-osm-bbox` 성공 시 고흥·부안·고창 복구 PR |
-| **경부 소역 OSM slug** | 이원·심천·각계·왜관·신동·남성현·청도·상동 — 장기적으로 romanized `stationId` 교체 검토 |
-| **108 conv-* 묶음** | 공식 107노선 매핑 표 문서화 (MASTER §7.2) |
+| **순천** | 여러 노선 공통 ~509m — `suncheon` vs `suncheon-jungang` 혼선·재스냅 검토 |
+| **conv-donghae-busan** | 부전·센텀·신해운대 등 `phase8-map2026.ts` 좌표 |
+| **wonsi / manjong** | 서해·중앙선 full 소역 앵커 |
+| **conv-gyeongin · sosa** | ~488m |
+| **conv-gyeongwon-north · dongducheon** | ~446m |
+| **conv-ansan · seoksu / conv-bundang · bojeong** | ~370–388m |
+| ~~conv-chungnam-loop · 논산~~ | 스냅 path 공통 앵커 |
+| ~~taebaek / gwacheon / ansan / 동해 남창 등~~ | 창전·배전·인덕원·선바위·수리산·남창 |
+| ~~yeongcheon / gimje / jeongeup / singyeongju~~ | OSM·경주역 · conv-gumi-pohang `yeongcheon` |
+| ~~yeongwol / chuncheon / boseong-songjeong / dongtan / woljeong / naju·mokpo~~ | 12-05 배치 |
+| ~~uiseong / sangju / siu / 대공원 / 동천~~ | conv-daegaya 등 재스냅 |
+| ~~planned-chuncheon-sokcho~~ | 춘천 좌표 반영 재스냅 (**fallback** — 공사 구간 선로 없음) |
+| ~~conv-gwangyang · guryegu~~ · ~~jungang 양원·구리·안동…~~ · ~~osong·hadong·masan·전주…~~ | 12-04 세션 |
+| **conv-honam-branch / west** | OSM `fetch-osm-bbox` 성공 시 고흥·부안·고창 복구 |
+| **경부 소역 OSM slug** | 장기 romanized `stationId` 검토 |
+| **108 conv-* 묶음** | MASTER §7.2 문서화 |
 
 ---
 
 ## 3. 인프라·저장소 (P2)
 
-- **feature 브랜치 머지**: `cursor/launch-gyeongbu-41-63b8`, `cursor/gyeongbu-nambu-polish-63b8`, `cursor/p3-seohae-63b8`, `cursor/planned-gangneung-launch-63b8`, 기타 `cursor/*-63b8` — 충돌·`snapped-paths.json` 대량 diff 주의
-- **`korea-rail-backdrop.geojson`** — 서해 남부·동해 bbox ingest 변경분 main 반영
-- **`generate-reference-stops` 실행** — META 외 노선에 `verified: true` 자동 부여되지 않는지 재확인
+- **feature 브랜치 머지**: `cursor/*-63b8` — `snapped-paths.json` 대량 diff 주의
+- **`korea-rail-backdrop.geojson`** — 동해·서해 bbox ingest main 반영
+- **`generate-reference-stops`** — `verified: true` 자동 부여 없는지 재확인
+- **12-05 세션 산출물 커밋** — 사용자 요청 시 노선 단위·한글 메시지 권장
 
 ---
 
@@ -69,7 +86,7 @@ OpenRail-K 런칭 마무리를 이어서 진행해줘.
 npm run validate:network
 npm run report:gaps
 SNAP_ROUTES=<routeId> SNAP_BBOX_PAD=0.12 npx tsx scripts/snap-routes-to-rails.ts
-# planned under-construction: PLANNED_MAX_STOP_OFFSET_M=1500, PLANNED_MIN_SNAP_POINTS=50
+# planned: PLANNED_MAX_STOP_OFFSET_M=1500, PLANNED_MIN_SNAP_POINTS=50
 ```
 
 ---
@@ -77,8 +94,17 @@ SNAP_ROUTES=<routeId> SNAP_BBOX_PAD=0.12 npx tsx scripts/snap-routes-to-rails.ts
 ## 5. 완료된 맥락 (재작업 금지)
 
 - CONV-ROUTES-REVIEW P0~P3 표시 완료 노선
-- 경부 41역(2026.11.1)·동해 31역 verified
-- 서해 3분할·강릉~제진 corridor·남부내륙 corridor 스냅 정책 (`snap-routes-to-rails.ts`)
+- 경부 41역·동해 31역 verified
+- 서해 3분할·강릉~제진·남부내륙 corridor 스냅 정책
+
+---
+
+## 6. 세션 메모 (2026-12-04~05)
+
+- **의성** 좌표는 ~36.77° 오기 → OSM **36.35°** 로 수정 (`conv-daegaya` 재스냅 필수였음).
+- **논산**은 호남 OSM과 충남순환 스냅 path가 어긋남 → 순환 정합 앵커(36.195597, 127.078485) 사용.
+- **신경주** = 경주역(~35.798°N); 기존 위도 ~1.2km 북쪽 오류.
+- **planned-chuncheon-sokcho**: `chuncheon` OSM 수정 후 재스냅해도 백드롭 없으면 fallback 정상.
 
 ---
 

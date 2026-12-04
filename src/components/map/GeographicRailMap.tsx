@@ -13,6 +13,7 @@ import {
   KOREA_MAX_BOUNDS,
   KOREA_MAX_ZOOM,
   KOREA_MIN_ZOOM,
+  MAP_LOCAL_IDEOGRAPH_FONTS,
 } from "@/lib/map-bounds";
 import { applyKoreanBasemapLabels } from "@/lib/map-basemap-labels";
 import { MAP_STYLE_URLS, type MapTheme } from "@/lib/map-styles";
@@ -66,7 +67,6 @@ export function GeographicRailMap({
   const selectedRef = useRef(selectedNodeId);
   const themeEffectSkipped = useRef(false);
   const activeMarkerRef = useRef<Marker | null>(null);
-
   useEffect(() => {
     focusRef.current = focusRouteId;
   }, [focusRouteId]);
@@ -139,6 +139,7 @@ export function GeographicRailMap({
         minZoom: KOREA_MIN_ZOOM,
         maxZoom: KOREA_MAX_ZOOM,
         attributionControl: { compact: true },
+        localIdeographFontFamily: MAP_LOCAL_IDEOGRAPH_FONTS,
       });
 
       map.addControl(
@@ -151,12 +152,11 @@ export function GeographicRailMap({
         if (map) applyKoreanBasemapLabels(map);
         mapReadyRef.current = true;
         applySelectedStationOnMapRef.current();
-        void loadOsmRailBackdrop(map!).then(() => {
-          if (map) {
-            attachRail(map, true, showConventional);
-            applySelectedStationOnMapRef.current();
-          }
-        });
+        if (map) {
+          attachRail(map, true, showConventional);
+          applySelectedStationOnMapRef.current();
+          void loadOsmRailBackdrop(map);
+        }
       });
 
       map.on("error", (e) => {
@@ -208,11 +208,14 @@ export function GeographicRailMap({
     }
     const map = mapRef.current;
     if (!map || !mapReadyRef.current) return;
-    map.setStyle(MAP_STYLE_URLS[mapTheme]);
+    map.setStyle(MAP_STYLE_URLS[mapTheme], {
+      localIdeographFontFamily: MAP_LOCAL_IDEOGRAPH_FONTS,
+    });
     map.once("style.load", () => {
       applyKoreanBasemapLabels(map);
       attachRail(map, false, showConventional);
       applySelectedStationOnMapRef.current();
+      void loadOsmRailBackdrop(map);
     });
   }, [attachRail, mapTheme, showConventional]);
 

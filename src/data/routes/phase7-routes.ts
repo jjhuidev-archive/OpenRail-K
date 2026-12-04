@@ -17,8 +17,8 @@ export const phase7Routes = [
     [
       "incheon",
       "via-su-in-incheon-join",
-      "via-su-in-anjeong-rail",
-      "via-su-in-inha-rail",
+      "suin-anjeong",
+      "suin-inha",
       "osm-2066596170",
       "suin-ora",
       "suin-wolgot",
@@ -31,7 +31,7 @@ export const phase7Routes = [
     "중앙",
     [
       "cheongnyangni",
-      "jungang-guui",
+      "guri",
       "wangsimni",
       "deokso",
       "yangpyeong",

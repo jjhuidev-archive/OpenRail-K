@@ -3,7 +3,7 @@
   "verified": false,
   "checkedAt": "2026-12-02",
   "source": "openrail-k conv-su-in 베이스 nodeIds (2026-12-02 자동 생성)",
-  "notes": "예매·시각표 미대조. densify 끈 노선 또는 앵커≥18만 verified.",
+  "notes": "안정·인화·오라·월곶 OSM 선로 앵커 정합(2026-12-04). 검수 전 verified false.",
   "stops": [
     {
       "order": 1,

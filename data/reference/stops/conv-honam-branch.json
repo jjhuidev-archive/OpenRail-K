@@ -6,7 +6,7 @@
   "notes": "고흥역은 OSM/VWorld 선로 미포함으로 별도 노선 분리 전까지 제외. 검수 전 verified false.",
   "stops": [
     { "order": 1, "name": "순천", "stationId": "suncheon" },
-    { "order": 2, "name": "구례", "stationId": "gurye" },
+    { "order": 2, "name": "구례", "stationId": "guryegu" },
     { "order": 3, "name": "보성송정", "stationId": "boseong-songjeong" }
   ]
 }

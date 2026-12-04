@@ -5,7 +5,7 @@ export const phase5Routes = [
     "conv-chungbuk",
     "충북선",
     "충북",
-    ["jochiwon", "ogwon", "cheongju", "chungju", "jecheon"],
+    ["jochiwon", "cheongju", "ogwon", "chungju", "jecheon"],
     ["무궁화", "ITX"],
   ),
   {
@@ -39,7 +39,7 @@ export const phase5Routes = [
     "conv-chungnam-loop",
     "충남내륙",
     "충남",
-    ["cheonan", "onyang-oncheon", "asan", "hwanggan", "nonsan"],
+    ["cheonan", "onyang-oncheon", "asan", "hwanggan-gyeongbu", "nonsan"],
     ["무궁화"],
   ),
 ];

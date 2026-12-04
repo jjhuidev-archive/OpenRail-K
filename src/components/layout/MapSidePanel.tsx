@@ -4,6 +4,7 @@ import { LineLegend } from "@/components/map/LineLegend";
 import { MapToolButton } from "@/components/map/MapToolButton";
 import { RailSearch } from "@/components/search/RailSearch";
 import type { MapTheme } from "@/lib/map-styles";
+import { getLaunchGateStatus, launchGateTagline } from "@/lib/launch-gate";
 
 export type MapSidePanelProps = {
   focusRouteId: string | null;
@@ -32,6 +33,9 @@ export function MapSidePanel({
   searchAutoFocus,
   onCollapseDesktop,
 }: MapSidePanelProps) {
+  const launchGate = getLaunchGateStatus();
+  const tagline = launchGateTagline(launchGate);
+
   return (
     <div className="flex h-full min-h-0 flex-col">
       <header className="safe-area-pt safe-area-px relative z-20 shrink-0 border-b border-zinc-200/80 bg-white px-4 pb-4 pt-3 dark:border-zinc-700/80 dark:bg-zinc-900">
@@ -44,7 +48,7 @@ export function MapSidePanel({
               전국 철도 노선도
             </h1>
             <p className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">
-              노선 강조 · 역 검색
+              {tagline}
             </p>
           </div>
           {onCloseMobile && (

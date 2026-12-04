@@ -2,8 +2,8 @@
   "routeId": "conv-chungnam-loop",
   "verified": false,
   "checkedAt": "2026-12-02",
-  "source": "openrail-k conv-chungnam-loop 베이스 nodeIds (2026-12-02 자동 생성)",
-  "notes": "예매·시각표 미대조. densify 끈 노선 또는 앵커≥18만 verified.",
+  "source": "코레일 충남내륙 묶음(천안~논산) — 황간은 경부 황간(hwanggan-gyeongbu)",
+  "notes": "잘못된 hwanggan slug 제거(2026-12-04). 스냅·예매 대조 전 verified false.",
   "stops": [
     {
       "order": 1,
@@ -23,7 +23,7 @@
     {
       "order": 4,
       "name": "황간",
-      "stationId": "hwanggan"
+      "stationId": "hwanggan-gyeongbu"
     },
     {
       "order": 5,

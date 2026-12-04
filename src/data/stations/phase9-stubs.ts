@@ -8,7 +8,7 @@ export const phase9StubStations = [
   st("soyosan", "소요산", 37.948056, 127.061111, "stop"),
   st("baengmagoji", "백마고지", 37.956944, 127.064167, "terminal"),
   st("bonghwa", "봉화", 36.893056, 128.736111, "stop"),
-  st("sinchang", "신창", 36.613056, 127.234722, "stop"),
+  st("sinchang", "신창", 36.769628, 126.950811, "stop"),
   st("yesan", "예산", 36.681667, 126.773056, "stop"),
   st("jejin", "제진", 38.202778, 128.598889, "stop"),
   st("sokcho-planned", "속초(예정)", 38.204167, 128.591944, "stop"),

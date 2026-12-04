@@ -3,7 +3,7 @@
   "verified": false,
   "checkedAt": "2026-12-02",
   "source": "openrail-k conv-gyeongui-north 베이스 nodeIds (2026-12-02 자동 생성)",
-  "notes": "예매·시각표 미대조. densify 끈 노선 또는 앵커≥18만 verified.",
+  "notes": "구정 slug → 운천 좌표(경의선 문산~임진강). 문산·임진강 좌표 보정(2026-12-04).",
   "stops": [
     {
       "order": 1,
@@ -12,7 +12,7 @@
     },
     {
       "order": 2,
-      "name": "구정",
+      "name": "운천",
       "stationId": "gujeong"
     },
     {

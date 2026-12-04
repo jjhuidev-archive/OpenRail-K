@@ -95,20 +95,6 @@ export const viaCatalog: Record<string, Omit<MapNode, "kind"> & { kind: "via" }>
     geo: { lat: 37.4335394, lng: 126.6482627 },
     kind: "via",
   },
-  /** 수인선 안정 — OSM 선로 상 형상용(역 좌표는 PDF 기준 유지) */
-  "via-su-in-anjeong-rail": {
-    id: "via-su-in-anjeong-rail",
-    name: "안정(선로)",
-    geo: { lat: 37.236073, lng: 126.786849 },
-    kind: "via",
-  },
-  /** 수인선 인화 — OSM 선로 상 형상용 */
-  "via-su-in-inha-rail": {
-    id: "via-su-in-inha-rail",
-    name: "인화(선로)",
-    geo: { lat: 37.299355, lng: 126.78525 },
-    kind: "via",
-  },
   /** 남부내륙철도(공사) 형상 — 기존 운영선 스냅 혼선 방지 */
   "via-nambu-seongju-corridor": {
     id: "via-nambu-seongju-corridor",

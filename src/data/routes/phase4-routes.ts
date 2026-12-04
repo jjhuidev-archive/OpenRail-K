@@ -5,7 +5,7 @@ export const phase4Routes = [
     "conv-gwangyang",
     "광양선",
     "광양",
-    ["gwangju", "gurye", "goksung", "gwangyang"],
+    ["gwangju", "guryegu", "goksung", "gwangyang"],
     ["무궁화"],
   ),
   conventionalRoute(
@@ -20,7 +20,7 @@ export const phase4Routes = [
       "conv-honam-branch",
       "경전선(순천~보성송정)",
       "보성",
-      ["suncheon", "gurye", "boseong-songjeong"],
+      ["suncheon", "guryegu", "boseong-songjeong"],
       ["무궁화"],
     ),
     densify: false,

@@ -8,3 +8,7 @@ export const KOREA_MAX_BOUNDS: [[number, number], [number, number]] = [
 export const KOREA_MIN_ZOOM = 5.5;
 
 export const KOREA_MAX_ZOOM = 18;
+
+/** MapLibre `localIdeographFontFamily` — 역명 한글 렌더 */
+export const MAP_LOCAL_IDEOGRAPH_FONTS =
+  "'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif";

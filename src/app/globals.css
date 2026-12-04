@@ -4,6 +4,17 @@ html {
   touch-action: manipulation;
 }
 
+/* iOS Safari: 입력 포커스 시 글자 16px 미만이면 자동 확대됨 */
+@media (max-width: 767px) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not(
+      [type="range"]
+    ),
+  textarea,
+  select {
+    font-size: 1rem;
+  }
+}
+
 :root {
   --background: #ffffff;
   --foreground: #171717;

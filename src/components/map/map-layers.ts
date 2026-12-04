@@ -14,26 +14,251 @@ export const SOURCE_ROUTES = "rail-routes";
 export const SOURCE_STATIONS = "rail-stations";
 export const LAYER_ROUTE_CASING = "rail-route-casing";
 export const LAYER_ROUTE_LINE = "rail-route-line";
-export const LAYER_STATION_HALO = "rail-station-halo";
-export const LAYER_STATION_DOT = "rail-station-dot";
+export const LAYER_STATION_HALO_TERMINAL = "rail-station-halo-terminal";
+export const LAYER_STATION_HALO_MAJOR = "rail-station-halo-major";
+export const LAYER_STATION_HALO_STOP = "rail-station-halo-stop";
+export const LAYER_STATION_DOT_TERMINAL = "rail-station-dot-terminal";
+export const LAYER_STATION_DOT_MAJOR = "rail-station-dot-major";
+export const LAYER_STATION_DOT_STOP = "rail-station-dot-stop";
+/** @deprecated 분리 레이어 사용 */
+export const LAYER_STATION_HALO = LAYER_STATION_HALO_TERMINAL;
+export const LAYER_STATION_DOT = LAYER_STATION_DOT_TERMINAL;
 /** 보이지 않는 탭/클릭 영역 (시각 halo보다 넓게) */
 export const LAYER_STATION_HIT = "rail-station-hit";
-export const LAYER_STATION_LABEL = "rail-station-label";
+export const LAYER_STATION_LABEL_TERMINAL = "rail-station-label-terminal";
+export const LAYER_STATION_LABEL_MAJOR = "rail-station-label-major";
+export const LAYER_STATION_LABEL_STOP = "rail-station-label-stop";
+/** @deprecated 분리 레이어 사용 */
+export const LAYER_STATION_LABEL = LAYER_STATION_LABEL_TERMINAL;
 /** 선택 역 기본 점·헤일로 (핀 마커와 겹치지 않도록 숨김) */
 export const LAYER_STATION_SELECTED_RING = "rail-station-selected-ring";
 
 /** 터치 권장(~44px)에 맞춘 역 선택 히트 반경(px) */
 const STATION_HIT_RADIUS = 22;
 
-const stationHaloRadiusExpr: ExpressionSpecification = [
-  "match",
-  ["get", "kind"],
-  "terminal",
-  6.5,
-  "major",
+const STATION_MARKER_BY_KIND = [
+  { kind: "terminal", halo: 6.5, dot: 1.75, minZoom: 0 },
+  { kind: "major", halo: 5.5, dot: 1.75, minZoom: 7.5 },
+  { kind: "stop", halo: 4.5, dot: 1.75, minZoom: 9 },
+] as const;
+
+function stationMarkerHaloLayerId(kind: string) {
+  return `rail-station-halo-${kind}`;
+}
+
+function stationMarkerDotLayerId(kind: string) {
+  return `rail-station-dot-${kind}`;
+}
+
+function markerMinZoom(
+  minZoom: number,
+  focusRouteId: string | null,
+  selectedNodeId: string | null,
+) {
+  return focusRouteId || selectedNodeId ? 0 : minZoom;
+}
+
+function markerRadiusExpr(
+  baseRadius: number,
+  selectedNodeId: string | null,
+): number | ExpressionSpecification {
+  if (!selectedNodeId) return baseRadius;
+  return ["case", ["==", ["get", "nodeId"], selectedNodeId], 0, baseRadius];
+}
+
+/** 주요역 — 종점 다음 단계로 줌이 커질수록 역명 표시 */
+const majorLabelZoomOpacityExpr: ExpressionSpecification = [
+  "interpolate",
+  ["linear"],
+  ["zoom"],
   5.5,
-  4.5,
+  0,
+  7.75,
+  0,
+  8.5,
+  0.55,
+  9.75,
+  1,
 ];
+
+/** 소역 역명 — 더 확대해야 서서히 표시 */
+const stopLabelZoomOpacityExpr: ExpressionSpecification = [
+  "interpolate",
+  ["linear"],
+  ["zoom"],
+  5.5,
+  0,
+  9,
+  0,
+  9.75,
+  0.5,
+  10.75,
+  0.9,
+  11.75,
+  1,
+];
+
+function basemapTextFont(map: Map): string[] {
+  const layers = map.getStyle()?.layers ?? [];
+  for (const layer of layers) {
+    if (layer.type !== "symbol") continue;
+    const font = layer.layout?.["text-font"];
+    if (Array.isArray(font) && font.length > 0) {
+      return font as string[];
+    }
+  }
+  return ["Open Sans Regular", "Arial Unicode MS Regular"];
+}
+
+function opacityExpr(
+  base: number | ExpressionSpecification,
+  factor: number | ExpressionSpecification,
+): ExpressionSpecification {
+  const a: ExpressionSpecification =
+    typeof base === "number" ? ["literal", base] : base;
+  const b: ExpressionSpecification =
+    typeof factor === "number" ? ["literal", factor] : factor;
+  return ["*", a, b];
+}
+
+function stationLabelOpacityExpr(
+  focusRouteId: string | null,
+  selectedNodeId: string | null,
+): number | ExpressionSpecification {
+  const focus = stationOpacityExpr(focusRouteId);
+  if (!selectedNodeId) return focus;
+  return opacityExpr(focus, stationHideWhenSelectedExpr(selectedNodeId));
+}
+
+/** MapLibre: zoom은 text-opacity 최상위 interpolate/step에만 허용 */
+function majorLabelOpacityExpr(
+  focusRouteId: string | null,
+  selectedNodeId: string | null,
+): number | ExpressionSpecification {
+  if (focusRouteId || selectedNodeId) {
+    return stationLabelOpacityExpr(focusRouteId, selectedNodeId);
+  }
+  return majorLabelZoomOpacityExpr;
+}
+
+function stopLabelOpacityExpr(
+  focusRouteId: string | null,
+  selectedNodeId: string | null,
+): number | ExpressionSpecification {
+  if (focusRouteId || selectedNodeId) {
+    return stationLabelOpacityExpr(focusRouteId, selectedNodeId);
+  }
+  return stopLabelZoomOpacityExpr;
+}
+
+/** 역 점 불투명도 — 줌과 분리 (노선 강조·선택만) */
+function stationMarkerOpacityPaintExpr(
+  focusRouteId: string | null,
+  selectedNodeId: string | null,
+): number | ExpressionSpecification {
+  const focus = stationOpacityExpr(focusRouteId);
+  if (!selectedNodeId) return focus;
+  return opacityExpr(focus, stationHideWhenSelectedExpr(selectedNodeId));
+}
+
+function removeLegacyMarkerLayers(map: Map) {
+  for (const id of ["rail-station-halo", "rail-station-dot"]) {
+    if (map.getLayer(id)) map.removeLayer(id);
+  }
+}
+
+function ensureStationMarkerLayers(
+  map: Map,
+  focusRouteId: string | null,
+  selectedNodeId: string | null,
+) {
+  removeLegacyMarkerLayers(map);
+  const markerOpacity = stationMarkerOpacityPaintExpr(
+    focusRouteId,
+    selectedNodeId,
+  );
+
+  for (const { kind, halo, dot, minZoom } of STATION_MARKER_BY_KIND) {
+    const haloId = stationMarkerHaloLayerId(kind);
+    const dotId = stationMarkerDotLayerId(kind);
+    const filter: ExpressionSpecification = ["==", ["get", "kind"], kind];
+    const z = markerMinZoom(minZoom, focusRouteId, selectedNodeId);
+
+    if (!map.getLayer(haloId)) {
+      map.addLayer({
+        id: haloId,
+        type: "circle",
+        source: SOURCE_STATIONS,
+        minzoom: z,
+        filter,
+        paint: {
+          "circle-radius": markerRadiusExpr(halo, selectedNodeId),
+          "circle-color": "#ffffff",
+          "circle-stroke-color": "#004898",
+          "circle-stroke-width": 1.25,
+          "circle-opacity": markerOpacity,
+          "circle-stroke-opacity": markerOpacity,
+        },
+      });
+    }
+
+    if (!map.getLayer(dotId)) {
+      map.addLayer({
+        id: dotId,
+        type: "circle",
+        source: SOURCE_STATIONS,
+        minzoom: z,
+        filter,
+        paint: {
+          "circle-radius": markerRadiusExpr(dot, selectedNodeId),
+          "circle-color": "#1a1a1a",
+          "circle-opacity": markerOpacity,
+        },
+      });
+    }
+
+    map.setLayerZoomRange(haloId, z, 24);
+    map.setLayerZoomRange(dotId, z, 24);
+  }
+}
+
+function applyStationMarkerPaint(
+  map: Map,
+  focusRouteId: string | null,
+  selectedNodeId: string | null,
+) {
+  const markerOpacity = stationMarkerOpacityPaintExpr(
+    focusRouteId,
+    selectedNodeId,
+  );
+
+  for (const { kind, halo, dot, minZoom } of STATION_MARKER_BY_KIND) {
+    const haloId = stationMarkerHaloLayerId(kind);
+    const dotId = stationMarkerDotLayerId(kind);
+    const z = markerMinZoom(minZoom, focusRouteId, selectedNodeId);
+
+    if (map.getLayer(haloId)) {
+      map.setLayerZoomRange(haloId, z, 24);
+      map.setPaintProperty(
+        haloId,
+        "circle-radius",
+        markerRadiusExpr(halo, selectedNodeId),
+      );
+      map.setPaintProperty(haloId, "circle-opacity", markerOpacity);
+      map.setPaintProperty(haloId, "circle-stroke-opacity", markerOpacity);
+    }
+    if (map.getLayer(dotId)) {
+      map.setLayerZoomRange(dotId, z, 24);
+      map.setPaintProperty(
+        dotId,
+        "circle-radius",
+        markerRadiusExpr(dot, selectedNodeId),
+      );
+      map.setPaintProperty(dotId, "circle-opacity", markerOpacity);
+    }
+  }
+}
+
 export const SOURCE_BACKDROP = "korea-rail-backdrop";
 export const LAYER_BACKDROP = "korea-rail-backdrop-line";
 
@@ -69,26 +294,35 @@ const routeDashExpr: ExpressionSpecification = [
   ["literal", [1, 0]],
 ];
 
-/** 코레일 노선도: 고속(적색)·복선·단선 선 두께 */
+/** 노선 선 두께 — zoom·노선 공통 (zoom 10 기준 3.8px) */
 const lineWidthExpr: ExpressionSpecification = [
-  "match",
-  ["get", "trackClass"],
-  "high-speed",
+  "interpolate",
+  ["linear"],
+  ["zoom"],
   5.5,
-  "single",
-  2.2,
+  1.2,
+  8,
+  2.6,
+  10,
   3.8,
+  14,
+  5.5,
 ];
 
 const casingWidthExpr: ExpressionSpecification = [
-  "match",
-  ["get", "trackClass"],
-  "high-speed",
-  13,
-  "single",
-  5.5,
-  9,
+  "*",
+  lineWidthExpr,
+  9 / 3.8,
 ];
+
+function applyRouteLineWidth(map: Map) {
+  if (map.getLayer(LAYER_ROUTE_CASING)) {
+    map.setPaintProperty(LAYER_ROUTE_CASING, "line-width", casingWidthExpr);
+  }
+  if (map.getLayer(LAYER_ROUTE_LINE)) {
+    map.setPaintProperty(LAYER_ROUTE_LINE, "line-width", lineWidthExpr);
+  }
+}
 
 export function stationOpacityExpr(
   focusRouteId: string | null,
@@ -106,38 +340,35 @@ function stationHideWhenSelectedExpr(
   return ["case", ["==", ["get", "nodeId"], selectedNodeId], 0, 1];
 }
 
-function stationHaloRadiusWithSelectedExpr(
-  selectedNodeId: string | null,
-): ExpressionSpecification {
-  if (!selectedNodeId) return stationHaloRadiusExpr;
-  return [
-    "case",
-    ["==", ["get", "nodeId"], selectedNodeId],
-  0,
-    stationHaloRadiusExpr,
-  ];
+function resolveBeforeLayerId(map: Map, beforeLayerId?: string): string | undefined {
+  if (beforeLayerId && map.getLayer(beforeLayerId)) return beforeLayerId;
+  return undefined;
 }
 
 function addBackdropLayer(
   map: Map,
   data: GeoJSON.FeatureCollection | GeoJSON.Feature,
+  beforeLayerId?: string,
 ) {
   if (map.getSource(SOURCE_BACKDROP)) {
     (map.getSource(SOURCE_BACKDROP) as GeoJSONSource).setData(data);
     return;
   }
   map.addSource(SOURCE_BACKDROP, { type: "geojson", data });
-  map.addLayer({
-    id: LAYER_BACKDROP,
-    type: "line",
-    source: SOURCE_BACKDROP,
-    layout: { "line-cap": "round", "line-join": "round" },
-    paint: {
-      "line-color": "#A0C0E8",
-      "line-width": 1,
-      "line-opacity": 0.42,
+  map.addLayer(
+    {
+      id: LAYER_BACKDROP,
+      type: "line",
+      source: SOURCE_BACKDROP,
+      layout: { "line-cap": "round", "line-join": "round" },
+      paint: {
+        "line-color": "#A0C0E8",
+        "line-width": 1,
+        "line-opacity": 0.42,
+      },
     },
-  });
+    resolveBeforeLayerId(map, beforeLayerId),
+  );
 }
 
 async function fetchRailGeoJson(
@@ -155,8 +386,13 @@ async function fetchRailGeoJson(
 }
 
 /** VWorld 철도중심선 우선, 없으면 OSM, 둘 다 없으면 역 직결 백드롭 */
-export async function loadOsmRailBackdrop(map: Map): Promise<boolean> {
-  const centerline = await fetchRailGeoJson("/data/korea-rail-centerline.geojson");
+export async function loadOsmRailBackdrop(
+  map: Map,
+  beforeLayerId: string = LAYER_ROUTE_CASING,
+): Promise<boolean> {
+  const centerline = await fetchRailGeoJson(
+    "/data/korea-rail-centerline.geojson",
+  );
   const osm = await fetchRailGeoJson("/data/korea-rail-backdrop.geojson");
 
   if (centerline?.features?.length) {
@@ -176,17 +412,55 @@ export async function loadOsmRailBackdrop(map: Map): Promise<boolean> {
         })),
       );
     }
-    addBackdropLayer(map, merged);
+    addBackdropLayer(map, merged, beforeLayerId);
     return true;
   }
 
   if (osm?.features?.length) {
-    addBackdropLayer(map, osm);
+    addBackdropLayer(map, osm, beforeLayerId);
     return true;
   }
 
-  addBackdropLayer(map, buildNetworkBackdropCollection());
+  addBackdropLayer(map, buildNetworkBackdropCollection(), beforeLayerId);
   return true;
+}
+
+/** 예전 단일 레이어(id: rail-station-label)만 제거 — 현재 소역 레이어와 id 충돌 방지 */
+function removeLegacyStationLabelLayers(map: Map) {
+  if (map.getLayer("rail-station-label")) {
+    map.removeLayer("rail-station-label");
+  }
+}
+
+function applyStationLabelPaint(
+  map: Map,
+  focusRouteId: string | null,
+  selectedNodeId: string | null,
+) {
+  const layerUpdates: Array<{
+    id: string;
+    opacity: number | ExpressionSpecification;
+  }> = [
+    {
+      id: LAYER_STATION_LABEL_TERMINAL,
+      opacity: stationLabelOpacityExpr(focusRouteId, selectedNodeId),
+    },
+    {
+      id: LAYER_STATION_LABEL_MAJOR,
+      opacity: majorLabelOpacityExpr(focusRouteId, selectedNodeId),
+    },
+    {
+      id: LAYER_STATION_LABEL_STOP,
+      opacity: stopLabelOpacityExpr(focusRouteId, selectedNodeId),
+    },
+  ];
+
+  const textFont = basemapTextFont(map);
+  for (const { id, opacity } of layerUpdates) {
+    if (!map.getLayer(id)) continue;
+    map.setLayoutProperty(id, "text-font", textFont);
+    map.setPaintProperty(id, "text-opacity", opacity);
+  }
 }
 
 export function addOrUpdateRailSources(
@@ -247,77 +521,81 @@ export function ensureRailLayers(
     });
   }
 
-  if (!map.getLayer(LAYER_STATION_HALO)) {
-    map.addLayer({
-      id: LAYER_STATION_HALO,
-      type: "circle",
-      source: SOURCE_STATIONS,
-      paint: {
-        "circle-radius": stationHaloRadiusExpr,
-        "circle-color": "#ffffff",
-        "circle-stroke-color": "#004898",
-        "circle-stroke-width": 1.25,
-        "circle-opacity": stationOpacityExpr(focusRouteId),
-      },
-    });
-  }
+  ensureStationMarkerLayers(map, focusRouteId, selectedNodeId);
 
-  if (!map.getLayer(LAYER_STATION_DOT)) {
-    map.addLayer({
-      id: LAYER_STATION_DOT,
-      type: "circle",
-      source: SOURCE_STATIONS,
-      paint: {
-        "circle-radius": 1.75,
-        "circle-color": "#1a1a1a",
-        "circle-opacity": stationOpacityExpr(focusRouteId),
-      },
-    });
-  }
+  removeLegacyStationLabelLayers(map);
+  const textFont = basemapTextFont(map);
 
-  if (!map.getLayer(LAYER_STATION_LABEL)) {
+  if (!map.getLayer(LAYER_STATION_LABEL_TERMINAL)) {
     map.addLayer({
-      id: LAYER_STATION_LABEL,
+      id: LAYER_STATION_LABEL_TERMINAL,
       type: "symbol",
       source: SOURCE_STATIONS,
+      filter: ["==", ["get", "kind"], "terminal"],
       layout: {
         "text-field": ["get", "name"],
-        "text-size": 11,
+        "text-font": textFont,
+        "text-size": ["interpolate", ["linear"], ["zoom"], 5.5, 11, 10, 12],
+        "text-offset": [0, -1.15],
+        "text-anchor": "bottom",
+        "text-allow-overlap": true,
+        "text-ignore-placement": false,
+      },
+      paint: {
+        "text-color": "#111827",
+        "text-halo-color": "#ffffff",
+        "text-halo-width": 1.6,
+        "text-opacity": stationLabelOpacityExpr(focusRouteId, selectedNodeId),
+      },
+    });
+  }
+
+  if (!map.getLayer(LAYER_STATION_LABEL_MAJOR)) {
+    map.addLayer({
+      id: LAYER_STATION_LABEL_MAJOR,
+      type: "symbol",
+      source: SOURCE_STATIONS,
+      minzoom: 7.5,
+      filter: ["==", ["get", "kind"], "major"],
+      layout: {
+        "text-field": ["get", "name"],
+        "text-font": textFont,
+        "text-size": ["interpolate", ["linear"], ["zoom"], 7.5, 9, 11, 11],
         "text-offset": [0, -1.1],
         "text-anchor": "bottom",
+        "text-allow-overlap": false,
+        "text-ignore-placement": false,
       },
-      filter: [
-        "any",
-        ["==", ["get", "kind"], "terminal"],
-        ["==", ["get", "kind"], "major"],
-      ],
       paint: {
         "text-color": "#111827",
         "text-halo-color": "#ffffff",
         "text-halo-width": 1.5,
-        "text-opacity": stationOpacityExpr(focusRouteId),
+        "text-opacity": majorLabelOpacityExpr(focusRouteId, selectedNodeId),
       },
     });
   }
 
-  if (!map.getLayer("rail-station-label-stop")) {
+  if (!map.getLayer(LAYER_STATION_LABEL_STOP)) {
     map.addLayer({
-      id: "rail-station-label-stop",
+      id: LAYER_STATION_LABEL_STOP,
       type: "symbol",
       source: SOURCE_STATIONS,
-      minzoom: 10,
+      minzoom: 9,
+      filter: ["==", ["get", "kind"], "stop"],
       layout: {
         "text-field": ["get", "name"],
-        "text-size": 10,
+        "text-font": textFont,
+        "text-size": ["interpolate", ["linear"], ["zoom"], 9, 9, 12, 10],
         "text-offset": [0, -1],
         "text-anchor": "bottom",
+        "text-allow-overlap": false,
+        "text-ignore-placement": false,
       },
-      filter: ["==", ["get", "kind"], "stop"],
       paint: {
         "text-color": "#475569",
         "text-halo-color": "#ffffff",
         "text-halo-width": 1.2,
-        "text-opacity": stationOpacityExpr(focusRouteId),
+        "text-opacity": stopLabelOpacityExpr(focusRouteId, selectedNodeId),
       },
     });
   }
@@ -352,24 +630,30 @@ export function ensureRailLayers(
     });
   }
 
-  applyStationLayout(map);
+  applyRouteLineWidth(map);
+  applyStationLayout(map, focusRouteId, selectedNodeId);
   applyFocusPaint(map, focusRouteId);
   applySelectedStationPaint(map, selectedNodeId, focusRouteId);
 }
 
 /** 역 마커 크기·스타일 (레이어가 이미 있어도 갱신) */
-function applyStationLayout(map: Map) {
-  if (map.getLayer(LAYER_STATION_HALO)) {
-    map.setPaintProperty(LAYER_STATION_HALO, "circle-radius", stationHaloRadiusExpr);
-    map.setPaintProperty(LAYER_STATION_HALO, "circle-stroke-color", "#004898");
-    map.setPaintProperty(LAYER_STATION_HALO, "circle-stroke-width", 1.25);
-  }
-  if (map.getLayer(LAYER_STATION_DOT)) {
-    map.setPaintProperty(LAYER_STATION_DOT, "circle-radius", 1.75);
+function applyStationLayout(
+  map: Map,
+  focusRouteId: string | null,
+  selectedNodeId: string | null,
+) {
+  for (const { kind } of STATION_MARKER_BY_KIND) {
+    const haloId = stationMarkerHaloLayerId(kind);
+    if (map.getLayer(haloId)) {
+      map.setPaintProperty(haloId, "circle-stroke-color", "#004898");
+      map.setPaintProperty(haloId, "circle-stroke-width", 1.25);
+    }
   }
   if (map.getLayer(LAYER_STATION_HIT)) {
     map.setPaintProperty(LAYER_STATION_HIT, "circle-radius", STATION_HIT_RADIUS);
   }
+  applyStationMarkerPaint(map, focusRouteId, selectedNodeId);
+  applyStationLabelPaint(map, focusRouteId, selectedNodeId);
 }
 
 export function applySelectedStationPaint(
@@ -377,36 +661,8 @@ export function applySelectedStationPaint(
   selectedNodeId: string | null,
   focusRouteId: string | null,
 ) {
-  const focusOpacity = stationOpacityExpr(focusRouteId);
-  const hideSelected = stationHideWhenSelectedExpr(selectedNodeId);
-  const haloOpacity: ExpressionSpecification = [
-    "*",
-    focusOpacity as number | ExpressionSpecification,
-    hideSelected as number | ExpressionSpecification,
-  ];
-  const dotOpacity: ExpressionSpecification = [
-    "*",
-    focusOpacity as number | ExpressionSpecification,
-    hideSelected as number | ExpressionSpecification,
-  ];
-
-  if (map.getLayer(LAYER_STATION_HALO)) {
-    map.setPaintProperty(
-      LAYER_STATION_HALO,
-      "circle-radius",
-      stationHaloRadiusWithSelectedExpr(selectedNodeId),
-    );
-    map.setPaintProperty(LAYER_STATION_HALO, "circle-opacity", haloOpacity);
-  }
-  if (map.getLayer(LAYER_STATION_DOT)) {
-    map.setPaintProperty(LAYER_STATION_DOT, "circle-opacity", dotOpacity);
-  }
-  if (map.getLayer(LAYER_STATION_LABEL)) {
-    map.setPaintProperty(LAYER_STATION_LABEL, "text-opacity", haloOpacity);
-  }
-  if (map.getLayer("rail-station-label-stop")) {
-    map.setPaintProperty("rail-station-label-stop", "text-opacity", haloOpacity);
-  }
+  applyStationMarkerPaint(map, focusRouteId, selectedNodeId);
+  applyStationLabelPaint(map, focusRouteId, selectedNodeId);
 
   if (map.getLayer(LAYER_STATION_SELECTED_RING)) {
     if (selectedNodeId) {
@@ -415,15 +671,16 @@ export function applySelectedStationPaint(
         ["get", "nodeId"],
         selectedNodeId,
       ]);
+      const ringBase = stationOpacityExpr(focusRouteId);
       map.setPaintProperty(LAYER_STATION_SELECTED_RING, "circle-opacity", [
         "*",
-        focusOpacity as number | ExpressionSpecification,
+        ringBase as number | ExpressionSpecification,
         0.14,
       ]);
       map.setPaintProperty(
         LAYER_STATION_SELECTED_RING,
         "circle-stroke-opacity",
-        ["*", focusOpacity as number | ExpressionSpecification, 0.4],
+        ["*", ringBase as number | ExpressionSpecification, 0.4],
       );
     } else {
       map.setFilter(LAYER_STATION_SELECTED_RING, [
@@ -448,23 +705,6 @@ export function applyFocusPaint(map: Map, focusRouteId: string | null) {
       LAYER_ROUTE_CASING,
       "line-opacity",
       focusRouteId ? ["case", routeMatch(focusRouteId), 0.35, 0.06] : 0.2,
-    );
-  }
-  const stationOpacity = stationOpacityExpr(focusRouteId);
-  if (map.getLayer(LAYER_STATION_HALO)) {
-    map.setPaintProperty(LAYER_STATION_HALO, "circle-opacity", stationOpacity);
-  }
-  if (map.getLayer(LAYER_STATION_DOT)) {
-    map.setPaintProperty(LAYER_STATION_DOT, "circle-opacity", stationOpacity);
-  }
-  if (map.getLayer(LAYER_STATION_LABEL)) {
-    map.setPaintProperty(LAYER_STATION_LABEL, "text-opacity", stationOpacity);
-  }
-  if (map.getLayer("rail-station-label-stop")) {
-    map.setPaintProperty(
-      "rail-station-label-stop",
-      "text-opacity",
-      stationOpacity,
     );
   }
 }

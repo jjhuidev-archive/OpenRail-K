@@ -3,7 +3,7 @@
   "verified": false,
   "checkedAt": "2026-12-03",
   "source": "일반열차 장항선(2026.11.1)",
-  "notes": "pathIds 예산~홍성 via-seohae-hongseong. 서천·군산은 OSM 역 slug 유지. 검수 전 verified false.",
+  "notes": "pathIds 예산~홍성 via-seohae-hongseong. 신창·보령(주포)·대천·장항 좌표 보정(2026-12-04). 검수 전 verified false.",
   "stops": [
     {
       "order": 1,

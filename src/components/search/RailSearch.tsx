@@ -97,7 +97,7 @@ export function RailSearch({
             window.setTimeout(() => setOpen(false), 150);
           }}
           onKeyDown={onKeyDown}
-          className="min-h-9 w-full min-w-0 bg-transparent text-sm text-zinc-900 outline-none placeholder:text-zinc-400 dark:text-zinc-50"
+          className="min-h-9 w-full min-w-0 bg-transparent text-base text-zinc-900 outline-none placeholder:text-zinc-400 md:text-sm dark:text-zinc-50"
         />
       </div>
 

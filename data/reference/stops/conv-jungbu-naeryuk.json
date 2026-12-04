@@ -3,7 +3,7 @@
   "verified": false,
   "checkedAt": "2026-12-02",
   "source": "openrail-k conv-jungbu-naeryuk 베이스 nodeIds (2026-12-02 자동 생성)",
-  "notes": "nodeIds에 OSM 역 slug 포함 — 예매 정차 확정 전. 수동 교체 필요.",
+  "notes": "문경(중부내륙 종점) 좌표 2024 이전 이설 반영(2026-12-04). OSM slug 역은 추후 교체.",
   "stops": [
     {
       "order": 1,
