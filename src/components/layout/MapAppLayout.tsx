@@ -13,6 +13,12 @@ type MapAppLayoutProps = {
   map: ReactNode;
   /** 지도 위 고정 크롬(메뉴 버튼과 동일 레벨) */
   mapChrome?: ReactNode;
+  /** 모바일 시안 — 지도 위 검색·필터 */
+  mobileChrome?: ReactNode;
+  /** 데스크톱 — 지도 좌상단 필터 칩 (메뉴 옆) */
+  desktopFilterChips?: ReactNode;
+  /** 모바일 시안 — 하단 시트·탭 */
+  mobileFooter?: ReactNode;
 };
 
 function useNarrowViewport() {
@@ -29,14 +35,19 @@ function useNarrowViewport() {
   return narrow;
 }
 
-export function MapAppLayout({ renderSidePanel, map, mapChrome }: MapAppLayoutProps) {
+export function MapAppLayout({
+  renderSidePanel,
+  map,
+  mapChrome,
+  mobileChrome,
+  desktopFilterChips,
+  mobileFooter,
+}: MapAppLayoutProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [desktopOpen, setDesktopOpen] = useState(true);
   const narrow = useNarrowViewport();
 
-  const openMobile = useCallback(() => setMobileOpen(true), []);
   const closeMobile = useCallback(() => setMobileOpen(false), []);
-  const openDesktop = useCallback(() => setDesktopOpen(true), []);
   const closeDesktop = useCallback(() => setDesktopOpen(false), []);
 
   const menuIsOpen = narrow ? mobileOpen : desktopOpen;
@@ -69,21 +80,26 @@ export function MapAppLayout({ renderSidePanel, map, mapChrome }: MapAppLayoutPr
   }, [closeDesktop, closeMobile, desktopOpen, mobileOpen, narrow]);
 
   const menuBtnClass =
-    "map-menu-open-btn chrome-icon-btn rounded-xl border border-zinc-200/90 bg-white/95 text-zinc-800 shadow-lg shadow-zinc-900/8 backdrop-blur-md active:scale-95 dark:border-zinc-600 dark:bg-zinc-900/95 dark:text-zinc-100";
+    "map-menu-open-btn chrome-icon-btn ork-chrome-btn rounded-xl active:scale-95";
+
+  const mobilePanelWidth = "w-[min(100%,340px)]";
+  const desktopPanelWidth = "w-[380px]";
 
   return (
-    <div className="flex h-dvh min-h-0 w-full overflow-hidden bg-zinc-100 dark:bg-zinc-950">
-      {/* PC 좌측 메뉴 */}
+    <div className="flex h-dvh min-h-0 w-full overflow-hidden bg-ork-land">
+      {/* PC: 좌측 도킹 메뉴 (지도 영역을 밀어냄 — 덮지 않음) */}
       <aside
-        className={`hidden h-full shrink-0 flex-col overflow-hidden border-zinc-200/80 bg-white shadow-sm transition-[width,opacity] duration-300 ease-out dark:border-zinc-800 dark:bg-zinc-900 md:flex ${
+        className={`hidden h-full shrink-0 overflow-hidden border-[#e1ded6] bg-white transition-[width] duration-300 ease-out md:flex ${
           desktopOpen
-            ? "w-[min(100%,380px)] border-r opacity-100"
-            : "pointer-events-none w-0 border-r-0 opacity-0"
+            ? `border-r shadow-[2px_0_12px_rgb(27_36_48/0.06)] ${desktopPanelWidth}`
+            : "pointer-events-none w-0 border-r-0"
         }`}
         aria-label="메뉴"
         aria-hidden={!desktopOpen}
       >
-        <div className="flex h-full min-h-0 w-[min(100vw,380px)] flex-col">
+        <div
+          className={`flex h-full min-h-0 ${desktopPanelWidth} flex-col`}
+        >
           {renderSidePanel({
             mobile: false,
             closeMobile,
@@ -101,7 +117,7 @@ export function MapAppLayout({ renderSidePanel, map, mapChrome }: MapAppLayoutPr
       >
         <button
           type="button"
-          className={`absolute inset-0 bg-zinc-900/50 backdrop-blur-[2px] transition-opacity duration-300 ${
+          className={`absolute inset-0 bg-ork-ink/45 backdrop-blur-[2px] transition-opacity duration-300 ${
             mobileOpen ? "opacity-100" : "opacity-0"
           }`}
           aria-label="메뉴 닫기"
@@ -112,7 +128,7 @@ export function MapAppLayout({ renderSidePanel, map, mapChrome }: MapAppLayoutPr
           role="dialog"
           aria-modal={mobileOpen}
           aria-label="메뉴"
-          className={`relative flex h-full w-[min(100%,380px)] max-w-[92vw] flex-col bg-white shadow-2xl transition-transform duration-300 ease-out dark:bg-zinc-900 ${
+          className={`ork-side-panel relative flex h-full ${mobilePanelWidth} max-w-[92vw] flex-col shadow-2xl transition-transform duration-300 ease-out ${
             mobileOpen ? "translate-x-0" : "-translate-x-full"
           }`}
         >
@@ -125,11 +141,32 @@ export function MapAppLayout({ renderSidePanel, map, mapChrome }: MapAppLayoutPr
 
       <main className="relative min-h-0 min-w-0 flex-1">
         {map}
+        {mobileChrome ? (
+          <div className="pointer-events-none absolute inset-x-0 top-0 z-[65] bg-transparent md:hidden">
+            {mobileChrome}
+          </div>
+        ) : null}
+        {desktopFilterChips ? (
+          <div
+            className={`pointer-events-none absolute top-[max(1rem,env(safe-area-inset-top,0px))] z-[70] hidden md:block ${
+              desktopOpen
+                ? "left-4"
+                : "left-[calc(1rem+2.75rem+0.5rem)]"
+            }`}
+          >
+            {desktopFilterChips}
+          </div>
+        ) : null}
+        {mobileFooter ? (
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[55] md:hidden">
+            {mobileFooter}
+          </div>
+        ) : null}
         <div className="map-chrome-layer pointer-events-none absolute inset-0 z-[60]">
           {mapChrome}
         </div>
 
-        {!menuIsOpen ? (
+        {!menuIsOpen && (!narrow || !mobileChrome) ? (
           <button
             type="button"
             onClick={toggleMenu}

@@ -30,6 +30,9 @@ export function easeMapToStation(
   if (camera?.center) {
     map.easeTo({
       ...camera,
+      pitch: 0,
+      bearing: 0,
+      roll: 0,
       duration: 400,
       essential: true,
     });
@@ -39,6 +42,9 @@ export function easeMapToStation(
   map.easeTo({
     center: [lng, lat],
     zoom,
+    pitch: 0,
+    bearing: 0,
+    roll: 0,
     duration: 400,
     essential: true,
   });

@@ -74,16 +74,41 @@ export function buildNetworkBackdropCollection(): FeatureCollection<LineString> 
   return { type: "FeatureCollection", features };
 }
 
+export type RouteCollectionFilter = {
+  includeConventional?: boolean;
+  includeKorailHighSpeed?: boolean;
+  includeSr?: boolean;
+  includeConstruction?: boolean;
+};
+
+function routeVisibleInFilter(
+  route: RailRoute,
+  filter: RouteCollectionFilter,
+): boolean {
+  const includeConventional = filter.includeConventional ?? true;
+  const includeKorailHighSpeed = filter.includeKorailHighSpeed ?? true;
+  const includeSr = filter.includeSr ?? true;
+  const includeConstruction = filter.includeConstruction ?? true;
+  const underConstruction = route.routeStatus === "under-construction";
+
+  if (underConstruction && !includeConstruction) {
+    return false;
+  }
+
+  if (route.serviceTier === "conventional") {
+    return includeConventional;
+  }
+
+  return route.operator === "sr" ? includeSr : includeKorailHighSpeed;
+}
+
 export function buildRouteCollection(
   focusRouteId: string | null = null,
-  options?: { includeConventional?: boolean },
+  filter: RouteCollectionFilter = {},
 ): FeatureCollection<LineString> {
-  const includeConventional = options?.includeConventional ?? true;
   const nodes = nodeMap();
   const features = railNetwork.routes
-    .filter(
-      (r) => includeConventional || r.serviceTier === "high-speed",
-    )
+    .filter((r) => routeVisibleInFilter(r, filter))
     .map((route) => lineFeature(route, nodes, focusRouteId))
     .filter((f): f is Feature<LineString> => f != null);
 
@@ -99,6 +124,11 @@ export function buildStationCollection(
     const onFocus = focusRouteId
       ? routes.some((r) => r.id === focusRouteId)
       : routes.length > 0;
+    const stationMarker =
+      routes.length > 0 &&
+      routes.every((r) => r.routeStatus === "under-construction")
+        ? "construction"
+        : "normal";
 
     return {
       type: "Feature",
@@ -106,6 +136,7 @@ export function buildStationCollection(
         nodeId: node.id,
         name: node.name,
         kind: node.kind,
+        stationMarker,
         routeCount: routes.length,
         routeIds: routes.map((r) => r.id).join(","),
         onFocus,

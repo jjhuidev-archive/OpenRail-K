@@ -4,6 +4,10 @@ import dynamic from "next/dynamic";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { MapAppLayout } from "@/components/layout/MapAppLayout";
+import { OpenRailFilterChips } from "@/components/layout/OpenRailFilterChips";
+import { MapMobileBottomSheet } from "@/components/layout/MapMobileBottomSheet";
+import { MapMobileChrome } from "@/components/layout/MapMobileChrome";
+import { MapMobileNav } from "@/components/layout/MapMobileNav";
 import { MapSidePanel } from "@/components/layout/MapSidePanel";
 import { MapToolButton } from "@/components/map/MapToolButton";
 import { findRouteById, isValidRouteId } from "@/lib/route-focus";
@@ -17,7 +21,7 @@ const GeographicRailMap = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div className="absolute inset-0 flex items-center justify-center bg-zinc-200/80 text-sm text-zinc-600 dark:bg-zinc-900 dark:text-zinc-400">
+      <div className="absolute inset-0 flex items-center justify-center bg-ork-land text-sm text-ork-muted">
         지도 불러오는 중…
       </div>
     ),
@@ -40,7 +44,12 @@ export function MapExperience() {
   const [focusRouteId, setFocusRouteId] = useState<string | null>(initialRouteId);
   const [mapTheme, setMapTheme] = useState<MapTheme>("light");
   const [showConventional, setShowConventional] = useState(true);
-  const [resetToken, setResetToken] = useState(0);
+  const [showKorailHighSpeed, setShowKorailHighSpeed] = useState(true);
+  const [showSr, setShowSr] = useState(true);
+  const [showConstruction, setShowConstruction] = useState(true);
+  const [userLocationToken, setUserLocationToken] = useState(0);
+  const [locationNotice, setLocationNotice] = useState<string | null>(null);
+  const locationNoticeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [stationFocusToken, setStationFocusToken] = useState(0);
   const [routeFocusToken, setRouteFocusToken] = useState(
     initialRouteId ? 1 : 0,
@@ -73,14 +82,27 @@ export function MapExperience() {
     }
   }, []);
 
-  const onResetView = useCallback(() => {
-    setSelectedNodeId(null);
-    onFocusRoute(null);
-    setResetToken((token) => token + 1);
-  }, [onFocusRoute]);
+  const onUserLocationError = useCallback((message: string) => {
+    setLocationNotice(message);
+    if (locationNoticeTimer.current) {
+      clearTimeout(locationNoticeTimer.current);
+    }
+    locationNoticeTimer.current = setTimeout(() => {
+      setLocationNotice(null);
+      locationNoticeTimer.current = null;
+    }, 4000);
+  }, []);
 
-  const onToggleMapTheme = useCallback(() => {
-    setMapTheme((theme) => (theme === "light" ? "dark" : "light"));
+  const onGoToUserLocation = useCallback(() => {
+    setUserLocationToken((token) => token + 1);
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      if (locationNoticeTimer.current) {
+        clearTimeout(locationNoticeTimer.current);
+      }
+    };
   }, []);
 
   const onPickStation = useCallback((nodeId: string) => {
@@ -101,10 +123,16 @@ export function MapExperience() {
         <MapSidePanel
           focusRouteId={focusRouteId}
           onFocusRoute={onFocusRoute}
+          showKorailHighSpeed={showKorailHighSpeed}
+          onToggleKorailHighSpeed={() =>
+            setShowKorailHighSpeed((visible) => !visible)
+          }
+          showSr={showSr}
+          onToggleSr={() => setShowSr((visible) => !visible)}
           showConventional={showConventional}
           onToggleConventional={() => setShowConventional((visible) => !visible)}
-          mapTheme={mapTheme}
-          onToggleMapTheme={onToggleMapTheme}
+          showConstruction={showConstruction}
+          onToggleConstruction={() => setShowConstruction((visible) => !visible)}
           onPickStation={onPickStation}
           onPickRoute={onPickRoute}
           onCloseMobile={mobile ? closeMobile : undefined}
@@ -113,29 +141,77 @@ export function MapExperience() {
         />
       )}
       map={
-        <div className="absolute inset-0 min-h-0">
+        <div className="absolute inset-0 z-0 min-h-0">
           <GeographicRailMap
             selectedNodeId={selectedNodeId}
             onSelectedNodeIdChange={setSelectedNodeId}
             focusRouteId={focusRouteId}
             onFocusRoute={onFocusRoute}
             mapTheme={mapTheme}
+            showKorailHighSpeed={showKorailHighSpeed}
+            showSr={showSr}
             showConventional={showConventional}
-            resetToken={resetToken}
+            showConstruction={showConstruction}
+            userLocationToken={userLocationToken}
+            onUserLocationError={onUserLocationError}
             stationFocusToken={stationFocusToken}
             routeFocusToken={routeFocusToken}
-            onResetView={onResetView}
           />
         </div>
       }
       mapChrome={
         selectedNodeId ? null : (
-          <MapToolButton
-            onClick={onResetView}
-            label="전국 보기"
-            className="map-reset-view-btn shadow-lg shadow-zinc-900/8 backdrop-blur-md dark:shadow-black/40"
-          />
+          <div className="map-my-location-chrome pointer-events-none flex flex-col items-center gap-2">
+            {locationNotice ? (
+              <p
+                className="pointer-events-auto max-w-[min(100%,18rem)] rounded-lg bg-ork-ink/90 px-3 py-2 text-center text-xs leading-snug text-white shadow-md"
+                role="status"
+              >
+                {locationNotice}
+              </p>
+            ) : null}
+            <MapToolButton
+              onClick={onGoToUserLocation}
+              label="현재 위치로 보기"
+              variant="icon"
+            />
+          </div>
         )
+      }
+      mobileChrome={
+        <MapMobileChrome
+          showKorailHighSpeed={showKorailHighSpeed}
+          onToggleKorailHighSpeed={() =>
+            setShowKorailHighSpeed((visible) => !visible)
+          }
+          showSr={showSr}
+          onToggleSr={() => setShowSr((visible) => !visible)}
+          showConventional={showConventional}
+          onToggleConventional={() => setShowConventional((visible) => !visible)}
+          showConstruction={showConstruction}
+          onToggleConstruction={() => setShowConstruction((visible) => !visible)}
+          onPickStation={onPickStation}
+          onPickRoute={onPickRoute}
+        />
+      }
+      desktopFilterChips={
+        <OpenRailFilterChips
+          className="pointer-events-auto"
+          ktx={showKorailHighSpeed}
+          srt={showSr}
+          conventional={showConventional}
+          construction={showConstruction}
+          onToggleKtx={() => setShowKorailHighSpeed((visible) => !visible)}
+          onToggleSrt={() => setShowSr((visible) => !visible)}
+          onToggleConventional={() => setShowConventional((visible) => !visible)}
+          onToggleConstruction={() => setShowConstruction((visible) => !visible)}
+        />
+      }
+      mobileFooter={
+        <>
+          <MapMobileBottomSheet selectedNodeId={selectedNodeId} />
+          <MapMobileNav />
+        </>
       }
     />
   );

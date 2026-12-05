@@ -8,6 +8,7 @@ import {
   buildNetworkBackdropCollection,
   buildRouteCollection,
   buildStationCollection,
+  type RouteCollectionFilter,
 } from "@/lib/geojson";
 
 export const SOURCE_ROUTES = "rail-routes";
@@ -50,13 +51,13 @@ function stationMarkerDotLayerId(kind: string) {
   return `rail-station-dot-${kind}`;
 }
 
-function markerMinZoom(
-  minZoom: number,
-  focusRouteId: string | null,
-  selectedNodeId: string | null,
-) {
-  return focusRouteId || selectedNodeId ? 0 : minZoom;
+function stationHitLayerId(kind: string) {
+  return `rail-station-hit-${kind}`;
 }
+
+export const STATION_HIT_LAYER_IDS = STATION_MARKER_BY_KIND.map(({ kind }) =>
+  stationHitLayerId(kind),
+);
 
 function markerRadiusExpr(
   baseRadius: number,
@@ -162,7 +163,11 @@ function stationMarkerOpacityPaintExpr(
 }
 
 function removeLegacyMarkerLayers(map: Map) {
-  for (const id of ["rail-station-halo", "rail-station-dot"]) {
+  for (const id of [
+    "rail-station-halo",
+    "rail-station-dot",
+    LAYER_STATION_HIT,
+  ]) {
     if (map.getLayer(id)) map.removeLayer(id);
   }
 }
@@ -182,7 +187,8 @@ function ensureStationMarkerLayers(
     const haloId = stationMarkerHaloLayerId(kind);
     const dotId = stationMarkerDotLayerId(kind);
     const filter: ExpressionSpecification = ["==", ["get", "kind"], kind];
-    const z = markerMinZoom(minZoom, focusRouteId, selectedNodeId);
+    const z = minZoom;
+    const hitId = stationHitLayerId(kind);
 
     if (!map.getLayer(haloId)) {
       map.addLayer({
@@ -194,7 +200,7 @@ function ensureStationMarkerLayers(
         paint: {
           "circle-radius": markerRadiusExpr(halo, selectedNodeId),
           "circle-color": "#ffffff",
-          "circle-stroke-color": "#004898",
+          "circle-stroke-color": "#1B2430",
           "circle-stroke-width": 1.25,
           "circle-opacity": markerOpacity,
           "circle-stroke-opacity": markerOpacity,
@@ -211,14 +217,30 @@ function ensureStationMarkerLayers(
         filter,
         paint: {
           "circle-radius": markerRadiusExpr(dot, selectedNodeId),
-          "circle-color": "#1a1a1a",
+          "circle-color": "#1B2430",
           "circle-opacity": markerOpacity,
+        },
+      });
+    }
+
+    if (!map.getLayer(hitId)) {
+      map.addLayer({
+        id: hitId,
+        type: "circle",
+        source: SOURCE_STATIONS,
+        minzoom: z,
+        filter,
+        paint: {
+          "circle-radius": STATION_HIT_RADIUS,
+          "circle-color": "#000000",
+          "circle-opacity": 0,
         },
       });
     }
 
     map.setLayerZoomRange(haloId, z, 24);
     map.setLayerZoomRange(dotId, z, 24);
+    map.setLayerZoomRange(hitId, z, 24);
   }
 }
 
@@ -235,7 +257,8 @@ function applyStationMarkerPaint(
   for (const { kind, halo, dot, minZoom } of STATION_MARKER_BY_KIND) {
     const haloId = stationMarkerHaloLayerId(kind);
     const dotId = stationMarkerDotLayerId(kind);
-    const z = markerMinZoom(minZoom, focusRouteId, selectedNodeId);
+    const z = minZoom;
+    const hitId = stationHitLayerId(kind);
 
     if (map.getLayer(haloId)) {
       map.setLayerZoomRange(haloId, z, 24);
@@ -255,6 +278,9 @@ function applyStationMarkerPaint(
         markerRadiusExpr(dot, selectedNodeId),
       );
       map.setPaintProperty(dotId, "circle-opacity", markerOpacity);
+    }
+    if (map.getLayer(hitId)) {
+      map.setLayerZoomRange(hitId, z, 24);
     }
   }
 }
@@ -466,9 +492,9 @@ function applyStationLabelPaint(
 export function addOrUpdateRailSources(
   map: Map,
   focusRouteId: string | null,
-  includeConventional = true,
+  routeFilter: RouteCollectionFilter = {},
 ) {
-  const routes = buildRouteCollection(focusRouteId, { includeConventional });
+  const routes = buildRouteCollection(focusRouteId, routeFilter);
   const stations = buildStationCollection(focusRouteId);
 
   if (map.getSource(SOURCE_ROUTES)) {
@@ -487,10 +513,10 @@ export function addOrUpdateRailSources(
 export function ensureRailLayers(
   map: Map,
   focusRouteId: string | null,
-  includeConventional = true,
+  routeFilter: RouteCollectionFilter = {},
   selectedNodeId: string | null = null,
 ) {
-  addOrUpdateRailSources(map, focusRouteId, includeConventional);
+  addOrUpdateRailSources(map, focusRouteId, routeFilter);
 
   if (!map.getLayer(LAYER_ROUTE_CASING)) {
     map.addLayer({
@@ -600,19 +626,6 @@ export function ensureRailLayers(
     });
   }
 
-  if (!map.getLayer(LAYER_STATION_HIT)) {
-    map.addLayer({
-      id: LAYER_STATION_HIT,
-      type: "circle",
-      source: SOURCE_STATIONS,
-      paint: {
-        "circle-radius": STATION_HIT_RADIUS,
-        "circle-color": "#000000",
-        "circle-opacity": 0,
-      },
-    });
-  }
-
   if (!map.getLayer(LAYER_STATION_SELECTED_RING)) {
     map.addLayer({
       id: LAYER_STATION_SELECTED_RING,
@@ -645,12 +658,14 @@ function applyStationLayout(
   for (const { kind } of STATION_MARKER_BY_KIND) {
     const haloId = stationMarkerHaloLayerId(kind);
     if (map.getLayer(haloId)) {
-      map.setPaintProperty(haloId, "circle-stroke-color", "#004898");
+      map.setPaintProperty(haloId, "circle-stroke-color", "#1B2430");
       map.setPaintProperty(haloId, "circle-stroke-width", 1.25);
     }
   }
-  if (map.getLayer(LAYER_STATION_HIT)) {
-    map.setPaintProperty(LAYER_STATION_HIT, "circle-radius", STATION_HIT_RADIUS);
+  for (const hitId of STATION_HIT_LAYER_IDS) {
+    if (map.getLayer(hitId)) {
+      map.setPaintProperty(hitId, "circle-radius", STATION_HIT_RADIUS);
+    }
   }
   applyStationMarkerPaint(map, focusRouteId, selectedNodeId);
   applyStationLabelPaint(map, focusRouteId, selectedNodeId);
@@ -718,11 +733,13 @@ export function bindStationInteraction(
     const id = feature?.properties?.nodeId as string | undefined;
     if (id) onSelectNode(id);
   };
-  map.on("click", LAYER_STATION_HIT, onHit);
-  map.on("mouseenter", LAYER_STATION_HIT, () => {
-    map.getCanvas().style.cursor = "pointer";
-  });
-  map.on("mouseleave", LAYER_STATION_HIT, () => {
-    map.getCanvas().style.cursor = "";
-  });
+  for (const hitId of STATION_HIT_LAYER_IDS) {
+    map.on("click", hitId, onHit);
+    map.on("mouseenter", hitId, () => {
+      map.getCanvas().style.cursor = "pointer";
+    });
+    map.on("mouseleave", hitId, () => {
+      map.getCanvas().style.cursor = "";
+    });
+  }
 }

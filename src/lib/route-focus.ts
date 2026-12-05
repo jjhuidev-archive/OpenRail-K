@@ -17,13 +17,14 @@ export function isValidRouteId(routeId: string | null | undefined): routeId is s
 
 /** 메뉴에 pill로 노출할 주요 일반 간선 (conventional-lines.ts) */
 export function majorConventionalRoutes() {
+  const order = conventionalLineRoutes.map((route) => route.id);
   const routes = railNetwork.routes.filter(
     (route) =>
       route.serviceTier === "conventional" &&
       majorConventionalIds.has(route.id),
   );
-  return routes.sort((a, b) =>
-    a.shortName.localeCompare(b.shortName, "ko"),
+  return routes.sort(
+    (a, b) => order.indexOf(a.id) - order.indexOf(b.id),
   );
 }
 

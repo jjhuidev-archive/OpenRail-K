@@ -9,6 +9,8 @@ import { configureMapLibreWorker } from "@/lib/configure-maplibre";
 import { stationBoundsPadding } from "@/lib/geojson";
 import { routeBoundsPadding } from "@/lib/route-focus";
 import { easeMapToStation } from "@/lib/map-station-focus";
+import { flyMapToUserLocation, requestUserLocation } from "@/lib/map-user-location";
+import { bindNorthUpEnforcer, lockMapView2D } from "@/lib/map-view-lock";
 import {
   KOREA_MAX_BOUNDS,
   KOREA_MAX_ZOOM,
@@ -22,28 +24,28 @@ import {
   ensureRailLayers,
   loadOsmRailBackdrop,
 } from "@/components/map/map-layers";
+import { loadMarkerImages } from "@/components/map/station-markers";
 import {
   removeStationActiveMarker,
   syncStationActiveMarker,
 } from "@/components/map/station-active-marker";
-import { MapToolButton } from "@/components/map/MapToolButton";
-import type { RailOperator, RailRoute } from "@/types/rail";
-
 export type GeographicRailMapProps = {
   selectedNodeId: string | null;
   onSelectedNodeIdChange: (id: string | null) => void;
   focusRouteId: string | null;
   onFocusRoute?: (id: string | null) => void;
   mapTheme: MapTheme;
+  showKorailHighSpeed: boolean;
+  showSr: boolean;
   showConventional: boolean;
-  /** 증가할 때마다 전국 뷰로 리셋 */
-  resetToken: number;
+  showConstruction: boolean;
+  /** 증가할 때마다 현재 위치로 지도 이동 */
+  userLocationToken: number;
+  onUserLocationError?: (message: string) => void;
   /** 검색 등으로 같은 역을 다시 고를 때 지도 이동 재실행 */
   stationFocusToken?: number;
   /** 노선 강조 시 구간 맞춤 */
   routeFocusToken?: number;
-  /** 역 패널이 열렸을 때 하단 전국 보기 (고정 버튼 대신) */
-  onResetView?: () => void;
 };
 
 export function GeographicRailMap({
@@ -52,11 +54,14 @@ export function GeographicRailMap({
   focusRouteId,
   onFocusRoute,
   mapTheme,
+  showKorailHighSpeed,
+  showSr,
   showConventional,
-  resetToken,
+  showConstruction,
+  userLocationToken,
+  onUserLocationError,
   stationFocusToken = 0,
   routeFocusToken = 0,
-  onResetView,
 }: GeographicRailMapProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<Map | null>(null);
@@ -80,8 +85,6 @@ export function GeographicRailMap({
   }, [mapTheme]);
 
   const nodes = useMemo(() => nodeMap(), []);
-  const selectedNode = selectedNodeId ? nodes.get(selectedNodeId) : undefined;
-  const selectedRoutes = selectedNodeId ? routesAtNode(selectedNodeId) : [];
 
   const onSelectNode = useCallback(
     (id: string) => {
@@ -96,7 +99,9 @@ export function GeographicRailMap({
     const id = selectedRef.current;
     const node = id ? nodes.get(id) : undefined;
     if (node) {
-      syncStationActiveMarker(map, activeMarkerRef, node, nodes);
+      syncStationActiveMarker(map, activeMarkerRef, node, nodes, {
+        routes: routesAtNode(node.id),
+      });
       easeMapToStation(map, node, nodes);
       return;
     }
@@ -106,9 +111,26 @@ export function GeographicRailMap({
   const applySelectedStationOnMapRef = useRef(applySelectedStationOnMap);
   applySelectedStationOnMapRef.current = applySelectedStationOnMap;
 
+  const routeFilter = useMemo(
+    () => ({
+      includeKorailHighSpeed: showKorailHighSpeed,
+      includeSr: showSr,
+      includeConventional: showConventional,
+      includeConstruction: showConstruction,
+    }),
+    [showKorailHighSpeed, showSr, showConventional, showConstruction],
+  );
+  const routeFilterRef = useRef(routeFilter);
+  routeFilterRef.current = routeFilter;
+
   const attachRail = useCallback(
-    (map: Map, bindClicks = false, conventional = true) => {
-      ensureRailLayers(map, focusRef.current, conventional, selectedRef.current);
+    (map: Map, bindClicks = false) => {
+      ensureRailLayers(
+        map,
+        focusRef.current,
+        routeFilterRef.current,
+        selectedRef.current,
+      );
       if (bindClicks && !stationHandlersBound.current) {
         bindStationInteraction(map, onSelectNode);
         stationHandlersBound.current = true;
@@ -123,6 +145,7 @@ export function GeographicRailMap({
 
     let disposed = false;
     let map: Map | null = null;
+    let unbindNorthUp: (() => void) | undefined;
 
     const mountMap = () => {
       if (disposed || mapRef.current) return;
@@ -138,9 +161,19 @@ export function GeographicRailMap({
         maxBounds: KOREA_MAX_BOUNDS,
         minZoom: KOREA_MIN_ZOOM,
         maxZoom: KOREA_MAX_ZOOM,
+        pitch: 0,
+        bearing: 0,
+        roll: 0,
+        maxPitch: 0,
+        dragRotate: false,
+        touchPitch: false,
+        pitchWithRotate: false,
         attributionControl: { compact: true },
         localIdeographFontFamily: MAP_LOCAL_IDEOGRAPH_FONTS,
       });
+
+      lockMapView2D(map);
+      unbindNorthUp = bindNorthUpEnforcer(map);
 
       map.addControl(
         new NavigationControl({ showCompass: false }),
@@ -148,15 +181,17 @@ export function GeographicRailMap({
       );
 
       map.on("load", () => {
-        map?.resize();
-        if (map) applyKoreanBasemapLabels(map);
-        mapReadyRef.current = true;
-        applySelectedStationOnMapRef.current();
-        if (map) {
-          attachRail(map, true, showConventional);
+        void (async () => {
+          map?.resize();
+          if (!map) return;
+          lockMapView2D(map);
+          applyKoreanBasemapLabels(map);
+          await loadMarkerImages(map);
+          mapReadyRef.current = true;
+          attachRail(map, true);
           applySelectedStationOnMapRef.current();
           void loadOsmRailBackdrop(map);
-        }
+        })();
       });
 
       map.on("error", (e) => {
@@ -183,6 +218,7 @@ export function GeographicRailMap({
 
     return () => {
       disposed = true;
+      unbindNorthUp?.();
       ro.disconnect();
       removeStationActiveMarker(activeMarkerRef);
       map?.remove();
@@ -190,16 +226,16 @@ export function GeographicRailMap({
       stationHandlersBound.current = false;
       mapReadyRef.current = false;
     };
-  }, [attachRail, showConventional]);
+  }, [attachRail]);
 
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !mapReadyRef.current) return;
-    ensureRailLayers(map, focusRouteId, showConventional, selectedNodeId);
+    ensureRailLayers(map, focusRouteId, routeFilter, selectedNodeId);
     if (!selectedNodeId) {
       syncStationActiveMarker(map, activeMarkerRef, undefined, nodes);
     }
-  }, [focusRouteId, showConventional, selectedNodeId, nodes]);
+  }, [focusRouteId, routeFilter, selectedNodeId, nodes]);
 
   useEffect(() => {
     if (!themeEffectSkipped.current) {
@@ -212,12 +248,16 @@ export function GeographicRailMap({
       localIdeographFontFamily: MAP_LOCAL_IDEOGRAPH_FONTS,
     });
     map.once("style.load", () => {
-      applyKoreanBasemapLabels(map);
-      attachRail(map, false, showConventional);
-      applySelectedStationOnMapRef.current();
-      void loadOsmRailBackdrop(map);
+      void (async () => {
+        lockMapView2D(map);
+        applyKoreanBasemapLabels(map);
+        await loadMarkerImages(map);
+        attachRail(map, false);
+        applySelectedStationOnMapRef.current();
+        void loadOsmRailBackdrop(map);
+      })();
     });
-  }, [attachRail, mapTheme, showConventional]);
+  }, [attachRail, mapTheme]);
 
   useEffect(() => {
     applySelectedStationOnMap();
@@ -225,13 +265,22 @@ export function GeographicRailMap({
 
   useEffect(() => {
     const map = mapRef.current;
-    if (!map || !mapReadyRef.current || resetToken === 0) return;
-    map.fitBounds(stationBoundsPadding(), {
-      padding: 40,
-      maxZoom: 8,
-      duration: 500,
+    if (!map || !mapReadyRef.current || userLocationToken === 0) return;
+
+    let cancelled = false;
+    void requestUserLocation().then((result) => {
+      if (cancelled || !mapRef.current) return;
+      if (!result.ok) {
+        onUserLocationError?.(result.message);
+        return;
+      }
+      flyMapToUserLocation(map, result.longitude, result.latitude);
     });
-  }, [resetToken]);
+
+    return () => {
+      cancelled = true;
+    };
+  }, [userLocationToken, onUserLocationError]);
 
   useEffect(() => {
     const map = mapRef.current;
@@ -244,6 +293,9 @@ export function GeographicRailMap({
       padding: 56,
       maxZoom: 10,
       duration: 650,
+      bearing: 0,
+      pitch: 0,
+      roll: 0,
     });
   }, [routeFocusToken, focusRouteId]);
 
@@ -256,101 +308,6 @@ export function GeographicRailMap({
         aria-label="철도 노선 지도"
       />
 
-      {selectedNode ? (
-        <div className="pointer-events-none absolute inset-0 z-10 flex flex-col justify-end">
-          <div className="safe-area-px safe-area-pb pointer-events-auto flex w-full flex-col items-center gap-2 p-3 pt-0">
-            <div
-              className="w-full rounded-2xl border border-zinc-200/80 bg-white/95 px-4 py-3.5 shadow-lg shadow-zinc-900/8 backdrop-blur-md md:max-w-md dark:border-zinc-700/80 dark:bg-zinc-900/95 dark:shadow-black/40"
-              aria-live="polite"
-            >
-              <div className="flex flex-col gap-2.5">
-                <div className="flex items-start justify-between gap-3">
-                  <p className="text-lg font-semibold leading-snug text-zinc-900 dark:text-zinc-50">
-                    {selectedNode.name}
-                  </p>
-                  <button
-                    type="button"
-                    onClick={() => onSelectedNodeIdChange(null)}
-                    className="shrink-0 rounded-full border border-zinc-200/90 bg-zinc-50 px-4 py-2.5 text-sm font-medium text-zinc-700 hover:bg-zinc-100 active:bg-zinc-200 dark:border-zinc-600 dark:bg-zinc-800 dark:text-zinc-200 dark:hover:bg-zinc-700"
-                  >
-                    닫기
-                  </button>
-                </div>
-                <div className="flex flex-wrap gap-2">
-                  {selectedRoutes.map((route) => (
-                    <RouteChip
-                      key={route.id}
-                      route={route}
-                      active={focusRouteId === route.id}
-                      onFocus={
-                        onFocusRoute
-                          ? () => onFocusRoute(route.id)
-                          : undefined
-                      }
-                    />
-                  ))}
-                </div>
-              </div>
-            </div>
-            {onResetView ? (
-              <MapToolButton
-                onClick={onResetView}
-                label="전국 보기"
-                className="w-full shadow-lg shadow-zinc-900/8 backdrop-blur-md md:max-w-md dark:shadow-black/40"
-              />
-            ) : null}
-          </div>
-        </div>
-      ) : null}
     </div>
-  );
-}
-
-function RouteChip({
-  route,
-  active,
-  onFocus,
-}: {
-  route: RailRoute;
-  active?: boolean;
-  onFocus?: () => void;
-}) {
-  const operatorLabel: Record<RailOperator, string> = {
-    korail: "KORAIL",
-    sr: "SR",
-  };
-  const className = `inline-flex min-h-9 items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-medium text-white ${
-    onFocus ? "cursor-pointer ring-offset-2 transition hover:brightness-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/80" : ""
-  } ${active ? "ring-2 ring-white/90" : ""}`;
-
-  const content = (
-    <>
-      {operatorLabel[route.operator]} {route.shortName}
-      <span className="opacity-80">{route.trainTypes.join("·")}</span>
-      {onFocus && !active ? (
-        <span className="sr-only">노선 강조</span>
-      ) : null}
-    </>
-  );
-
-  if (!onFocus) {
-    return (
-      <span className={className} style={{ backgroundColor: route.color }}>
-        {content}
-      </span>
-    );
-  }
-
-  return (
-    <button
-      type="button"
-      onClick={onFocus}
-      className={className}
-      style={{ backgroundColor: route.color }}
-      aria-pressed={active}
-      title={`${route.name} 강조`}
-    >
-      {content}
-    </button>
   );
 }
