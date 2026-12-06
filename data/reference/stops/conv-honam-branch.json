@@ -1,9 +1,9 @@
 {
   "routeId": "conv-honam-branch",
   "verified": false,
-  "checkedAt": "2026-12-03",
+  "checkedAt": "2026-12-06",
   "source": "일반열차 경전선(2026.11.1) — 순천·구례·보성송정",
-  "notes": "고흥역은 OSM/VWorld 선로 미포함으로 별도 노선 분리 전까지 제외. 검수 전 verified false.",
+  "notes": "고흥역: OSM 경전선 way 5개·~1.5km만 존재(127.19°대) — 역(127.28°)까지 선로 미매핑. 검수 전 verified false.",
   "stops": [
     { "order": 1, "name": "순천", "stationId": "suncheon" },
     { "order": 2, "name": "구례", "stationId": "guryegu" },

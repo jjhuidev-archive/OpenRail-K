@@ -11,7 +11,9 @@
 | P2 | ~~conv-gyeongnam-daegu~~ | 동대구–거창 가상 | **삭제** |
 | P2 | ~~conv-goesan~~ | 제천–괴산–영동–청주 가상 | **삭제** (conv-chungbuk 사용) |
 | P2 | ~~conv-daegaya~~ | 김천·문경 혼입 | **완료** — 상주~의성~동대구 |
-| P2 | ~~conv-honam-branch / conv-honam-west~~ | 고흥·부안 이탈 | **완료** — 순천~보성송정·익산~김제 (지선 OSM 공백) |
+| P2 | ~~conv-honam-west~~ | 부안·고창 | **완료** — 익산~고창 스냅(12-06) |
+| P2 | conv-honam-branch | 고흥 | **대기** — OSM 경전선 5 way·~1.5km만 (역까지 미연결) |
+| P2 | ~~conv-honam-west~~ | 부안·고창 | **완료** — 익산~고창 스냅(12-06) |
 | P3 | ~~conv-janghang~~ | 홍성 14 km | **완료** — 예산~홍성 via-seohae-hongseong |
 | P3 | ~~conv-seohae-*~~ | 서해 선로 단절·장거리 우회 | **완료** — OSM 남부 bbox, 대곡·대화 slug, via |
 

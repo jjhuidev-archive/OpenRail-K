@@ -6,7 +6,7 @@ export const phase7BranchStations = [
   st("gujeong", "운천", 37.879685, 126.770181, "stop"),
   st("woljeong", "월정", 37.545545, 127.330327, "stop"),
   st("seowonju", "서원주", 37.3375, 127.918889, "stop"),
-  st("manjong", "만종", 37.315278, 127.945833, "stop"),
+  st("manjong", "만종", 37.311691, 127.943988, "stop"),
   st("sillim", "신림", 37.484722, 126.929722, "stop"),
   /** 구 수인선 승강장 — OSM/VWorld 선로 앵커(스냅 path 정합) */
   st("suin-anjeong", "안정", 37.236073, 126.786849, "stop"),
@@ -24,7 +24,7 @@ export const phase7BranchStations = [
   st("guri", "구리", 37.603209, 127.143307, "stop"),
   st("jungang-gunho", "군포", 37.353889, 126.948889, "stop"),
   st("jungang-yangwon", "양원", 37.606657, 127.108081, "stop"),
-  st("jungang-yongmun", "용문", 37.484722, 127.594722, "stop"),
+  st("jungang-yongmun", "용문", 37.482229, 127.59465, "stop"),
   st("taebaek-baejeon", "배전", 37.148517, 128.990282, "stop"),
   /** 태백선 창전 — VWorld/OSM 선로 앵커 */
   st("taebaek-changjeon", "창전", 37.142605, 128.995567, "stop"),

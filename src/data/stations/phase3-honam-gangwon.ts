@@ -8,9 +8,9 @@ export const phase3HonamGangwonStations = [
   st("gangjin", "강진", 34.642222, 126.767222, "stop"),
   st("goheung", "고흥", 34.611111, 127.283333, "stop"),
   st("boseong", "보성", 34.847222, 127.289722, "stop"),
-  st("jecheon", "제천", 37.127996, 128.207771, "major"),
+  st("jecheon", "제천", 37.127541, 128.207352, "major"),
   st("danyang", "단양", 36.973247, 128.343701, "stop"),
-  st("taebaek", "태백", 37.165244, 128.988337, "terminal"),
+  st("taebaek", "태백", 37.164457, 128.989784, "terminal"),
   st("yeongju", "영주", 36.805278, 128.628056, "major"),
   st("andong", "안동", 36.574462, 128.674877, "major"),
   st("yeongcheon", "영천", 35.959045, 128.938891, "stop"),
@@ -21,6 +21,6 @@ export const phase3HonamGangwonStations = [
   /** 장항선 주포역 — 역사 표기 「보령」 */
   st("boryeong", "보령", 36.411068, 126.571811, "major"),
   st("daecheon", "대천", 36.341639, 126.586405, "major"),
-  st("hongseong", "홍성", 36.599383, 126.680569, "major"),
+  st("hongseong", "홍성", 36.600582, 126.680866, "major"),
   st("janghang", "장항", 36.039784, 126.71496, "major"),
 ];

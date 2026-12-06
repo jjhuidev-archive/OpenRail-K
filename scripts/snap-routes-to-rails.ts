@@ -113,26 +113,39 @@ function main() {
     ? routesForSnap.filter((r) => only.includes(r.id))
     : routesForSnap;
 
+  const pathIdOverride = process.env.SNAP_PATH_IDS?.split(",")
+    .map((s) => s.trim())
+    .filter(Boolean);
+
   let bbox: { west: number; south: number; east: number; north: number } | undefined;
   if (only?.length) {
-    let west = Infinity;
-    let south = Infinity;
-    let east = -Infinity;
-    let north = -Infinity;
-    for (const route of snapList) {
-      const sequence = route.pathIds ?? route.nodeIds;
-      for (const id of sequence) {
-        const c = resolveCoord(id);
-        if (!c) continue;
-        const [lng, lat] = c;
-        west = Math.min(west, lng);
-        south = Math.min(south, lat);
-        east = Math.max(east, lng);
-        north = Math.max(north, lat);
+    const fixed = process.env.SNAP_BBOX?.split(",").map((s) => Number(s.trim()));
+    if (fixed?.length === 4 && fixed.every(Number.isFinite)) {
+      const [south, west, north, east] = fixed;
+      bbox = { west, south, east, north };
+    } else {
+      let west = Infinity;
+      let south = Infinity;
+      let east = -Infinity;
+      let north = -Infinity;
+      for (const route of snapList) {
+        const sequence =
+          pathIdOverride?.length && snapList.length === 1
+            ? pathIdOverride
+            : (route.pathIds ?? route.nodeIds);
+        for (const id of sequence) {
+          const c = resolveCoord(id);
+          if (!c) continue;
+          const [lng, lat] = c;
+          west = Math.min(west, lng);
+          south = Math.min(south, lat);
+          east = Math.max(east, lng);
+          north = Math.max(north, lat);
+        }
       }
+      const pad = Number(process.env.SNAP_BBOX_PAD ?? 0.28);
+      bbox = { west: west - pad, south: south - pad, east: east + pad, north: north + pad };
     }
-    const pad = Number(process.env.SNAP_BBOX_PAD ?? 0.28);
-    bbox = { west: west - pad, south: south - pad, east: east + pad, north: north + pad };
   }
 
   const collection = loadRails(bbox);
@@ -153,7 +166,10 @@ function main() {
   let fallback = 0;
 
   for (const route of snapList) {
-    const sequence = route.pathIds ?? route.nodeIds;
+    const sequence =
+      pathIdOverride?.length && snapList.length === 1
+        ? pathIdOverride
+        : (route.pathIds ?? route.nodeIds);
     const waypoints = sequence
       .map((id) => resolveCoord(id))
       .filter((c): c is [number, number] => c != null);

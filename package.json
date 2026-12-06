@@ -9,6 +9,7 @@
     "lint": "eslint",
     "fetch:osm-rails": "node scripts/fetch-osm-rails.mjs",
     "fetch:donghae-coast-rails": "node scripts/fetch-donghae-coast-rails.mjs",
+    "fetch:honam-goheung-rails": "node scripts/fetch-honam-goheung-rails.mjs",
     "fetch:osm-bbox": "node scripts/fetch-osm-bbox.mjs",
     "ingest:vworld-rails": "node scripts/ingest-vworld-centerline.mjs",
     "vworld:collect": "node scripts/collect-vworld-zips.mjs",

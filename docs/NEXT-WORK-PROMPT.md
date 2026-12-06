@@ -1,36 +1,37 @@
 # OpenRail-K 이후 작업 (에이전트용 프롬프트)
 
-> `docs/OPENRAIL-K-MASTER-PROMPT.md`와 함께 사용. 기준일: **2026.12.05** (세션 종료 시점).
+> `docs/OPENRAIL-K-MASTER-PROMPT.md`와 함께 사용. 기준일: **2026.12.06** (세션 종료 시점).
 
 ---
 
 ## 복사용 실행 지시 (내일 세션에 붙여넣기)
 
 ```
-OpenRail-K 런칭 마무리를 이어서 진행해줘. (2026-12-05 이후 작업)
+OpenRail-K 런칭 마무리를 이어서 진행해줘. (2026-12-06 이후 작업)
 
 현황:
 - lines.json 5노선 verified 5/5 · launch-gate 반영
-- `npm run validate:network` 통과 (stations ~420, routes 52)
-- P1 고이탈: 상위 **~500m 이하**까지 축소 (2026-12-04~05 좌표·재스냅 배치)
-- **로컬 미커밋** — `src/data/stations/*`, `snapped-paths.json`, `phase8-map2026-routes.ts` 등 대량 변경. 커밋은 내가 요청할 때만.
+- `npm run validate:network` 통과 (stations ~419, routes 52)
+- P1 고이탈: **50m 초과 상위 ~50m대 이하** — 500m~100m 배치 **완료(12-06)**
+- **로컬 미커밋** — stations, snapped-paths 등. 커밋은 내가 요청할 때만.
 
-직전 세션에서 완료(요약):
-- 2km대 이탈 제거: 창전·배전, 인덕원·선바위·수리산·남창, 영천·김제·정읍·신경주(경주), 논산(순환 앵커), 춘천·영월
-- 1km대 이탈 제거: 보성송정, 동탄, 월정, 나주·목포, 의성(OSM), 상주·시우·대공원·동천, conv-gumi-pohang `yeongcheon`
-- 재스냅: conv-daegaya, conv-jungang-full, conv-honam-branch, conv-gwacheon, planned-chuncheon-sokcho(4 snapped / 1 fallback)
+직전 세션(2026-12-06) 완료:
+- 500m대: 순천·동해(부산)·원시·만종·소사·보정·석수·동두천 + 9노선 재스냅
+- 200~330m·100m대 소역 일괄 앵커/OSM
+- 경주(경산선 공통)·홍성·수서(OSM)·왕십리(OSM)·부강(OSM) 등 + conv-gyeongsan 재스냅
+- planned-nambu-inland corridor fallback 재생성
+- 강릉·울산·익산·김천·일산·제천·온양 등 **~90m→50m 이하** 마무리
 
 report:gaps 상위 (다음 배치):
-1) suncheon ~509m — ktx-jeolla, ktx-gyeongjeon, conv-jeolla, conv-gyeongjeon, conv-honam-branch (공통 `high-speed.ts` 순천 vs 지선 스냅)
-2) conv-donghae-busan — bujeon ~518m, centum ~481m, sinhaeundae ~433m (`phase8-map2026.ts` 동해 부산 축)
-3) wonsi ~407m — conv-seohae-daegok-wonsi, conv-seohae-wonsi-ilsan
-4) manjong ~431m — conv-jungang-full
-5) 그 외: sosa ~488m, dongducheon ~446m, seoksu ~388m, bojeong ~370m
+- **전역 50m 초과 1건**: conv-gyeongwon-south · suwon ~55m (경부 좌표와 공유 트레이드오프)
+- honam 지선 OSM bbox
 
 우선순위:
-1) 순천 좌표/스냅 + 동해(부전~해운대) + 원시·만종
-2) OSM bbox 복구 → honam-branch/west 고흥·부안·고창 지선
-3) cursor/*-63b8 PR 정리 (snapped-paths 충돌 주의)
+1) 고흥 지선 — OSM way 5개·~1.5km만(127.19°대); `lz4.overpass`·백드롭 반영됨. 역까지 선로 부족 → VWorld/수동 corridor
+2) ~~cursor/*-63b8~~ — 로컬 기준 **전부 main 머지됨**(12-06 확인), 원격 브랜치 삭제만 선택
+3) conv-honam-west verified·50m 잔여(suwon)
+
+스냅 분할: `SNAP_PATH_IDS=…` · `SNAP_BBOX=south,west,north,east` (scripts/snap-routes-to-rails.ts)
 
 워크플로:
 npm run validate:network && npm run report:gaps
@@ -52,12 +53,11 @@ data/reference/stops ↔ nodeIds · 필요 시 `src/data/generated/korail-statio
 
 | 항목 | 내용 |
 |------|------|
-| **순천** | 여러 노선 공통 ~509m — `suncheon` vs `suncheon-jungang` 혼선·재스냅 검토 |
-| **conv-donghae-busan** | 부전·센텀·신해운대 등 `phase8-map2026.ts` 좌표 |
-| **wonsi / manjong** | 서해·중앙선 full 소역 앵커 |
-| **conv-gyeongin · sosa** | ~488m |
-| **conv-gyeongwon-north · dongducheon** | ~446m |
-| **conv-ansan · seoksu / conv-bundang · bojeong** | ~370–388m |
+| ~~순천~~ | OSM `high-speed.ts` + 재스냅 (12-06) |
+| ~~conv-donghae-busan~~ | 부전·센텀·신해운대 (12-06) |
+| ~~wonsi / manjong / sosa / dongducheon / seoksu / bojeong~~ | 앵커 정렬 (12-06) |
+| ~~jinju / yeosu / 200m·100m대~~ | 12-06 |
+| ~~경주(경산선)·planned-nambu 진주~~ | 재스냅·앵커 |
 | ~~conv-chungnam-loop · 논산~~ | 스냅 path 공통 앵커 |
 | ~~taebaek / gwacheon / ansan / 동해 남창 등~~ | 창전·배전·인덕원·선바위·수리산·남창 |
 | ~~yeongcheon / gimje / jeongeup / singyeongju~~ | OSM·경주역 · conv-gumi-pohang `yeongcheon` |
@@ -65,7 +65,8 @@ data/reference/stops ↔ nodeIds · 필요 시 `src/data/generated/korail-statio
 | ~~uiseong / sangju / siu / 대공원 / 동천~~ | conv-daegaya 등 재스냅 |
 | ~~planned-chuncheon-sokcho~~ | 춘천 좌표 반영 재스냅 (**fallback** — 공사 구간 선로 없음) |
 | ~~conv-gwangyang · guryegu~~ · ~~jungang 양원·구리·안동…~~ · ~~osong·hadong·masan·전주…~~ | 12-04 세션 |
-| **conv-honam-branch / west** | OSM `fetch-osm-bbox` 성공 시 고흥·부안·고창 복구 |
+| ~~conv-honam-west~~ | 익산~고창 스냅·부안/고창 앵커 (12-06) |
+| **conv-honam-branch** | 고흥 — OSM 선로 단편(5 way), 역 복구 보류 |
 | **경부 소역 OSM slug** | 장기 romanized `stationId` 검토 |
 | **108 conv-* 묶음** | MASTER §7.2 문서화 |
 
@@ -73,7 +74,7 @@ data/reference/stops ↔ nodeIds · 필요 시 `src/data/generated/korail-statio
 
 ## 3. 인프라·저장소 (P2)
 
-- **feature 브랜치 머지**: `cursor/*-63b8` — `snapped-paths.json` 대량 diff 주의
+- ~~feature 브랜치 머지~~: `cursor/*-63b8` 11개 **main 포함 완료** — stale 원격 브랜치 정리만
 - **`korea-rail-backdrop.geojson`** — 동해·서해 bbox ingest main 반영
 - **`generate-reference-stops`** — `verified: true` 자동 부여 없는지 재확인
 - **12-05 세션 산출물 커밋** — 사용자 요청 시 노선 단위·한글 메시지 권장
@@ -86,6 +87,7 @@ data/reference/stops ↔ nodeIds · 필요 시 `src/data/generated/korail-statio
 npm run validate:network
 npm run report:gaps
 SNAP_ROUTES=<routeId> SNAP_BBOX_PAD=0.12 npx tsx scripts/snap-routes-to-rails.ts
+SNAP_PATH_IDS=id1,id2 SNAP_BBOX=34.55,127.14,34.78,127.58  # 단일 노선 분할 스냅
 # planned: PLANNED_MAX_STOP_OFFSET_M=1500, PLANNED_MIN_SNAP_POINTS=50
 ```
 
@@ -99,7 +101,21 @@ SNAP_ROUTES=<routeId> SNAP_BBOX_PAD=0.12 npx tsx scripts/snap-routes-to-rails.ts
 
 ---
 
-## 6. 세션 메모 (2026-12-04~05)
+## 6. 세션 메모 (2026-12-06)
+
+- **순천**: 경도 127.543→127.504(OSM). 스냅 path는 순천(중앙) 인근이었으나 역 앵커 오기가 509m 이탈의 주원인.
+- **동두천**: 역사(127.056°)와 스냅 path(127.061°) 동쪽 어긋남 → 표시 path 투영 앵커.
+- **진주**: 경전 스냅 기준 앵커(35.16544°N) — planned-nambu-inland corridor와 ~150m 차이 남음.
+- **가평**: OSM이 path 투영보다 우수(~38m).
+- **경주**: 35.799459°N 앵커로 경산선·동해 동시 0m.
+- **수서**: OSM ~49m (스냅 투영 0m보다 검수상 OSM 우선).
+- **부안·고창**: 기존 역사 좌표 대비 서해 지선 스냅 path 투영 앵커 사용.
+- **고흥**: `lz4.overpass-api.de`로 way 5개 확보·백드롭 기존 포함. 보성~고흥 **그래프 1.5km**만 연결됨.
+- **conv-honam-west**: 부안·고창 스냅 앵커 + 4역 reference.
+
+---
+
+## 7. 세션 메모 (2026-12-04~05)
 
 - **의성** 좌표는 ~36.77° 오기 → OSM **36.35°** 로 수정 (`conv-daegaya` 재스냅 필수였음).
 - **논산**은 호남 OSM과 충남순환 스냅 path가 어긋남 → 순환 정합 앵커(36.195597, 127.078485) 사용.

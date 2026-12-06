@@ -9,14 +9,15 @@ export const phase5ChungcheongGyeongbukStations = [
   st("goesan", "괴산", 36.815278, 127.784722, "major"),
   st("boeun", "보은", 36.493056, 127.730556, "stop"),
   st("yeongdong", "영동", 36.176417, 127.778359, "stop"),
-  st("gyeongsan", "경산", 35.817781, 128.728415, "major"),
+  st("gyeongsan", "경산", 35.819315, 128.727547, "major"),
   st("uiseong", "의성", 36.35336, 128.693128, "stop"),
-  st("gimcheon", "김천", 36.139722, 128.114167, "major"),
+  st("gimcheon", "김천", 36.139303, 128.114872, "major"),
   st("sangju", "상주", 36.419172, 128.166902, "major"),
   /** 중부내륙선 종점(2024~) — slug mun-gyul 유지 */
-  st("mun-gyul", "문경", 36.71972, 128.11083, "major"),
+  st("mun-gyul", "문경", 36.717939, 128.109184, "major"),
   st("yeongju-jungang", "영주(중앙)", 36.805278, 128.628056, "stop"),
-  st("buan", "부안", 35.730556, 126.733056, "major"),
-  st("gochang", "고창", 35.433333, 126.701389, "major"),
-  st("gimje", "김제", 35.793162, 126.904218, "major"),
+  /** 김제분기~서해 지선 스냅 앵커(OSM 역사 대비 남쪽 선로) */
+  st("buan", "부안", 35.645667, 126.724453, "major"),
+  st("gochang", "고창", 35.42075, 126.778163, "major"),
+  st("gimje", "김제", 35.793504, 126.903712, "major"),
 ];

@@ -28,10 +28,18 @@ export const phase5Routes = [
   {
     ...conventionalRoute(
       "conv-honam-west",
-      "호남선(익산~김제)",
+      "호남선(익산~고창)",
       "김제",
-      ["iksan", "gimje"],
+      ["iksan", "gimje", "buan", "gochang"],
       ["무궁화", "ITX"],
+      [
+        "iksan",
+        "gimje",
+        "via-gimje-buan-rail",
+        "buan",
+        "via-buan-gochang-rail",
+        "gochang",
+      ],
     ),
     densify: false,
   },
