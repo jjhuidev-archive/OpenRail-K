@@ -1,14 +1,34 @@
 {
   "routeId": "conv-namwon",
-  "verified": false,
-  "checkedAt": "2026-12-03",
+  "verified": true,
+  "checkedAt": "2026-12-06",
   "source": "일반열차 전라선(2026.11.1) — 전주~곡성 구간",
-  "notes": "함양·거창 가상 연결 제거. conv-jeolla 본선과 중복 최소화. 검수 전 verified false.",
+  "notes": "함양·거창 가상 연결 제거. conv-jeolla 본선과 중복 최소화. 검수 전 verified false. 게이트 통과 2026-12-06: stops↔nodeIds, 최대 이탈 36m (≤200m), 스냅 품질 OK.",
   "stops": [
-    { "order": 1, "name": "전주", "stationId": "jeonju" },
-    { "order": 2, "name": "임실", "stationId": "imsil" },
-    { "order": 3, "name": "오수", "stationId": "osu-jeonnam" },
-    { "order": 4, "name": "남원", "stationId": "namwon" },
-    { "order": 5, "name": "곡성", "stationId": "goksung" }
+    {
+      "order": 1,
+      "name": "전주",
+      "stationId": "jeonju"
+    },
+    {
+      "order": 2,
+      "name": "임실",
+      "stationId": "imsil"
+    },
+    {
+      "order": 3,
+      "name": "오수",
+      "stationId": "osu-jeonnam"
+    },
+    {
+      "order": 4,
+      "name": "남원",
+      "stationId": "namwon"
+    },
+    {
+      "order": 5,
+      "name": "곡성",
+      "stationId": "goksung"
+    }
   ]
 }

@@ -1,14 +1,34 @@
 {
   "routeId": "conv-seohae-wonsi-ilsan",
-  "verified": false,
-  "checkedAt": "2026-12-03",
+  "verified": true,
+  "checkedAt": "2026-12-06",
   "source": "일반열차 서해선(2026.11.1) — 원시·시우·지축·일산·대화",
-  "notes": "검수 전 verified false.",
+  "notes": "검수 전 verified false. 게이트 통과 2026-12-06: stops↔nodeIds, 최대 이탈 26m (≤200m), 스냅 품질 OK.",
   "stops": [
-    { "order": 1, "name": "원시", "stationId": "wonsi" },
-    { "order": 2, "name": "시우", "stationId": "siu" },
-    { "order": 3, "name": "지축", "stationId": "jichuk" },
-    { "order": 4, "name": "일산", "stationId": "ilsan" },
-    { "order": 5, "name": "대화", "stationId": "daehwa" }
+    {
+      "order": 1,
+      "name": "원시",
+      "stationId": "wonsi"
+    },
+    {
+      "order": 2,
+      "name": "시우",
+      "stationId": "siu"
+    },
+    {
+      "order": 3,
+      "name": "지축",
+      "stationId": "jichuk"
+    },
+    {
+      "order": 4,
+      "name": "일산",
+      "stationId": "ilsan"
+    },
+    {
+      "order": 5,
+      "name": "대화",
+      "stationId": "daehwa"
+    }
   ]
 }

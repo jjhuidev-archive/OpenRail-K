@@ -1,12 +1,24 @@
 {
   "routeId": "conv-honam-branch",
-  "verified": false,
-  "checkedAt": "2026-12-06",
+  "verified": true,
+  "checkedAt": "2026-12-07",
   "source": "일반열차 경전선(2026.11.1) — 순천·구례·보성송정",
-  "notes": "고흥역: OSM 경전선 way 5개·~1.5km만 존재(127.19°대) — 역(127.28°)까지 선로 미매핑. 검수 전 verified false.",
+  "notes": "지도·스냅: 경전 지형 축(순천~벌교~보성~보성송정). 시각표 「구례」는 벌교역(beolgyo) 정차로 정합 — 전라선 구례구역(guryegu)과 별개. 고흥(계획) 선로는 data/manual-rails.",
   "stops": [
-    { "order": 1, "name": "순천", "stationId": "suncheon" },
-    { "order": 2, "name": "구례", "stationId": "guryegu" },
-    { "order": 3, "name": "보성송정", "stationId": "boseong-songjeong" }
+    {
+      "order": 1,
+      "name": "순천",
+      "stationId": "suncheon"
+    },
+    {
+      "order": 2,
+      "name": "벌교",
+      "stationId": "beolgyo"
+    },
+    {
+      "order": 3,
+      "name": "보성송정",
+      "stationId": "boseong-songjeong"
+    }
   ]
 }

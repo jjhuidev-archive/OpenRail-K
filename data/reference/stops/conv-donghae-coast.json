@@ -1,40 +1,164 @@
 {
   "routeId": "conv-donghae-coast",
   "verified": true,
-  "checkedAt": "2026-12-04",
+  "checkedAt": "2026-12-06",
   "source": "코레일 동해선(태화강~강릉) 2026.1.1 노선도 역순·예매 정차역",
-  "notes": "31역 reference·nodeIds·스냅 ≤150m(2026-12-04). KTX는 ktx-donghae.",
+  "notes": "31역 reference·nodeIds·스냅 ≤150m(2026-12-04). KTX는 ktx-donghae. 게이트 통과 2026-12-06: stops↔nodeIds, 최대 이탈 32m (≤200m), 스냅 품질 OK.",
   "stops": [
-    { "order": 1, "name": "태화강", "stationId": "taehwagang" },
-    { "order": 2, "name": "북울산", "stationId": "buk-ulsan" },
-    { "order": 3, "name": "경주", "stationId": "gyeongju" },
-    { "order": 4, "name": "서경주", "stationId": "seogyeongju" },
-    { "order": 5, "name": "안강", "stationId": "angang" },
-    { "order": 6, "name": "포항", "stationId": "pohang" },
-    { "order": 7, "name": "흥해", "stationId": "pohang-heunghae" },
-    { "order": 8, "name": "영일", "stationId": "pohang-yeongil" },
-    { "order": 9, "name": "월포", "stationId": "wolpo" },
-    { "order": 10, "name": "장사", "stationId": "jangsa" },
-    { "order": 11, "name": "강구", "stationId": "ganggu" },
-    { "order": 12, "name": "영덕", "stationId": "yeongdeok" },
-    { "order": 13, "name": "영해", "stationId": "yeonghae" },
-    { "order": 14, "name": "고래불", "stationId": "goraebul" },
-    { "order": 15, "name": "후포", "stationId": "hupo" },
-    { "order": 16, "name": "평해", "stationId": "pyeonghae" },
-    { "order": 17, "name": "기성", "stationId": "giseong" },
-    { "order": 18, "name": "매화", "stationId": "maehwa" },
-    { "order": 19, "name": "울진", "stationId": "uljin" },
-    { "order": 20, "name": "죽변", "stationId": "jukbyeon" },
-    { "order": 21, "name": "흥부", "stationId": "heungbu" },
-    { "order": 22, "name": "옥원", "stationId": "okwon" },
-    { "order": 23, "name": "임원", "stationId": "imwon" },
-    { "order": 24, "name": "근덕", "stationId": "geundeok" },
-    { "order": 25, "name": "삼척", "stationId": "samcheok" },
-    { "order": 26, "name": "삼척해변", "stationId": "samcheokhaebeon" },
-    { "order": 27, "name": "추암", "stationId": "chuam" },
-    { "order": 28, "name": "동해", "stationId": "donghae" },
-    { "order": 29, "name": "묵호", "stationId": "mukho" },
-    { "order": 30, "name": "정동진", "stationId": "jeongdongjin" },
-    { "order": 31, "name": "강릉", "stationId": "gangneung" }
+    {
+      "order": 1,
+      "name": "태화강",
+      "stationId": "taehwagang"
+    },
+    {
+      "order": 2,
+      "name": "북울산",
+      "stationId": "buk-ulsan"
+    },
+    {
+      "order": 3,
+      "name": "경주",
+      "stationId": "gyeongju"
+    },
+    {
+      "order": 4,
+      "name": "서경주",
+      "stationId": "seogyeongju"
+    },
+    {
+      "order": 5,
+      "name": "안강",
+      "stationId": "angang"
+    },
+    {
+      "order": 6,
+      "name": "포항",
+      "stationId": "pohang"
+    },
+    {
+      "order": 7,
+      "name": "흥해",
+      "stationId": "pohang-heunghae"
+    },
+    {
+      "order": 8,
+      "name": "영일",
+      "stationId": "pohang-yeongil"
+    },
+    {
+      "order": 9,
+      "name": "월포",
+      "stationId": "wolpo"
+    },
+    {
+      "order": 10,
+      "name": "장사",
+      "stationId": "jangsa"
+    },
+    {
+      "order": 11,
+      "name": "강구",
+      "stationId": "ganggu"
+    },
+    {
+      "order": 12,
+      "name": "영덕",
+      "stationId": "yeongdeok"
+    },
+    {
+      "order": 13,
+      "name": "영해",
+      "stationId": "yeonghae"
+    },
+    {
+      "order": 14,
+      "name": "고래불",
+      "stationId": "goraebul"
+    },
+    {
+      "order": 15,
+      "name": "후포",
+      "stationId": "hupo"
+    },
+    {
+      "order": 16,
+      "name": "평해",
+      "stationId": "pyeonghae"
+    },
+    {
+      "order": 17,
+      "name": "기성",
+      "stationId": "giseong"
+    },
+    {
+      "order": 18,
+      "name": "매화",
+      "stationId": "maehwa"
+    },
+    {
+      "order": 19,
+      "name": "울진",
+      "stationId": "uljin"
+    },
+    {
+      "order": 20,
+      "name": "죽변",
+      "stationId": "jukbyeon"
+    },
+    {
+      "order": 21,
+      "name": "흥부",
+      "stationId": "heungbu"
+    },
+    {
+      "order": 22,
+      "name": "옥원",
+      "stationId": "okwon"
+    },
+    {
+      "order": 23,
+      "name": "임원",
+      "stationId": "imwon"
+    },
+    {
+      "order": 24,
+      "name": "근덕",
+      "stationId": "geundeok"
+    },
+    {
+      "order": 25,
+      "name": "삼척",
+      "stationId": "samcheok"
+    },
+    {
+      "order": 26,
+      "name": "삼척해변",
+      "stationId": "samcheokhaebeon"
+    },
+    {
+      "order": 27,
+      "name": "추암",
+      "stationId": "chuam"
+    },
+    {
+      "order": 28,
+      "name": "동해",
+      "stationId": "donghae"
+    },
+    {
+      "order": 29,
+      "name": "묵호",
+      "stationId": "mukho"
+    },
+    {
+      "order": 30,
+      "name": "정동진",
+      "stationId": "jeongdongjin"
+    },
+    {
+      "order": 31,
+      "name": "강릉",
+      "stationId": "gangneung"
+    }
   ]
 }

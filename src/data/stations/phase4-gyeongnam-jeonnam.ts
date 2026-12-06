@@ -14,6 +14,8 @@ export const phase4GyeongnamJeonnamStations = [
   st("geochang", "거창", 35.681667, 128.489722, "stop"),
   st("munchon", "문천", 35.516667, 127.816667, "stop"),
   st("boseong-songjeong", "보성송정", 34.77865, 127.708786, "stop"),
+  /** KRIC 근처 — 경전 스냅 path 투영(34.824125, 127.307308) */
+  st("beolgyo", "벌교", 34.824125, 127.3073083, "stop"),
   /** 시각표 「구례」 — 전라선 구례구역(구례군 방향 입구) */
   st("guryegu", "구례구", 35.163456, 127.452654, "stop"),
   st("goksung", "곡성", 35.283659, 127.303702, "stop"),

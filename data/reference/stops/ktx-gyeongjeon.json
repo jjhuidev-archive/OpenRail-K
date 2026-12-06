@@ -1,9 +1,9 @@
 {
   "routeId": "ktx-gyeongjeon",
   "verified": true,
-  "checkedAt": "2026-12-02",
+  "checkedAt": "2026-12-06",
   "source": "openrail-k high-speed.ts — 경전선 KTX 대표 정차",
-  "notes": "동대구~여수 경전 고속 구간.",
+  "notes": "동대구~여수 경전 고속 구간. 게이트 통과 2026-12-06: stops↔nodeIds, 최대 이탈 24m (≤200m), 스냅 품질 OK.",
   "stops": [
     {
       "order": 1,

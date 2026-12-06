@@ -6,8 +6,10 @@ export const phase3HonamGangwonStations = [
   /** 충남순환·호남 스냅 path 공통 앵커(순환선 정차 위치) */
   st("nonsan", "논산", 36.195597, 127.078485, "major"),
   st("gangjin", "강진", 34.642222, 126.767222, "stop"),
-  st("goheung", "고흥", 34.611111, 127.283333, "stop"),
-  st("boseong", "보성", 34.847222, 127.289722, "stop"),
+  /** 계획(우주선철도) — 기존 경전 지선 역 아님. 노선 nodeIds 미사용 */
+  st("goheung", "고흥(계획)", 34.611111, 127.283333, "stop"),
+  /** KRIC 보성역(경전선) */
+  st("boseong", "보성", 34.76862, 127.080168, "stop"),
   st("jecheon", "제천", 37.127541, 128.207352, "major"),
   st("danyang", "단양", 36.973247, 128.343701, "stop"),
   st("taebaek", "태백", 37.164457, 128.989784, "terminal"),

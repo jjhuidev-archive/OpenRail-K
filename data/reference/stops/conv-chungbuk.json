@@ -1,14 +1,34 @@
 {
   "routeId": "conv-chungbuk",
-  "verified": false,
-  "checkedAt": "2026-12-04",
+  "verified": true,
+  "checkedAt": "2026-12-06",
   "source": "충북선 역순(조치원~제천)·코레일/OSM 좌표",
-  "notes": "오근=오근장 좌표·청주↔오근장 순서 정정(2026-12-04). 검수 전 verified false.",
+  "notes": "오근=오근장 좌표·청주↔오근장 순서 정정(2026-12-04). 검수 전 verified false. 게이트 통과 2026-12-06: stops↔nodeIds, 최대 이탈 28m (≤200m), 스냅 품질 OK.",
   "stops": [
-    { "order": 1, "name": "조치원", "stationId": "jochiwon" },
-    { "order": 2, "name": "청주", "stationId": "cheongju" },
-    { "order": 3, "name": "오근장", "stationId": "ogwon" },
-    { "order": 4, "name": "충주", "stationId": "chungju" },
-    { "order": 5, "name": "제천", "stationId": "jecheon" }
+    {
+      "order": 1,
+      "name": "조치원",
+      "stationId": "jochiwon"
+    },
+    {
+      "order": 2,
+      "name": "청주",
+      "stationId": "cheongju"
+    },
+    {
+      "order": 3,
+      "name": "오근장",
+      "stationId": "ogwon"
+    },
+    {
+      "order": 4,
+      "name": "충주",
+      "stationId": "chungju"
+    },
+    {
+      "order": 5,
+      "name": "제천",
+      "stationId": "jecheon"
+    }
   ]
 }

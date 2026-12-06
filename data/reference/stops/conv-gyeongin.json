@@ -1,9 +1,9 @@
 {
   "routeId": "conv-gyeongin",
   "verified": true,
-  "checkedAt": "2026-12-02",
+  "checkedAt": "2026-12-06",
   "source": "openrail-k conventional-lines.ts — 경인선 6역 전체",
-  "notes": "인천~서울 경인선 전 정차.",
+  "notes": "인천~서울 경인선 전 정차. 게이트 통과 2026-12-06: stops↔nodeIds, 최대 이탈 38m (≤200m), 스냅 품질 OK.",
   "stops": [
     {
       "order": 1,

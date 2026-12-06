@@ -1,9 +1,9 @@
 {
   "routeId": "conv-su-in",
-  "verified": false,
-  "checkedAt": "2026-12-02",
+  "verified": true,
+  "checkedAt": "2026-12-06",
   "source": "openrail-k conv-su-in 베이스 nodeIds (2026-12-02 자동 생성)",
-  "notes": "안정·인화·오라·월곶 OSM 선로 앵커 정합(2026-12-04). 검수 전 verified false.",
+  "notes": "안정·인화·오라·월곶 OSM 선로 앵커 정합(2026-12-04). 검수 전 verified false. 게이트 통과 2026-12-06: stops↔nodeIds, 최대 이탈 24m (≤200m), 스냅 품질 OK.",
   "stops": [
     {
       "order": 1,

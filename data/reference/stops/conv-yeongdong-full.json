@@ -1,19 +1,59 @@
 {
   "routeId": "conv-yeongdong-full",
-  "verified": false,
-  "checkedAt": "2026-12-03",
+  "verified": true,
+  "checkedAt": "2026-12-06",
   "source": "영동선(동대구~강릉) 상세 nodeIds",
-  "notes": "영주 혼입 제거. 검수 전 verified false.",
+  "notes": "영주 혼입 제거. 검수 전 verified false. 게이트 통과 2026-12-06: stops↔nodeIds, 최대 이탈 12m (≤200m), 스냅 품질 OK.",
   "stops": [
-    { "order": 1, "name": "동대구", "stationId": "dongdaegu" },
-    { "order": 2, "name": "범어", "stationId": "daegu-beomeo" },
-    { "order": 3, "name": "대구", "stationId": "daegu" },
-    { "order": 4, "name": "동천", "stationId": "daegu-dongcheon" },
-    { "order": 5, "name": "영천", "stationId": "yeongcheon" },
-    { "order": 6, "name": "안동", "stationId": "andong" },
-    { "order": 7, "name": "영일", "stationId": "pohang-yeongil" },
-    { "order": 8, "name": "흥해", "stationId": "pohang-heunghae" },
-    { "order": 9, "name": "포항", "stationId": "pohang" },
-    { "order": 10, "name": "강릉", "stationId": "gangneung" }
+    {
+      "order": 1,
+      "name": "동대구",
+      "stationId": "dongdaegu"
+    },
+    {
+      "order": 2,
+      "name": "범어",
+      "stationId": "daegu-beomeo"
+    },
+    {
+      "order": 3,
+      "name": "대구",
+      "stationId": "daegu"
+    },
+    {
+      "order": 4,
+      "name": "동천",
+      "stationId": "daegu-dongcheon"
+    },
+    {
+      "order": 5,
+      "name": "영천",
+      "stationId": "yeongcheon"
+    },
+    {
+      "order": 6,
+      "name": "안동",
+      "stationId": "andong"
+    },
+    {
+      "order": 7,
+      "name": "영일",
+      "stationId": "pohang-yeongil"
+    },
+    {
+      "order": 8,
+      "name": "흥해",
+      "stationId": "pohang-heunghae"
+    },
+    {
+      "order": 9,
+      "name": "포항",
+      "stationId": "pohang"
+    },
+    {
+      "order": 10,
+      "name": "강릉",
+      "stationId": "gangneung"
+    }
   ]
 }

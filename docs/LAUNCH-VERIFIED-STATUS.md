@@ -1,15 +1,30 @@
 # 런칭 게이트 `verified` 현황
 
-기준: `data/reference/lines.json` 등록 노선 + 고속 META. **전역 오픈 문구**는 lines.json 노선 **100% verified** 후.
+기준: `data/reference/stops/*.json` **52노선** + 고속 META. **`npm run audit:reference-verified`** 로 stops↔nodeIds·역 이탈(≤200m)·스냅 품질 재검증.
 
-| routeId | lines.json | reference `verified` | 비고 |
-|---------|------------|----------------------|------|
-| conv-gyeongbu-main | ✓ | **true** | 41역·스냅 ≤200m 검수 완료 |
-| ktx-gyeongbu | ✓ | true | META 고속 |
-| conv-donghae-coast | ✓ | **true** | 31역 스냅·reference 검수 완료 |
-| planned-gangneung-jejin | ✓ | **true** | 2026 점선 강릉~제진·58점·0m |
-| planned-nambu-inland | ✓ | **true** | 7역 공식 순서·152점·0m |
+| 구분 | verified | 비고 |
+|------|----------|------|
+| `lines.json` 런칭 5노선 | **5/5** | 전역 오픈 문구 게이트 (`launch-gate.ts`) |
+| 전체 reference stops | **52/52** | 2026-12-06 게이트 일괄 통과 |
 
-**전역 오픈**: **5/5 verified** (2026-12-04) — `src/lib/launch-gate.ts` · UI 문구 게이트 해제.
+## 런칭 5노선 (lines.json)
 
-나머지 `conv-*`·planned-* reference는 기본 **false**. `generate-reference-stops`가 자동 `verified: true` 부여하지 않도록 유지.
+| routeId | reference `verified` | 비고 |
+|---------|----------------------|------|
+| conv-gyeongbu-main | true | 41역·≤200m·OSM 소역 8곳 |
+| ktx-gyeongbu | true | META 고속 |
+| conv-donghae-coast | true | 동해 31역 |
+| planned-gangneung-jejin | true | 2026 점선 강릉~제진 |
+| planned-nambu-inland | true | 내부 남부내륙 7역 |
+
+**전역 오픈**: lines.json **5/5 verified** — UI 문구 게이트 해제.
+
+## 자동 검수 게이트 (52노선 공통)
+
+1. `reference.stops[].stationId` === effective `nodeIds` (순서 포함)
+2. 각 역–스냅 경로 최대 이탈 **≤200m**
+3. 직선 의심·densify 대상 저스냅 제외
+
+OSM 역 slug가 있는 노선은 게이트 통과 후에도 notes에 **예매·시각표 수동 대조** 권장.
+
+`generate-reference-stops`가 META 외 **자동 verified: true** 부여하지 않도록 유지. 재생성 시 기존 `verified: true`는 파일에 남아 있으면 보존.

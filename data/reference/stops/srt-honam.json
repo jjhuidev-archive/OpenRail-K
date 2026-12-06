@@ -1,9 +1,9 @@
 {
   "routeId": "srt-honam",
   "verified": true,
-  "checkedAt": "2026-12-02",
+  "checkedAt": "2026-12-06",
   "source": "openrail-k high-speed.ts — SRT 호남·수서발 대표 정차",
-  "notes": "전주 등 경유 패턴은 열차별 상이.",
+  "notes": "전주 등 경유 패턴은 열차별 상이. 게이트 통과 2026-12-06: stops↔nodeIds, 최대 이탈 49m (≤200m), 스냅 품질 OK.",
   "stops": [
     {
       "order": 1,

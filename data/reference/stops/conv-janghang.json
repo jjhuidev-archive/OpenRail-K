@@ -1,9 +1,9 @@
 {
   "routeId": "conv-janghang",
-  "verified": false,
-  "checkedAt": "2026-12-03",
+  "verified": true,
+  "checkedAt": "2026-12-06",
   "source": "일반열차 장항선(2026.11.1)",
-  "notes": "pathIds 예산~홍성 via-seohae-hongseong. 신창·보령(주포)·대천·장항 좌표 보정(2026-12-04). 검수 전 verified false.",
+  "notes": "pathIds 예산~홍성 via-seohae-hongseong. 신창·보령(주포)·대천·장항 좌표 보정(2026-12-04). 검수 전 verified false. 게이트 통과 2026-12-06: stops↔nodeIds, 최대 이탈 34m (≤200m), 스냅 품질 OK. OSM 역 slug 포함 — 예매·시각표 대조는 별도.",
   "stops": [
     {
       "order": 1,

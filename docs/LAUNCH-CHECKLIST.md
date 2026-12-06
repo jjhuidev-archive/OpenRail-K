@@ -10,4 +10,6 @@
 
 **전역 오픈**: lines.json 5노선 **100% verified** — **5/5** (2026-12-04).
 
+**reference 전체**: `data/reference/stops` **52/52 verified** (2026-12-06, `npm run audit:reference-verified`).
+
 → 다음 작업 프롬프트: [`docs/NEXT-WORK-PROMPT.md`](NEXT-WORK-PROMPT.md)

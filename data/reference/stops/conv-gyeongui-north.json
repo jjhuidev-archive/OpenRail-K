@@ -1,9 +1,9 @@
 {
   "routeId": "conv-gyeongui-north",
-  "verified": false,
-  "checkedAt": "2026-12-02",
+  "verified": true,
+  "checkedAt": "2026-12-06",
   "source": "openrail-k conv-gyeongui-north 베이스 nodeIds (2026-12-02 자동 생성)",
-  "notes": "구정 slug → 운천 좌표(경의선 문산~임진강). 문산·임진강 좌표 보정(2026-12-04).",
+  "notes": "구정 slug → 운천 좌표(경의선 문산~임진강). 문산·임진강 좌표 보정(2026-12-04). 게이트 통과 2026-12-06: stops↔nodeIds, 최대 이탈 26m (≤200m), 스냅 품질 OK.",
   "stops": [
     {
       "order": 1,

@@ -1,9 +1,9 @@
 {
   "routeId": "ktx-honam",
   "verified": true,
-  "checkedAt": "2026-12-02",
+  "checkedAt": "2026-12-06",
   "source": "openrail-k high-speed.ts + 코레일 호남고속선 대표 정차(용산/광명·오송·대전·익산·광주송정·나주·목포)",
-  "notes": "KTX-청룡 등 최소정차 열차는 대전·광주 등만 정차할 수 있음.",
+  "notes": "KTX-청룡 등 최소정차 열차는 대전·광주 등만 정차할 수 있음. 게이트 통과 2026-12-06: stops↔nodeIds, 최대 이탈 32m (≤200m), 스냅 품질 OK.",
   "stops": [
     {
       "order": 1,

@@ -1,6 +1,6 @@
 # OpenRail-K 이후 작업 (에이전트용 프롬프트)
 
-> `docs/OPENRAIL-K-MASTER-PROMPT.md`와 함께 사용. 기준일: **2026.12.06** (세션 종료 시점).
+> `docs/OPENRAIL-K-MASTER-PROMPT.md`와 함께 사용. 기준일: **2026.12.07**.
 
 ---
 
@@ -11,9 +11,10 @@ OpenRail-K 런칭 마무리를 이어서 진행해줘. (2026-12-06 이후 작업
 
 현황:
 - lines.json 5노선 verified 5/5 · launch-gate 반영
-- `npm run validate:network` 통과 (stations ~419, routes 52)
-- P1 고이탈: **50m 초과 상위 ~50m대 이하** — 500m~100m 배치 **완료(12-06)**
-- **로컬 미커밋** — stations, snapped-paths 등. 커밋은 내가 요청할 때만.
+- **reference/stops 52/52 verified** (`npm run audit:reference-verified`)
+- `npm run validate:network` 통과 (stations ~420, routes 52)
+- P1 고이탈: **50m 초과 0건** — suwon OSM(12-07)
+- **로컬 미커밋** — verified·audit·stations 등. 커밋은 내가 요청할 때만.
 
 직전 세션(2026-12-06) 완료:
 - 500m대: 순천·동해(부산)·원시·만종·소사·보정·석수·동두천 + 9노선 재스냅
@@ -23,13 +24,14 @@ OpenRail-K 런칭 마무리를 이어서 진행해줘. (2026-12-06 이후 작업
 - 강릉·울산·익산·김천·일산·제천·온양 등 **~90m→50m 이하** 마무리
 
 report:gaps 상위 (다음 배치):
-- **전역 50m 초과 1건**: conv-gyeongwon-south · suwon ~55m (경부 좌표와 공유 트레이드오프)
-- honam 지선 OSM bbox
+- 직선 의심: conv-seohae-hongseong, planned-chuncheon-sokcho (corridor/fallback 정책 — 재작업 낮음)
+- ~~conv-honam-branch 우회~~ — 벌교 지형 축·스냅 spine 백드롭 반영 (12-07)
 
 우선순위:
-1) 고흥 지선 — OSM way 5개·~1.5km만(127.19°대); `lz4.overpass`·백드롭 반영됨. 역까지 선로 부족 → VWorld/수동 corridor
+1) 고흥(계획) 국가철도망 구간 — 실측/공사 geometry 확보 전까지 placeholder 유지
 2) ~~cursor/*-63b8~~ — 로컬 기준 **전부 main 머지됨**(12-06 확인), 원격 브랜치 삭제만 선택
-3) conv-honam-west verified·50m 잔여(suwon)
+3) ~~conv-honam-west~~ · suwon 81m(경부·수인, ≤200m)
+4) §7.2 `docs/OFFICIAL-LINE-MAPPING.md` CSV 대조 (장기)
 
 스냅 분할: `SNAP_PATH_IDS=…` · `SNAP_BBOX=south,west,north,east` (scripts/snap-routes-to-rails.ts)
 
@@ -66,9 +68,9 @@ data/reference/stops ↔ nodeIds · 필요 시 `src/data/generated/korail-statio
 | ~~planned-chuncheon-sokcho~~ | 춘천 좌표 반영 재스냅 (**fallback** — 공사 구간 선로 없음) |
 | ~~conv-gwangyang · guryegu~~ · ~~jungang 양원·구리·안동…~~ · ~~osong·hadong·masan·전주…~~ | 12-04 세션 |
 | ~~conv-honam-west~~ | 익산~고창 스냅·부안/고창 앵커 (12-06) |
-| **conv-honam-branch** | 고흥 — OSM 선로 단편(5 way), 역 복구 보류 |
+| ~~conv-honam-branch~~ | 순천~벌교~보성송정·centerline clip 백드롭 |
 | **경부 소역 OSM slug** | 장기 romanized `stationId` 검토 |
-| **108 conv-* 묶음** | MASTER §7.2 문서화 |
+| **공식 107선 매핑** | `docs/OFFICIAL-LINE-MAPPING.md` 초안 |
 
 ---
 
@@ -101,7 +103,19 @@ SNAP_PATH_IDS=id1,id2 SNAP_BBOX=34.55,127.14,34.78,127.58  # 단일 노선 분�
 
 ---
 
-## 6. 세션 메모 (2026-12-06)
+## 6. 세션 메모 (2026-12-07)
+
+- **reference verified 52/52**: `scripts/audit-reference-verified.ts` + 구미포항 `yeongcheon` 정합.
+- **suwon**: OSM 37.2662775°N — 경원남 50m 이탈 0건, 경부 ~81m.
+- **벌교·보성**: KRIC 좌표 station 추가/수정; `goheung`은 계획역 표기.
+- **고흥 선로**: `data/manual-rails/README.md`, `npm run merge:manual-rails`.
+- **conv-honam-branch**: `guryegu`→`beolgyo`, pathIds 4앵커, bbox 재스냅, spine→백드롭(+1 feature).
+- **백드롭**: centerline clip 238 segments + spine decimate; Overpass tile#0 여전히 실패.
+- **§7.2**: `docs/OFFICIAL-LINE-MAPPING.md` 초안.
+
+---
+
+## 6b. 세션 메모 (2026-12-06)
 
 - **순천**: 경도 127.543→127.504(OSM). 스냅 path는 순천(중앙) 인근이었으나 역 앵커 오기가 509m 이탈의 주원인.
 - **동두천**: 역사(127.056°)와 스냅 path(127.061°) 동쪽 어긋남 → 표시 path 투영 앵커.
