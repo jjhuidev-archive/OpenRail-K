@@ -1,0 +1,34 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "manualId": "snap-segment-spine-jungangfull-manjong-wonju",
+        "region": "spine-jungangfull-manjong-wonju",
+        "source": "conv-jungang-full manjong→wonju"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            127.943988,
+            37.311691
+          ],
+          [
+            127.93693233333333,
+            37.31326333333334
+          ],
+          [
+            127.92987666666667,
+            37.31483566666667
+          ],
+          [
+            127.922821,
+            37.316408
+          ]
+        ]
+      }
+    }
+  ]
+}

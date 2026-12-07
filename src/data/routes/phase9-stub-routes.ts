@@ -16,7 +16,7 @@ export const phase9StubRoutes = [
     [
       "cheongnyangni",
       "hoegi",
-      "osm-12518370670",
+      "deokjeong",
       "yangju",
       "dongducheon",
       "soyosan",

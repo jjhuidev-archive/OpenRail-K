@@ -12,4 +12,6 @@
 
 **reference 전체**: `data/reference/stops` **52/52 verified** (2026-12-06, `npm run audit:reference-verified`).
 
-→ 다음 작업 프롬프트: [`docs/NEXT-WORK-PROMPT.md`](NEXT-WORK-PROMPT.md)
+**지도 궤적 (내부)**: `npm run report:path-quality` — **`>8 km: 0/52`** (2026-12-07). 상세·잔여: [`docs/NEXT-WORK-PROMPT.md`](NEXT-WORK-PROMPT.md).
+
+→ 내일 세션: 위 **NEXT-WORK-PROMPT** 상단 블록 복사.

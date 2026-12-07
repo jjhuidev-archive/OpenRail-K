@@ -117,8 +117,15 @@ function main() {
     .map((s) => s.trim())
     .filter(Boolean);
 
+  const useFullRails = process.env.SNAP_USE_FULL_RAILS === "1";
+  const steinerStepKm = Number(process.env.SNAP_STEINER_STEP_KM ?? 2.5);
+  const snapRadii = (process.env.SNAP_SNAP_RADII ?? "6,12,22,40,70,100,150,200,250")
+    .split(",")
+    .map((s) => Number(s.trim()))
+    .filter((n) => Number.isFinite(n) && n > 0);
+
   let bbox: { west: number; south: number; east: number; north: number } | undefined;
-  if (only?.length) {
+  if (only?.length && !useFullRails) {
     const fixed = process.env.SNAP_BBOX?.split(",").map((s) => Number(s.trim()));
     if (fixed?.length === 4 && fixed.every(Number.isFinite)) {
       const [south, west, north, east] = fixed;
@@ -176,8 +183,8 @@ function main() {
     if (waypoints.length < 2) continue;
 
     let coords = pathAlongRails(graph, waypoints, {
-      snapRadii: [6, 12, 22, 40, 70, 100, 150],
-      steinerStepKm: 2.5,
+      snapRadii: snapRadii.length ? snapRadii : [6, 12, 22, 40, 70, 100, 150],
+      steinerStepKm: Number.isFinite(steinerStepKm) ? steinerStepKm : 2.5,
     });
     if (coords.length < 2) {
       if (only?.length) {

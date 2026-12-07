@@ -34,6 +34,7 @@ export const phase5Routes = [
       ["무궁화", "ITX"],
       [
         "iksan",
+        "jeongeup",
         "gimje",
         "via-gimje-buan-rail",
         "buan",

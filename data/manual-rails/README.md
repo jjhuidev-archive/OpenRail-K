@@ -24,3 +24,62 @@ SNAP_ROUTES=conv-honam-branch SNAP_BBOX=34.55,127.14,34.85,127.75 \
 ```
 
 고흥(계획) 실측 선로는 `honam-goheung-branch.geojson` 등으로 추가 후 `merge:manual-rails --replace-manual`.
+
+## 지도 직선 구간 보강 (VWorld clip)
+
+`npm run extract:centerline-bbox`로 bbox 잘라 `*.geojson` 추가 후 `npm run merge:manual-rails`. 12-07 예:
+
+| 파일 | 용도 |
+|------|------|
+| `naju-gwangju-clip` · `jeonju-guryegu-clip` | 광양선 전라 축 |
+| `honam-west-clip` | 익산~고창 |
+| `yeongdong-andong-clip` | 영동 내륙 |
+| `jungang-wonju-clip` | 경의중앙·중앙 원주~제천 |
+| `donghae-uljin-clip` | 동해(KTX) 해안 |
+
+병합 후 `snap:merge-if-better` / `snap:replace-suffix`로 해당 노선만 재스냅.
+
+호남 본선 스냅에서 구간 추출 (광양 전라 축 등):
+
+```bash
+npx tsx scripts/extract-snap-segment.mjs conv-honam gwangju jeonju spine-honam-gwangju-jeonju 3
+npm run merge:manual-rails
+npm run snap:replace-middle -- conv-gwangyang gwangju jeonju 'gwangju,naju,jeonju' '34.90,126.65,35.30,127.55'
+```
+
+**corridor spine** (`npm run build:corridor-rail`)는 `merge:manual-rails` 후 **전구간 재스냅** 시 지름길로 빨려들 수 있음 → **호남서 예시** (middle만):
+
+```bash
+WAYPOINTS=gimje,via-gimje-buan-rail,buan OUT_NAME=honam-gimje-buan-corridor npm run build:corridor-rail
+WAYPOINTS=buan,via-buan-gochang-rail,gochang OUT_NAME=honam-buan-gochang-corridor npm run build:corridor-rail
+npm run merge:manual-rails
+npm run snap:replace-middle -- conv-honam-west iksan gimje 'iksan,jeongeup,gimje' '35.85,126.85,36.05,127.05'
+npm run snap:replace-middle -- conv-honam-west gimje buan 'gimje,via-gimje-buan-rail,buan' '35.58,126.66,35.70,126.94'
+npm run snap:replace-middle -- conv-honam-west buan gochang 'buan,via-buan-gochang-rail,gochang' '35.40,126.68,35.68,126.82'
+```
+
+**영동(동대구~강릉)** 안동~흥해 직선:
+
+```bash
+WAYPOINTS=andong,pohang-yeongil,pohang-heunghae OUT_NAME=yeongdong-andong-pohang-corridor STEP_KM=0.25 npm run build:corridor-rail
+npm run extract:centerline-bbox   # BBOX=36.00,128.60,36.55,129.45 OUT_NAME=andong-pohang-centerline
+npm run merge:manual-rails
+npm run snap:replace-middle -- conv-yeongdong-full andong pohang-heunghae 'andong,pohang-yeongil,pohang-heunghae' '36.00,128.60,36.55,129.45'
+npm run snap:replace-suffix -- conv-yeongdong-full pohang 'pohang,pohang-heunghae,yeongdeok,imwon,uljin,gangneung' '35.95,129.00,37.80,129.50'
+```
+
+**경부 KTX 울산~부산** (역 앵커가 경로에서 5km+ 벗어나 `replace-middle` 불가 시):
+
+```bash
+WAYPOINTS=ulsan,gupo,busan OUT_NAME=ulsan-gupo-busan-corridor STEP_KM=0.2 npm run build:corridor-rail
+npm run merge:manual-rails
+npm run snap:splice-corridor -- ktx-gyeongbu ulsan ulsan-gupo-busan-corridor
+# (앵커~경로 끝 교체, join gap ≤2km 가드)
+```
+
+**동해 해안 spine** (`conv-donghae-coast`에서 추출 → `merge:manual-rails`):
+
+```bash
+npx tsx scripts/extract-snap-segment.mjs conv-donghae-coast uljin jeongdongjin spine-donghae-uljin-jeongdongjin 3
+npm run snap:splice-between -- conv-yeongdong-full uljin jeongdongjin spine-donghae-uljin-jeongdongjin
+```

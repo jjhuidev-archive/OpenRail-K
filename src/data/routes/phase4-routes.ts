@@ -7,6 +7,7 @@ export const phase4Routes = [
     "광양",
     ["gwangju", "guryegu", "goksung", "gwangyang"],
     ["무궁화"],
+    ["gwangju", "naju", "jeonju", "guryegu", "goksung", "gwangyang"],
   ),
   conventionalRoute(
     "conv-hadong",

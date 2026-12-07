@@ -216,6 +216,22 @@ function routeLeg(nodes, a, b, snapRadii, steinerStepKm, depth = 0) {
       depth + 1,
     );
     if (!leg || leg.length < 2) {
+      const midDist = haversineKm(mids[i], mids[i + 1]);
+      if (midDist > 5 && steinerStepKm > 0.5 && depth < 4) {
+        const finer = routeLeg(
+          nodes,
+          mids[i],
+          mids[i + 1],
+          snapRadii,
+          Math.max(0.4, steinerStepKm / 2),
+          depth + 1,
+        );
+        if (finer && finer.length >= 2) {
+          if (chain.length) finer.shift();
+          chain.push(...finer);
+          continue;
+        }
+      }
       chain.push(mids[i], mids[i + 1]);
       continue;
     }
