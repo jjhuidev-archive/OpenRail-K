@@ -1,9 +1,9 @@
 {
   "routeId": "conv-jungbu-naeryuk",
-  "verified": true,
-  "checkedAt": "2026-12-06",
-  "source": "openrail-k conv-jungbu-naeryuk 베이스 nodeIds (2026-12-02 자동 생성)",
-  "notes": "문경(중부내륙 종점) 좌표 2024 이전 이설 반영(2026-12-04). OSM slug 역은 추후 교체. 게이트 통과 2026-12-06: stops↔nodeIds, 최대 이탈 28m (≤200m), 스냅 품질 OK. OSM 역 slug 포함 — 예매·시각표 대조는 별도.",
+  "verified": false,
+  "checkedAt": "2026-12-08",
+  "source": "철도노선도(2026.1.1.).jpg",
+  "notes": "가남·증평 OSM slug→안정 id(korail 좌표). 문경=mun-gyul. 예매·시각표 미대조.",
   "stops": [
     {
       "order": 1,
@@ -13,17 +13,17 @@
     {
       "order": 2,
       "name": "가남",
-      "stationId": "osm-9008200149"
+      "stationId": "ganam"
     },
     {
       "order": 3,
       "name": "이천",
-      "stationId": "osm-5930638347"
+      "stationId": "icheon"
     },
     {
       "order": 4,
       "name": "증평",
-      "stationId": "osm-368636466"
+      "stationId": "jeungpyeong"
     },
     {
       "order": 5,

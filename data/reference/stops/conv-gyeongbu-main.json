@@ -1,9 +1,9 @@
 {
   "routeId": "conv-gyeongbu-main",
-  "verified": true,
-  "checkedAt": "2026-12-06",
+  "verified": false,
+  "checkedAt": "2026-12-08",
   "source": "코레일 일반열차 경부선 하행 41역(2026.11.1 시간표)",
-  "notes": "41역·스냅 ≤200m(2026-12-04). 소역 8곳 OSM slug 유지. 게이트 통과 2026-12-06: stops↔nodeIds, 최대 이탈 47m (≤200m), 스냅 품질 OK. OSM 역 slug 포함 — 예매·시각표 대조는 별도.",
+  "notes": "2026-12-08 소역 OSM slug 8곳→안정 id. 궤적 병목 밀양~삼랑진(~4.7km, VWorld clip·spine 시도). 정본 전수 대조·예매 미대조.",
   "stops": [
     {
       "order": 1,
@@ -83,7 +83,7 @@
     {
       "order": 16,
       "name": "이원",
-      "stationId": "osm-368637509"
+      "stationId": "iwon"
     },
     {
       "order": 17,
@@ -93,12 +93,12 @@
     {
       "order": 18,
       "name": "심천",
-      "stationId": "osm-4497184211"
+      "stationId": "simcheon"
     },
     {
       "order": 19,
       "name": "각계",
-      "stationId": "osm-9129173192"
+      "stationId": "gakgye"
     },
     {
       "order": 20,
@@ -133,12 +133,12 @@
     {
       "order": 26,
       "name": "왜관",
-      "stationId": "osm-368636625"
+      "stationId": "waegwan"
     },
     {
       "order": 27,
       "name": "신동",
-      "stationId": "osm-368637308"
+      "stationId": "sindong-gyeongbu"
     },
     {
       "order": 28,
@@ -158,17 +158,17 @@
     {
       "order": 31,
       "name": "남성현",
-      "stationId": "osm-4550135662"
+      "stationId": "namseonghyeon"
     },
     {
       "order": 32,
       "name": "청도",
-      "stationId": "osm-10694582694"
+      "stationId": "cheongdo-gyeongbu"
     },
     {
       "order": 33,
       "name": "상동",
-      "stationId": "osm-10694582728"
+      "stationId": "sangdong-gyeongbu"
     },
     {
       "order": 34,

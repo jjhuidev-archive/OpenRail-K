@@ -10,8 +10,8 @@
 
 **전역 오픈**: lines.json 5노선 **100% verified** — **5/5** (2026-12-04).
 
-**reference 전체**: `data/reference/stops` **52/52 verified** (2026-12-06, `npm run audit:reference-verified`).
+**reference 파일**: `data/reference/stops` **52/52**에 `verified` 표시 (2026-12-06, `npm run audit:reference-verified`). 이 표시는 stops↔nodeIds·이탈 ≤200m이다. 공식 노선도 역 전수와는 별개다.
 
-**지도 궤적 (내부)**: `npm run report:path-quality` — **`>8 km: 0/52`** (2026-12-07). 상세·잔여: [`docs/NEXT-WORK-PROMPT.md`](NEXT-WORK-PROMPT.md).
+**지도 궤적 (내부)**: `npm run report:path-quality` — **`>8 km: 0/52`** (2026-12-07). 역 목록과 궤적 잔여: [`docs/NEXT-WORK-PROMPT.md`](NEXT-WORK-PROMPT.md).
 
-→ 내일 세션: 위 **NEXT-WORK-PROMPT** 상단 블록 복사.
+→ 다음 세션: **NEXT-WORK-PROMPT** 상단 블록을 복사한다. 역 순서를 맞춘 뒤에 그 노선만 스냅한다.

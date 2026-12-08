@@ -1,14 +1,14 @@
 {
   "routeId": "conv-gwacheon",
-  "verified": true,
-  "checkedAt": "2026-12-06",
-  "source": "openrail-k conv-gwacheon 베이스 nodeIds (2026-12-02 자동 생성)",
-  "notes": "nodeIds에 OSM 역 slug 포함 — 예매 정차 확정 전. 수동 교체 필요. 게이트 통과 2026-12-06: stops↔nodeIds, 최대 이탈 47m (≤200m), 스냅 품질 OK. OSM 역 slug 포함 — 예매·시각표 대조는 별도.",
+  "verified": false,
+  "checkedAt": "2026-12-08",
+  "source": "철도노선도(2026.1.1.).jpg",
+  "notes": "금정 OSM slug→geumjeong. 예매·시각표 미대조.",
   "stops": [
     {
       "order": 1,
       "name": "금정",
-      "stationId": "osm-5896399335"
+      "stationId": "geumjeong"
     },
     {
       "order": 2,

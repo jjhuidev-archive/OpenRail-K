@@ -1,39 +1,20 @@
 {
   "routeId": "conv-jeolla",
-  "verified": true,
-  "checkedAt": "2026-12-06",
-  "source": "openrail-k conv-jeolla 베이스 nodeIds (2026-12-02 자동 생성)",
-  "notes": "예매·시각표 미대조. densify 끈 노선 또는 앵커≥18만 verified. 게이트 통과 2026-12-06: stops↔nodeIds, 최대 이탈 31m (≤200m), 스냅 품질 OK.",
+  "verified": false,
+  "checkedAt": "2026-12-08",
+  "source": "철도노선도(2026.1.1.).jpg",
+  "notes": "전주~순천(중앙) 구간 임실·남원·곡성·구례구 보강. 정본 전구간 대조 전.",
   "stops": [
-    {
-      "order": 1,
-      "name": "용산",
-      "stationId": "yongsan"
-    },
-    {
-      "order": 2,
-      "name": "익산",
-      "stationId": "iksan"
-    },
-    {
-      "order": 3,
-      "name": "전주",
-      "stationId": "jeonju"
-    },
-    {
-      "order": 4,
-      "name": "순천(중앙)",
-      "stationId": "suncheon-jungang"
-    },
-    {
-      "order": 5,
-      "name": "순천",
-      "stationId": "suncheon"
-    },
-    {
-      "order": 6,
-      "name": "여수EXPO",
-      "stationId": "yeosu"
-    }
+    { "order": 1, "name": "용산", "stationId": "yongsan" },
+    { "order": 2, "name": "익산", "stationId": "iksan" },
+    { "order": 3, "name": "전주", "stationId": "jeonju" },
+    { "order": 4, "name": "임실", "stationId": "imsil" },
+    { "order": 5, "name": "오수", "stationId": "osu-jeonnam" },
+    { "order": 6, "name": "남원", "stationId": "namwon" },
+    { "order": 7, "name": "곡성", "stationId": "goksung" },
+    { "order": 8, "name": "구례구", "stationId": "guryegu" },
+    { "order": 9, "name": "순천(중앙)", "stationId": "suncheon-jungang" },
+    { "order": 10, "name": "순천", "stationId": "suncheon" },
+    { "order": 11, "name": "여수EXPO", "stationId": "yeosu" }
   ]
 }

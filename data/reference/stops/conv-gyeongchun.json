@@ -1,24 +1,27 @@
 {
   "routeId": "conv-gyeongchun",
-  "verified": true,
-  "checkedAt": "2026-12-06",
-  "source": "openrail-k conv-gyeongchun 베이스 nodeIds (2026-12-02 자동 생성)",
-  "notes": "예매·시각표 미대조. densify 끈 노선 또는 앵커≥18만 verified. 게이트 통과 2026-12-06: stops↔nodeIds, 최대 이탈 38m (≤200m), 스냅 품질 OK.",
+  "verified": false,
+  "checkedAt": "2026-12-08",
+  "source": "철도노선도(2026.1.1.).jpg",
+  "notes": "2026-12-08 정본 경춘선(망우~춘천). 망우·상봉·신내는 좌표 부재로 선두 3역 보류(갈매부터). 예매·시각표 미대조.",
   "stops": [
-    {
-      "order": 1,
-      "name": "청량리",
-      "stationId": "cheongnyangni"
-    },
-    {
-      "order": 2,
-      "name": "가평",
-      "stationId": "gapyeong"
-    },
-    {
-      "order": 3,
-      "name": "춘천",
-      "stationId": "chuncheon"
-    }
+    { "order": 1, "name": "갈매", "stationId": "galmae" },
+    { "order": 2, "name": "별내", "stationId": "byeollae" },
+    { "order": 3, "name": "퇴계원", "stationId": "toegyewon" },
+    { "order": 4, "name": "사릉", "stationId": "sareung" },
+    { "order": 5, "name": "금곡", "stationId": "geumgok" },
+    { "order": 6, "name": "평내호평", "stationId": "pyeongnae-hopyeong" },
+    { "order": 7, "name": "천마산", "stationId": "cheonmasan" },
+    { "order": 8, "name": "마석", "stationId": "maseok" },
+    { "order": 9, "name": "대성리", "stationId": "daeseongri" },
+    { "order": 10, "name": "청평", "stationId": "cheongpyeong" },
+    { "order": 11, "name": "상천", "stationId": "sangcheon" },
+    { "order": 12, "name": "가평", "stationId": "gapyeong" },
+    { "order": 13, "name": "굴봉산", "stationId": "gulbongsan" },
+    { "order": 14, "name": "백양리", "stationId": "baengyangri" },
+    { "order": 15, "name": "강촌", "stationId": "gangchon" },
+    { "order": 16, "name": "김유정", "stationId": "gimyujeong" },
+    { "order": 17, "name": "남춘천", "stationId": "namchuncheon" },
+    { "order": 18, "name": "춘천", "stationId": "chuncheon" }
   ]
 }

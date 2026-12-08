@@ -1,29 +1,15 @@
 {
   "routeId": "conv-gyeonggang-wonju",
-  "verified": true,
-  "checkedAt": "2026-12-06",
-  "source": "openrail-k conv-gyeonggang-wonju 베이스 nodeIds (2026-12-02 자동 생성)",
-  "notes": "nodeIds에 OSM 역 slug 포함 — 예매 정차 확정 전. 수동 교체 필요. 게이트 통과 2026-12-06: stops↔nodeIds, 최대 이탈 24m (≤200m), 스냅 품질 OK. OSM 역 slug 포함 — 예매·시각표 대조는 별도.",
+  "verified": false,
+  "checkedAt": "2026-12-08",
+  "source": "철도노선도(2026.1.1.).jpg",
+  "notes": "2026-12-08 강릉선(원주~강릉) 횡성·평창 추가, OSM slug 제거. 예매·시각표 미대조.",
   "stops": [
-    {
-      "order": 1,
-      "name": "원주",
-      "stationId": "wonju"
-    },
-    {
-      "order": 2,
-      "name": "둔내",
-      "stationId": "osm-4880228662"
-    },
-    {
-      "order": 3,
-      "name": "진부(오대산)",
-      "stationId": "osm-10591459522"
-    },
-    {
-      "order": 4,
-      "name": "강릉",
-      "stationId": "gangneung"
-    }
+    { "order": 1, "name": "원주", "stationId": "wonju" },
+    { "order": 2, "name": "횡성", "stationId": "hoengseong" },
+    { "order": 3, "name": "둔내", "stationId": "dunnae" },
+    { "order": 4, "name": "평창", "stationId": "pyeongchang" },
+    { "order": 5, "name": "진부(오대산)", "stationId": "jinbu-odaesan" },
+    { "order": 6, "name": "강릉", "stationId": "gangneung" }
   ]
 }

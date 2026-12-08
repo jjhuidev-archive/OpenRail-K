@@ -4,6 +4,18 @@ import { st } from "./helpers";
 export const phase7BranchStations = [
   /** 경의선 문산~임진강(운천) — 구정 slug는 역사 명칭 혼선 방지용 유지 */
   st("gujeong", "운천", 37.879685, 126.770181, "stop"),
+  /** 경의선(서울~문산) — 좌표: korail-stations.json */
+  st("paju", "파주", 37.8150577, 126.7924283, "stop"),
+  st("wollong", "월롱", 37.796251, 126.7925749, "stop"),
+  st("geumchon", "금촌", 37.7662332, 126.7745788, "stop"),
+  st("geumneung", "금릉", 37.7518897, 126.7650266, "stop"),
+  st("unjeong", "운정", 37.725329, 126.7670452, "stop"),
+  st("yadang", "야당", 37.7129672, 126.7615226, "stop"),
+  st("tanhyeon", "탄현", 37.6941052, 126.7610261, "stop"),
+  st("pungsan", "풍산", 37.6723483, 126.7862433, "stop"),
+  st("baengma", "백마", 37.6583299, 126.794475, "stop"),
+  st("goksan", "곡산", 37.645746, 126.8018102, "stop"),
+  st("neunggok", "능곡", 37.6189396, 126.8205157, "stop"),
   st("woljeong", "월정", 37.545545, 127.330327, "stop"),
   st("seowonju", "서원주", 37.3375, 127.918889, "stop"),
   st("manjong", "만종", 37.311691, 127.943988, "stop"),

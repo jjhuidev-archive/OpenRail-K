@@ -38,4 +38,13 @@ export const phase1GyeongbuStations = [
   st("hwamyeong", "화명", 35.180211, 128.988117, "major"),
   st("gupo", "구포", 35.152322, 128.998472, "major"),
   st("sasang", "사상", 35.163056, 128.980278, "major"),
+  /** 경부 소역 — 좌표: korail-stations.json */
+  st("iwon", "이원", 36.243989, 127.6186518, "stop"),
+  st("simcheon", "심천", 36.2368257, 127.7207879, "stop"),
+  st("gakgye", "각계", 36.2081587, 127.7254469, "stop"),
+  st("waegwan", "왜관", 35.9920486, 128.4004803, "stop"),
+  st("sindong-gyeongbu", "신동", 35.9554422, 128.4861116, "stop"),
+  st("namseonghyeon", "남성현", 35.7048337, 128.7162166, "stop"),
+  st("cheongdo-gyeongbu", "청도", 35.6398546, 128.7461654, "stop"),
+  st("sangdong-gyeongbu", "상동", 35.5557169, 128.7604039, "stop"),
 ];

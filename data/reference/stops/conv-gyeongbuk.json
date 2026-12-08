@@ -1,9 +1,9 @@
 {
   "routeId": "conv-gyeongbuk",
-  "verified": true,
-  "checkedAt": "2026-12-06",
-  "source": "일반열차 중앙선 역 표시 순서(2026.11.1) — 영주~안동 구간",
-  "notes": "기존 김천·약목·봉화 혼입(경부·영동 분기) 제거. 2026 지도 ‘경북선’ 묶음은 이 구간만. 검수 전 verified false. 게이트 통과 2026-12-06: stops↔nodeIds, 최대 이탈 32m (≤200m), 스냅 품질 OK.",
+  "verified": false,
+  "checkedAt": "2026-12-08",
+  "source": "철도노선도(2026.1.1.).jpg",
+  "notes": "영주~안동 2역. via middle·궤적 4.33km(2026-12-08). 정본 중앙 지선 대조 전.",
   "stops": [
     {
       "order": 1,

@@ -34,6 +34,7 @@
     "snap:replace-middle": "tsx scripts/snap-replace-middle.mjs",
     "snap:splice-corridor": "tsx scripts/snap-splice-corridor.mjs",
     "snap:splice-between": "tsx scripts/snap-splice-between.mjs",
+    "snap:project-station": "tsx scripts/snap-project-station-on-path.mjs",
     "extract:snap-segment": "tsx scripts/extract-snap-segment.mjs",
     "build:corridor-rail": "tsx scripts/build-corridor-manual-rail.mjs",
     "generate:reference-stops": "tsx scripts/generate-reference-stops.ts",

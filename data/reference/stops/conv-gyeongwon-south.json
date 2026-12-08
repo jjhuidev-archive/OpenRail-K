@@ -1,29 +1,15 @@
 {
   "routeId": "conv-gyeongwon-south",
-  "verified": true,
-  "checkedAt": "2026-12-06",
-  "source": "openrail-k conv-gyeongwon-south 베이스 nodeIds (2026-12-02 자동 생성)",
-  "notes": "예매·시각표 미대조. densify 끈 노선 또는 앵커≥18만 verified. 게이트 통과 2026-12-06: stops↔nodeIds, 최대 이탈 55m (≤200m), 스냅 품질 OK.",
+  "verified": false,
+  "checkedAt": "2026-12-08",
+  "source": "철도노선도(2026.1.1.).jpg",
+  "notes": "경원선(용산) 용산~평택지제. 영등포·화서·성환(path). 천안~지제 corridor splice. max~3km(수원~천안 직선). 예매·시각표 미대조.",
   "stops": [
-    {
-      "order": 1,
-      "name": "용산",
-      "stationId": "yongsan"
-    },
-    {
-      "order": 2,
-      "name": "수원",
-      "stationId": "suwon"
-    },
-    {
-      "order": 3,
-      "name": "천안",
-      "stationId": "cheonan"
-    },
-    {
-      "order": 4,
-      "name": "평택지제",
-      "stationId": "pyeongtaek-jije"
-    }
+    { "order": 1, "name": "용산", "stationId": "yongsan" },
+    { "order": 2, "name": "영등포", "stationId": "yeongdeungpo" },
+    { "order": 3, "name": "화서", "stationId": "hwaseo" },
+    { "order": 4, "name": "수원", "stationId": "suwon" },
+    { "order": 5, "name": "천안", "stationId": "cheonan" },
+    { "order": 6, "name": "평택지제", "stationId": "pyeongtaek-jije" }
   ]
 }

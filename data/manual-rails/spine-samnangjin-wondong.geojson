@@ -1,0 +1,46 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "manualId": "snap-segment-spine-samnangjin-wondong",
+        "region": "spine-samnangjin-wondong",
+        "source": "conv-gyeongbu-main samnangjin→wondong"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            128.8838319,
+            35.2264391
+          ],
+          [
+            128.87500000561346,
+            35.226131783244455
+          ],
+          [
+            128.8742809844495,
+            35.22762005815076
+          ],
+          [
+            128.87390231263737,
+            35.228700200566344
+          ],
+          [
+            128.8728726,
+            35.2304211
+          ],
+          [
+            128.8723105,
+            35.2319762
+          ],
+          [
+            128.8717432,
+            35.2341082
+          ]
+        ]
+      }
+    }
+  ]
+}
