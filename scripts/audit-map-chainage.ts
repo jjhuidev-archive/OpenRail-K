@@ -1,5 +1,5 @@
 /**
- * map-chainage-km ↔ reference/stops stationId 정합
+ * map-chainage-km ↔ reference/stops stationId 정합 + 단조 증가
  * npm run audit:map-chainage
  */
 import { readFileSync, readdirSync } from "node:fs";
@@ -40,6 +40,33 @@ for (const [routeId, chain] of Object.entries(doc.routes)) {
   if (chain.originStationId && !refIds.has(chain.originStationId)) {
     console.error(`originStationId not in stops: ${routeId}`);
     exitCode = 1;
+  }
+
+  const originKm = chain.originStationId
+    ? chain.byStationId[chain.originStationId]
+    : undefined;
+  if (
+    chain.originStationId &&
+    originKm !== undefined &&
+    originKm !== 0 &&
+    originKm !== Math.min(...Object.values(chain.byStationId))
+  ) {
+    console.warn(
+      `warn: origin ${chain.originStationId} km=${originKm} (expected 0 or min) @ ${routeId}`,
+    );
+  }
+
+  let prev: number | null = null;
+  for (const stop of ref.stops) {
+    const km = chain.byStationId[stop.stationId];
+    if (km == null) continue;
+    if (prev != null && km < prev - 0.05) {
+      console.error(
+        `non-monotonic km along stops: ${routeId} · ${stop.stationId} ${km} < ${prev}`,
+      );
+      exitCode = 1;
+    }
+    prev = km;
   }
 }
 
