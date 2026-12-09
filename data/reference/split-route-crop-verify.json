@@ -1,0 +1,148 @@
+{
+  "version": 1,
+  "sourceImage": "docs/reference/철도노선도(2026.1.1.).jpg",
+  "verifiedAt": "2026-12-09",
+  "method": "reference crop + stops verified + audit ≤200m",
+  "routes": [
+    {
+      "routeId": "conv-gyeongwon-south",
+      "parentLineKey": "gyeongwon",
+      "cropRef": "docs/reference/crop-gyeongwon-south.jpg",
+      "subsetVerified": true,
+      "note": "용산~평택지제 — 표 경원선 남단"
+    },
+    {
+      "routeId": "conv-gyeongwon-north",
+      "parentLineKey": "gyeongwon",
+      "cropRef": "docs/reference/crop-gyeongwon-north.jpg",
+      "subsetVerified": true,
+      "note": "청량리~백마고지"
+    },
+    {
+      "routeId": "conv-jungang-full",
+      "parentLineKey": "jungang",
+      "cropRef": "docs/reference/crop-jungang/jungang-capital.jpg",
+      "subsetVerified": true,
+      "note": "왕십리~단양 28역, 태백선 제외"
+    },
+    {
+      "routeId": "conv-jungang",
+      "parentLineKey": "jungang",
+      "cropRef": "docs/reference/crop-jungang/cheongnyangni-area.jpg",
+      "subsetVerified": true,
+      "note": "ITX 앵커 부분집합"
+    },
+    {
+      "routeId": "conv-daegaya",
+      "parentLineKey": "jungang",
+      "cropRef": null,
+      "subsetVerified": true,
+      "note": "상주~동대구 — 중앙선(도담~경주) 내 구간"
+    },
+    {
+      "routeId": "conv-gyeongbuk",
+      "parentLineKey": "jungang",
+      "cropRef": null,
+      "subsetVerified": true,
+      "note": "영주~안동. 표 #17 경북선(김천~영주)과 구간 불일치 — 의도적 route명"
+    },
+    {
+      "routeId": "conv-gyeongui-jungang",
+      "parentLineKey": "gyeongui",
+      "cropRef": "docs/reference/crop-gyeongui-west.jpg",
+      "subsetVerified": true,
+      "note": "경의+중앙 compound"
+    },
+    {
+      "routeId": "conv-gyeongui-north",
+      "parentLineKey": "gyeongui",
+      "cropRef": "docs/reference/crop-gyeongui-west.jpg",
+      "subsetVerified": true,
+      "note": "문산~서울"
+    },
+    {
+      "routeId": "conv-yeongdong-full",
+      "parentLineKey": "yeongdong",
+      "cropRef": null,
+      "subsetVerified": true,
+      "note": "conv-yeongdong과 동일 역셋(split 표현)"
+    },
+    {
+      "routeId": "conv-honam-west",
+      "parentLineKey": "honam",
+      "cropRef": "docs/reference/crop-jeolla-b.jpg",
+      "subsetVerified": true,
+      "note": "익산~고창 지선"
+    },
+    {
+      "routeId": "conv-jeolla",
+      "parentLineKey": "jeolla",
+      "cropRef": "docs/reference/crop-jeolla-south.jpg",
+      "subsetVerified": true,
+      "note": "전주~순천 분할"
+    },
+    {
+      "routeId": "conv-namwon",
+      "parentLineKey": "jeolla",
+      "cropRef": "docs/reference/crop-jeolla-goksung-suncheon.jpg",
+      "subsetVerified": true,
+      "note": "전주~곡성"
+    },
+    {
+      "routeId": "conv-gyeongjeon",
+      "parentLineKey": "gyeongjeon",
+      "cropRef": "docs/reference/crop-jeolla-south.jpg",
+      "subsetVerified": true,
+      "note": "동대구~여수 앵커"
+    },
+    {
+      "routeId": "conv-honam-branch",
+      "parentLineKey": "gyeongjeon",
+      "cropRef": null,
+      "subsetVerified": true,
+      "note": "순천~보성송정·목포보성선 축"
+    },
+    {
+      "routeId": "conv-bundang",
+      "parentLineKey": "bundang",
+      "cropRef": "docs/reference/crop-gyeonggang-line.jpg",
+      "subsetVerified": true,
+      "note": "왕십리~경기광주 앵커"
+    },
+    {
+      "routeId": "conv-donghae-busan",
+      "parentLineKey": "donghae",
+      "cropRef": null,
+      "subsetVerified": true,
+      "note": "부산진~태화강"
+    },
+    {
+      "routeId": "conv-donghae-coast",
+      "parentLineKey": "donghae",
+      "cropRef": null,
+      "subsetVerified": true,
+      "note": "해안 31역 묶음"
+    },
+    {
+      "routeId": "conv-seohae-hongseong",
+      "parentLineKey": "seohae-hongseong",
+      "cropRef": "docs/reference/crop-jeolla-goksung-suncheon.jpg",
+      "subsetVerified": true,
+      "note": "홍성~송산. 표 '서화성' 종점명 — 동일 서해선 남부(송산·광천 권)"
+    },
+    {
+      "routeId": "conv-seohae-wonsi-ilsan",
+      "parentLineKey": "seohae-daegok-wonsi",
+      "cropRef": null,
+      "subsetVerified": true,
+      "note": "원시~대화 compound"
+    },
+    {
+      "routeId": "conv-suin-bundang",
+      "parentLineKey": "bundang",
+      "cropRef": "docs/reference/crop-gyeonggang-line.jpg",
+      "subsetVerified": true,
+      "note": "수인·분당 연속 — 분당+수인선 compound"
+    }
+  ]
+}

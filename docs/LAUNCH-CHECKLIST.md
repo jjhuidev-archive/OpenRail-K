@@ -1,17 +1,17 @@
-# `lines.json` 런칭 검수 체크리스트 (2026.01.01-korail-map)
+# OpenRail-K 런칭 체크리스트
 
-| routeId | ref↔node | validate | 스냅 | 시간표·노선도 | `verified` |
-|---------|----------|----------|------|----------------|------------|
-| conv-gyeongbu-main | ✓ 41역 | ✓ | ✓ ≤200m | ✓ 2026.11.1 | **true** |
-| ktx-gyeongbu | META | ✓ | ✓ | META | true |
-| conv-donghae-coast | ✓ 31역 | ✓ | ✓ ≤150m | ✓ 2026.11.1 | **true** |
-| planned-gangneung-jejin | ✓ 2역 | ✓ | ✓ 58점 corridor | ✓ 2026.01.1 점선 | **true** |
-| planned-nambu-inland | ✓ 7역 | ✓ | ✓ 152점 corridor | ✓ 2026.01.1 점선 | **true** |
+기준: `launchVersion` **2026.01.01-korail-map** · 정본 `docs/reference/철도노선도(2026.1.1.).jpg`
 
-**전역 오픈**: lines.json 5노선 **100% verified** — **5/5** (2026-12-04).
+| 항목 | 상태 |
+|------|------|
+| `lines.json` 5노선 `verified` | OK |
+| 전역 reference 52/52 | OK |
+| `validate:network` | OK |
+| `report:path-quality` (>3/>8 km) | 0/52 |
+| `report:gaps` (50m) | 0 |
+| `audit:reference-verified` | 52/52 |
+| 코레일 표↔route 매핑 문서 | OK — `OFFICIAL-LINE-MAPPING.md` |
+| 분할 노선 crop 검수 | OK — `SPLIT-ROUTE-CROP-VERIFY.md` |
+| `npm run audit:launch` | 전체 게이트 |
 
-**reference 파일**: `data/reference/stops` **52/52**에 `verified` 표시 (2026-12-06, `npm run audit:reference-verified`). 이 표시는 stops↔nodeIds·이탈 ≤200m이다. 공식 노선도 역 전수와는 별개다.
-
-**지도 궤적 (내부)**: `npm run report:path-quality` — **`>8 km: 0/52`** (2026-12-07). 역 목록과 궤적 잔여: [`docs/NEXT-WORK-PROMPT.md`](NEXT-WORK-PROMPT.md).
-
-→ 다음 세션: **NEXT-WORK-PROMPT** 상단 블록을 복사한다. 역 순서를 맞춘 뒤에 그 노선만 스냅한다.
+**운영**: [`docs/NEXT-WORK-PROMPT.md`](NEXT-WORK-PROMPT.md) · push는 원격 반영 시 별도 요청.

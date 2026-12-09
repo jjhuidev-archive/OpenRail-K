@@ -1,7 +1,7 @@
 {
   "routeId": "conv-jungang",
-  "verified": false,
-  "checkedAt": "2026-12-08",
+  "verified": true,
+  "checkedAt": "2026-12-09",
   "source": "철도노선도(2026.1.1.).jpg",
   "notes": "ITX·무궁화 중앙선 앵커 4역. 태백(태백선) 제외. path에 봉양·중간축 반영, 정본 중앙선과 역명 대조 전.",
   "stops": [

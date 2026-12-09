@@ -1,8 +1,8 @@
 {
   "routeId": "planned-nambu-inland",
   "verified": true,
-  "checkedAt": "2026-12-06",
-  "source": "코레일 2026.01.01 노선도 점선(남부내륙철도) + 국토교통부 기본계획 고시(김천~성주~합천~진주~고성~통영~거제)",
+  "checkedAt": "2026-12-09",
+  "source": "철도노선도(2026.1.1.).jpg",
   "notes": "7역 순서·역명 공식도 일치. corridor 정차 0m·스냅 152점(2026-12-04). 게이트 통과 2026-12-06: stops↔nodeIds, 최대 이탈 8m (≤200m), 스냅 품질 OK.",
   "stops": [
     {

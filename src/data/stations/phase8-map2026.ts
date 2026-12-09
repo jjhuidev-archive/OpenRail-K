@@ -43,6 +43,7 @@ export const phase8Map2026Stations = [
   st("jichuk", "지축", 37.648056, 126.769444, "stop"),
   st("songsan", "송산", 36.715853, 126.735174, "stop"),
   st("buphal", "부발", 37.258625, 127.484139, "stop"),
+  st("sejong-daewangneung", "세종대왕릉", 37.293653, 127.570796, "stop"),
   // 경강선 (판교~여주) — 좌표: korail-stations.json
   st("pangyo", "판교", 37.3946974, 127.1115671, "major"),
   st("samdong", "삼동", 37.4086552, 127.2033897, "stop"),
@@ -51,7 +52,10 @@ export const phase8Map2026Stations = [
   st("sindundoyechon", "신둔도예촌", 37.3155483, 127.405293, "stop"),
   st("icheon", "이천", 37.2642411, 127.4422242, "stop"),
   st("yeoju", "여주", 37.2828814, 127.6286055, "major"),
-  // 경춘선 (망우~춘천) — 좌표: korail-stations.json
+  // 경춘선 (망우~춘천) — 망우·상봉·신내: OSM Korail station node (2026-12-09)
+  st("mangwoo", "망우", 37.5997163, 127.0920092, "stop"),
+  st("sangbong", "상봉", 37.5970314, 127.0856555, "stop"),
+  st("sinnae", "신내", 37.6126476, 127.1032423, "stop"),
   st("galmae", "갈매", 37.6339464, 127.1147293, "stop"),
   st("byeollae", "별내", 37.6419912, 127.1268425, "stop"),
   st("toegyewon", "퇴계원", 37.6482557, 127.1435322, "stop"),

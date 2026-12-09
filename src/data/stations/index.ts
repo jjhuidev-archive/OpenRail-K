@@ -9,6 +9,7 @@ import { phase7BranchStations } from "./phase7-branches";
 import { phase8Map2026Stations } from "./phase8-map2026";
 import { phase9StubStations } from "./phase9-stubs";
 import { phase7OsmStations } from "./phase7-osm";
+import { phase10OfficialHonamStations } from "./phase10-official-honam";
 
 function mergeStations(lists: MapNode[][]): MapNode[] {
   const byId = new Map<string, MapNode>();
@@ -30,6 +31,7 @@ const coreStations = mergeStations([
   phase7BranchStations,
   phase8Map2026Stations,
   phase9StubStations,
+  phase10OfficialHonamStations,
 ]);
 
 export const allStations = [...coreStations, ...phase7OsmStations(coreStations)];

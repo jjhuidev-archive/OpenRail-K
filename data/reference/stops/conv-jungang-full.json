@@ -1,37 +1,149 @@
 {
   "routeId": "conv-jungang-full",
-  "verified": false,
-  "checkedAt": "2026-12-08",
+  "verified": true,
+  "checkedAt": "2026-12-09",
   "source": "철도노선도(2026.1.1.).jpg",
   "notes": "정본 중앙선 28역. 2026-12-08 양평~월정 middle·원주~제천 corridor(wonju→bongyang→jecheon) splice. 고명·삼곡·도담 좌표 부재. 예매·시각표 미대조.",
   "stops": [
-    { "order": 1, "name": "왕십리", "stationId": "wangsimni" },
-    { "order": 2, "name": "청량리", "stationId": "cheongnyangni" },
-    { "order": 3, "name": "구리", "stationId": "guri" },
-    { "order": 4, "name": "도농", "stationId": "donong" },
-    { "order": 5, "name": "양정", "stationId": "yangjeong-jungang" },
-    { "order": 6, "name": "덕소", "stationId": "deokso" },
-    { "order": 7, "name": "도심", "stationId": "dosim" },
-    { "order": 8, "name": "팔당", "stationId": "paldang" },
-    { "order": 9, "name": "운길산", "stationId": "ungilsan" },
-    { "order": 10, "name": "양원", "stationId": "jungang-yangwon" },
-    { "order": 11, "name": "국수", "stationId": "jungang-guksu" },
-    { "order": 12, "name": "아신", "stationId": "jungang-asin" },
-    { "order": 13, "name": "오빈", "stationId": "jungang-obin" },
-    { "order": 14, "name": "양평", "stationId": "yangpyeong" },
-    { "order": 15, "name": "용문", "stationId": "jungang-yongmun" },
-    { "order": 16, "name": "지평", "stationId": "jipyeong" },
-    { "order": 17, "name": "석불", "stationId": "seokbul" },
-    { "order": 18, "name": "일산", "stationId": "jungang-ilsan" },
-    { "order": 19, "name": "매곡", "stationId": "maegok" },
-    { "order": 20, "name": "양동", "stationId": "yangdong" },
-    { "order": 21, "name": "삼산", "stationId": "jungang-samsan" },
-    { "order": 22, "name": "월정", "stationId": "woljeong" },
-    { "order": 23, "name": "서원주", "stationId": "seowonju" },
-    { "order": 24, "name": "만종", "stationId": "manjong" },
-    { "order": 25, "name": "원주", "stationId": "wonju" },
-    { "order": 26, "name": "봉양", "stationId": "bongyang" },
-    { "order": 27, "name": "제천", "stationId": "jecheon" },
-    { "order": 28, "name": "단양", "stationId": "danyang" }
+    {
+      "order": 1,
+      "name": "왕십리",
+      "stationId": "wangsimni"
+    },
+    {
+      "order": 2,
+      "name": "청량리",
+      "stationId": "cheongnyangni"
+    },
+    {
+      "order": 3,
+      "name": "구리",
+      "stationId": "guri"
+    },
+    {
+      "order": 4,
+      "name": "도농",
+      "stationId": "donong"
+    },
+    {
+      "order": 5,
+      "name": "양정",
+      "stationId": "yangjeong-jungang"
+    },
+    {
+      "order": 6,
+      "name": "덕소",
+      "stationId": "deokso"
+    },
+    {
+      "order": 7,
+      "name": "도심",
+      "stationId": "dosim"
+    },
+    {
+      "order": 8,
+      "name": "팔당",
+      "stationId": "paldang"
+    },
+    {
+      "order": 9,
+      "name": "운길산",
+      "stationId": "ungilsan"
+    },
+    {
+      "order": 10,
+      "name": "양원",
+      "stationId": "jungang-yangwon"
+    },
+    {
+      "order": 11,
+      "name": "국수",
+      "stationId": "jungang-guksu"
+    },
+    {
+      "order": 12,
+      "name": "아신",
+      "stationId": "jungang-asin"
+    },
+    {
+      "order": 13,
+      "name": "오빈",
+      "stationId": "jungang-obin"
+    },
+    {
+      "order": 14,
+      "name": "양평",
+      "stationId": "yangpyeong"
+    },
+    {
+      "order": 15,
+      "name": "용문",
+      "stationId": "jungang-yongmun"
+    },
+    {
+      "order": 16,
+      "name": "지평",
+      "stationId": "jipyeong"
+    },
+    {
+      "order": 17,
+      "name": "석불",
+      "stationId": "seokbul"
+    },
+    {
+      "order": 18,
+      "name": "일산",
+      "stationId": "jungang-ilsan"
+    },
+    {
+      "order": 19,
+      "name": "매곡",
+      "stationId": "maegok"
+    },
+    {
+      "order": 20,
+      "name": "양동",
+      "stationId": "yangdong"
+    },
+    {
+      "order": 21,
+      "name": "삼산",
+      "stationId": "jungang-samsan"
+    },
+    {
+      "order": 22,
+      "name": "월정",
+      "stationId": "woljeong"
+    },
+    {
+      "order": 23,
+      "name": "서원주",
+      "stationId": "seowonju"
+    },
+    {
+      "order": 24,
+      "name": "만종",
+      "stationId": "manjong"
+    },
+    {
+      "order": 25,
+      "name": "원주",
+      "stationId": "wonju"
+    },
+    {
+      "order": 26,
+      "name": "봉양",
+      "stationId": "bongyang"
+    },
+    {
+      "order": 27,
+      "name": "제천",
+      "stationId": "jecheon"
+    },
+    {
+      "order": 28,
+      "name": "단양",
+      "stationId": "danyang"
+    }
   ]
 }

@@ -1,0 +1,142 @@
+{
+  "source": "철도노선도(2026.1.1.).jpg · 표 하단 기타 81개 지선 659.7km",
+  "asOf": "2026-01-01",
+  "summary": {
+    "mapBranchLineCount": 81,
+    "mapBranchLineKm": 659.7,
+    "openRailBranchRoutes": 14,
+    "namedPassengerBranchesDocumented": 14,
+    "notes": "81개는 화물·기지·삼각·연결선 포함. OpenRail은 여객·지도 표시 가능 지선만 routeId로 보유."
+  },
+  "branches": [
+    {
+      "key": "su-in",
+      "lineName": "수인선",
+      "parentTrunkKey": "gyeongbu",
+      "segment": "오이도~수원(경부 지선)",
+      "routeIds": ["conv-su-in", "conv-suin-bundang"],
+      "mapRelation": "branch"
+    },
+    {
+      "key": "gwangyang",
+      "lineName": "광양선",
+      "parentTrunkKey": "gyeongjeon",
+      "segment": "광양항 인접 여객 지선",
+      "routeIds": ["conv-gwangyang"],
+      "mapRelation": "branch"
+    },
+    {
+      "key": "hadong",
+      "lineName": "하동선",
+      "parentTrunkKey": "gyeongjeon",
+      "segment": "진주~하동",
+      "routeIds": ["conv-hadong"],
+      "mapRelation": "branch"
+    },
+    {
+      "key": "mokpo-boseong",
+      "lineName": "목포보성선",
+      "parentTrunkKey": "gyeongjeon",
+      "segment": "순천~보성송정(벌교·신보성)",
+      "routeIds": ["conv-honam-branch"],
+      "mapRelation": "split"
+    },
+    {
+      "key": "gyeongsan",
+      "lineName": "경산선",
+      "parentTrunkKey": "gyeongbu",
+      "segment": "대구~경산",
+      "routeIds": ["conv-gyeongsan"],
+      "mapRelation": "branch"
+    },
+    {
+      "key": "honam-west-coast",
+      "lineName": "호남서해지선",
+      "parentTrunkKey": "honam",
+      "segment": "익산~고창",
+      "routeIds": ["conv-honam-west"],
+      "mapRelation": "split"
+    },
+    {
+      "key": "chungnam-inland",
+      "lineName": "충남내륙선",
+      "parentTrunkKey": "honam",
+      "segment": "예산~홍성 내륙 루프",
+      "routeIds": ["conv-chungnam-loop"],
+      "mapRelation": "branch"
+    },
+    {
+      "key": "gumi-pohang",
+      "lineName": "구미~포항선",
+      "parentTrunkKey": "donghae",
+      "segment": "구미~포항",
+      "routeIds": ["conv-gumi-pohang"],
+      "mapRelation": "branch"
+    },
+    {
+      "key": "daegyeong",
+      "lineName": "대경선",
+      "parentTrunkKey": "gyeongbu",
+      "segment": "동대구~구포",
+      "routeIds": ["conv-daegyeong"],
+      "mapRelation": "branch"
+    },
+    {
+      "key": "chuncheon-sokcho",
+      "lineName": "춘천~속초선",
+      "parentTrunkKey": "gyeongchun",
+      "segment": "건설(점선)",
+      "routeIds": ["planned-chuncheon-sokcho"],
+      "mapRelation": "planned"
+    },
+    {
+      "key": "nambu-inland",
+      "lineName": "남부내륙철도",
+      "parentTrunkKey": "gyeongjeon",
+      "segment": "김천~거제(공사)",
+      "routeIds": ["planned-nambu-inland"],
+      "mapRelation": "planned"
+    },
+    {
+      "key": "jeolla-namwon",
+      "lineName": "전라선",
+      "parentTrunkKey": "jeolla",
+      "segment": "전주~곡성 분할",
+      "routeIds": ["conv-namwon"],
+      "mapRelation": "split"
+    },
+    {
+      "key": "jungang-yeongju-andong",
+      "lineName": "중앙선",
+      "parentTrunkKey": "jungang",
+      "segment": "영주~안동(표 경북선과 별도)",
+      "routeIds": ["conv-gyeongbuk"],
+      "mapRelation": "split"
+    },
+    {
+      "key": "daegaya",
+      "lineName": "중앙선",
+      "parentTrunkKey": "jungang",
+      "segment": "상주~동대구",
+      "routeIds": ["conv-daegaya"],
+      "mapRelation": "split"
+    }
+  ],
+  "mapOnlyBranchExamples": [
+    "강경선",
+    "옥구선",
+    "익산삼각선",
+    "군산화물선",
+    "군산항선",
+    "대불선",
+    "광주선",
+    "진해선",
+    "용산삼각선",
+    "대구선",
+    "정선선",
+    "삼척선",
+    "망우선",
+    "교외선"
+  ],
+  "reconcileNote": "mapOnlyBranchExamples는 정본 도면·철도거리표 지선 예시. 81−14 OpenRail route ≈ 화물/기지/삼각 전수 — 지도 레이어 미포함이 정상."
+}

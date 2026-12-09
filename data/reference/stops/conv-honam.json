@@ -1,8 +1,8 @@
 {
   "routeId": "conv-honam",
   "verified": true,
-  "checkedAt": "2026-12-06",
-  "source": "openrail-k conv-honam 베이스 nodeIds (2026-12-02 자동 생성)",
+  "checkedAt": "2026-12-09",
+  "source": "철도노선도(2026.1.1.).jpg",
   "notes": "예매·시각표 미대조. densify 끈 노선 또는 앵커≥18만 verified. 게이트 통과 2026-12-06: stops↔nodeIds, 최대 이탈 31m (≤200m), 스냅 품질 OK.",
   "stops": [
     {
@@ -12,41 +12,171 @@
     },
     {
       "order": 2,
+      "name": "영등포",
+      "stationId": "yeongdeungpo"
+    },
+    {
+      "order": 3,
+      "name": "안양",
+      "stationId": "anyang"
+    },
+    {
+      "order": 4,
+      "name": "수원",
+      "stationId": "suwon"
+    },
+    {
+      "order": 5,
+      "name": "서정리",
+      "stationId": "seojeong-ri"
+    },
+    {
+      "order": 6,
+      "name": "평택",
+      "stationId": "pyeongtaek"
+    },
+    {
+      "order": 7,
+      "name": "성환",
+      "stationId": "seonghwan"
+    },
+    {
+      "order": 8,
+      "name": "천안",
+      "stationId": "cheonan"
+    },
+    {
+      "order": 9,
+      "name": "전의",
+      "stationId": "jeonui"
+    },
+    {
+      "order": 10,
+      "name": "조치원",
+      "stationId": "jochiwon"
+    },
+    {
+      "order": 11,
+      "name": "부강",
+      "stationId": "bugang"
+    },
+    {
+      "order": 12,
+      "name": "신탄진",
+      "stationId": "sintanjin"
+    },
+    {
+      "order": 13,
+      "name": "서대전",
+      "stationId": "seodaejeon"
+    },
+    {
+      "order": 14,
+      "name": "계룡",
+      "stationId": "gyeryong"
+    },
+    {
+      "order": 15,
+      "name": "연산",
+      "stationId": "yeonsan"
+    },
+    {
+      "order": 16,
       "name": "논산",
       "stationId": "nonsan"
     },
     {
-      "order": 3,
-      "name": "대전",
-      "stationId": "daejeon"
+      "order": 17,
+      "name": "강경",
+      "stationId": "ganggyeong"
     },
     {
-      "order": 4,
+      "order": 18,
+      "name": "함열",
+      "stationId": "hamyeol"
+    },
+    {
+      "order": 19,
       "name": "익산",
       "stationId": "iksan"
     },
     {
-      "order": 5,
+      "order": 20,
+      "name": "김제",
+      "stationId": "gimje"
+    },
+    {
+      "order": 21,
+      "name": "신태인",
+      "stationId": "sintaein"
+    },
+    {
+      "order": 22,
       "name": "정읍",
       "stationId": "jeongeup"
     },
     {
-      "order": 6,
-      "name": "전주",
-      "stationId": "jeonju"
+      "order": 23,
+      "name": "백양사",
+      "stationId": "baegyangsa"
     },
     {
-      "order": 7,
+      "order": 24,
+      "name": "장성",
+      "stationId": "jangseong-honam"
+    },
+    {
+      "order": 25,
+      "name": "극락강",
+      "stationId": "geungnakgang"
+    },
+    {
+      "order": 26,
+      "name": "광주",
+      "stationId": "gwangju-old"
+    },
+    {
+      "order": 27,
       "name": "광주송정",
       "stationId": "gwangju"
     },
     {
-      "order": 8,
+      "order": 28,
       "name": "나주",
       "stationId": "naju"
     },
     {
-      "order": 9,
+      "order": 29,
+      "name": "다시",
+      "stationId": "dasi"
+    },
+    {
+      "order": 30,
+      "name": "함평",
+      "stationId": "hampyeong"
+    },
+    {
+      "order": 31,
+      "name": "무안",
+      "stationId": "muan"
+    },
+    {
+      "order": 32,
+      "name": "몽탄",
+      "stationId": "mongtan"
+    },
+    {
+      "order": 33,
+      "name": "일로",
+      "stationId": "illo"
+    },
+    {
+      "order": 34,
+      "name": "임성리",
+      "stationId": "imseongri"
+    },
+    {
+      "order": 35,
       "name": "목포",
       "stationId": "mokpo"
     }

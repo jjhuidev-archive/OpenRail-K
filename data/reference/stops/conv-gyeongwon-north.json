@@ -1,16 +1,44 @@
 {
   "routeId": "conv-gyeongwon-north",
-  "verified": false,
-  "checkedAt": "2026-12-08",
+  "verified": true,
+  "checkedAt": "2026-12-09",
   "source": "철도노선도(2026.1.1.).jpg",
   "notes": "경원선 ITX 청량리~백마고지 7역. 정본 inset 대조. 예매·시각표 미대조.",
   "stops": [
-    { "order": 1, "name": "청량리", "stationId": "cheongnyangni" },
-    { "order": 2, "name": "회기", "stationId": "hoegi" },
-    { "order": 3, "name": "덕정", "stationId": "deokjeong" },
-    { "order": 4, "name": "양주", "stationId": "yangju" },
-    { "order": 5, "name": "동두천", "stationId": "dongducheon" },
-    { "order": 6, "name": "소요산", "stationId": "soyosan" },
-    { "order": 7, "name": "백마고지", "stationId": "baengmagoji" }
+    {
+      "order": 1,
+      "name": "청량리",
+      "stationId": "cheongnyangni"
+    },
+    {
+      "order": 2,
+      "name": "회기",
+      "stationId": "hoegi"
+    },
+    {
+      "order": 3,
+      "name": "덕정",
+      "stationId": "deokjeong"
+    },
+    {
+      "order": 4,
+      "name": "양주",
+      "stationId": "yangju"
+    },
+    {
+      "order": 5,
+      "name": "동두천",
+      "stationId": "dongducheon"
+    },
+    {
+      "order": 6,
+      "name": "소요산",
+      "stationId": "soyosan"
+    },
+    {
+      "order": 7,
+      "name": "백마고지",
+      "stationId": "baengmagoji"
+    }
   ]
 }

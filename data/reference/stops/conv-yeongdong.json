@@ -1,32 +1,167 @@
 {
   "routeId": "conv-yeongdong",
   "verified": true,
-  "checkedAt": "2026-12-06",
-  "source": "영동선 주요역(안동~강릉) — 지도 요약 루트",
+  "checkedAt": "2026-12-09",
+  "source": "철도노선도(2026.1.1.).jpg",
   "notes": "영주 제거(중앙선·conv-gyeongbuk). 동대구~포항~강릉 축. 검수 전 verified false. 게이트 통과 2026-12-06: stops↔nodeIds, 최대 이탈 5m (≤200m), 스냅 품질 OK.",
   "stops": [
     {
       "order": 1,
-      "name": "안동",
-      "stationId": "andong"
-    },
-    {
-      "order": 2,
-      "name": "영천",
-      "stationId": "yeongcheon"
-    },
-    {
-      "order": 3,
       "name": "동대구",
       "stationId": "dongdaegu"
     },
     {
+      "order": 2,
+      "name": "범어",
+      "stationId": "daegu-beomeo"
+    },
+    {
+      "order": 3,
+      "name": "대구",
+      "stationId": "daegu"
+    },
+    {
       "order": 4,
+      "name": "동천",
+      "stationId": "daegu-dongcheon"
+    },
+    {
+      "order": 5,
+      "name": "영천",
+      "stationId": "yeongcheon"
+    },
+    {
+      "order": 6,
+      "name": "안동",
+      "stationId": "andong"
+    },
+    {
+      "order": 7,
       "name": "포항",
       "stationId": "pohang"
     },
     {
-      "order": 5,
+      "order": 8,
+      "name": "흥해",
+      "stationId": "pohang-heunghae"
+    },
+    {
+      "order": 9,
+      "name": "영일",
+      "stationId": "pohang-yeongil"
+    },
+    {
+      "order": 10,
+      "name": "월포",
+      "stationId": "wolpo"
+    },
+    {
+      "order": 11,
+      "name": "장사",
+      "stationId": "jangsa"
+    },
+    {
+      "order": 12,
+      "name": "강구",
+      "stationId": "ganggu"
+    },
+    {
+      "order": 13,
+      "name": "영덕",
+      "stationId": "yeongdeok"
+    },
+    {
+      "order": 14,
+      "name": "영해",
+      "stationId": "yeonghae"
+    },
+    {
+      "order": 15,
+      "name": "고래불",
+      "stationId": "goraebul"
+    },
+    {
+      "order": 16,
+      "name": "후포",
+      "stationId": "hupo"
+    },
+    {
+      "order": 17,
+      "name": "평해",
+      "stationId": "pyeonghae"
+    },
+    {
+      "order": 18,
+      "name": "기성",
+      "stationId": "giseong"
+    },
+    {
+      "order": 19,
+      "name": "매화",
+      "stationId": "maehwa"
+    },
+    {
+      "order": 20,
+      "name": "울진",
+      "stationId": "uljin"
+    },
+    {
+      "order": 21,
+      "name": "죽변",
+      "stationId": "jukbyeon"
+    },
+    {
+      "order": 22,
+      "name": "흥부",
+      "stationId": "heungbu"
+    },
+    {
+      "order": 23,
+      "name": "옥원",
+      "stationId": "okwon"
+    },
+    {
+      "order": 24,
+      "name": "임원",
+      "stationId": "imwon"
+    },
+    {
+      "order": 25,
+      "name": "근덕",
+      "stationId": "geundeok"
+    },
+    {
+      "order": 26,
+      "name": "삼척",
+      "stationId": "samcheok"
+    },
+    {
+      "order": 27,
+      "name": "삼척해변",
+      "stationId": "samcheokhaebeon"
+    },
+    {
+      "order": 28,
+      "name": "추암",
+      "stationId": "chuam"
+    },
+    {
+      "order": 29,
+      "name": "동해",
+      "stationId": "donghae"
+    },
+    {
+      "order": 30,
+      "name": "묵호",
+      "stationId": "mukho"
+    },
+    {
+      "order": 31,
+      "name": "정동진",
+      "stationId": "jeongdongjin"
+    },
+    {
+      "order": 32,
       "name": "강릉",
       "stationId": "gangneung"
     }

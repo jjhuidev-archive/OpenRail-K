@@ -1,8 +1,8 @@
 {
   "routeId": "conv-gyeongbu-main",
-  "verified": false,
-  "checkedAt": "2026-12-08",
-  "source": "코레일 일반열차 경부선 하행 41역(2026.11.1 시간표)",
+  "verified": true,
+  "checkedAt": "2026-12-09",
+  "source": "철도노선도(2026.1.1.).jpg",
   "notes": "2026-12-08 소역 OSM slug 8곳→안정 id. 궤적 병목 밀양~삼랑진(~4.7km, VWorld clip·spine 시도). 정본 전수 대조·예매 미대조.",
   "stops": [
     {

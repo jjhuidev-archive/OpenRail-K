@@ -123,6 +123,7 @@ export const phase8Map2026Routes = [
       "sindundoyechon",
       "icheon",
       "buphal",
+      "sejong-daewangneung",
       "yeoju",
     ],
     ["무궁화", "ITX"],

@@ -1,8 +1,8 @@
 {
   "routeId": "planned-chuncheon-sokcho",
   "verified": true,
-  "checkedAt": "2026-12-06",
-  "source": "코레일 2026.01.01 노선도 점선 — 춘천~속초(동해)",
+  "checkedAt": "2026-12-09",
+  "source": "철도노선도(2026.1.1.).jpg",
   "notes": "미운선. pathIds via + corridor densify. 검수 전 verified false. 게이트 통과 2026-12-06: stops↔nodeIds, 최대 이탈 0m (≤200m), 스냅 품질 OK.",
   "stops": [
     {

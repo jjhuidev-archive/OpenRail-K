@@ -34,8 +34,10 @@ OpenRail-K **52 `routeId`** 는 지도·스냅·reference 단위 묶음이다. �
 | conv-yeongdong / conv-yeongdong-full | 영동선 분할 표현 | |
 | conv-jungang-full | 중앙선 (왕십리~단양) | 2026-12-08 28역·태백선 제외 |
 | conv-gyeongbu-main | 경부선 본선 41역 | 소역 OSM slug → 안정 id |
-| conv-gyeonggang-yeoju | 경강선 (판교~여주) | 세종대왕릉 좌표 보류 |
-| conv-gyeongchun | 경춘선 (망우~춘천) | 망우·상봉·신내 좌표 보류, 갈매~ |
+| conv-gyeonggang-yeoju | 경강선 (판교~여주) | 10역(세종대왕릉 포함, 2026-12-09) |
+| conv-honam | 호남선 (용산~목포) | 35역 전수 (2026-12-09) |
+| conv-yeongdong / conv-yeongdong-full | 영동선 (동대구~강릉) | 32역, 동해 해안 축 (2026-12-09) |
+| conv-gyeongchun | 경춘선 (망우~춘천) | 21역, 망우·상봉·신내 OSM Korail (2026-12-09) |
 | conv-gyeongui-jungang | 경의선·중앙선 ITX | 문산~단양, 태백선 제외 |
 | conv-jungang | 중앙선 ITX 앵커 | 청량리~단양, 태백선 제외 |
 | conv-gyeongui-north | 경의선(문산) | 문산~서울, 임진강~행신 중간역(파주~능곡) |
@@ -44,9 +46,43 @@ OpenRail-K **52 `routeId`** 는 지도·스냅·reference 단위 묶음이다. �
 | conv-jungbu-naeryuk | 중부내륙선 | 부발~문경, 가남·증평 안정 id |
 | conv-janghang | 장항선 | 서천·군산 안정 id |
 
+## 정본 표(107노선) — `주요노선 구간·거리`
+
+기계 판독 원본: `data/reference/korail-map-line-table-2026.json` (정본 이미지 좌측 표 crop, 2026-12-09).
+
+| 구분 | 행 수 | km |
+|------|------:|---:|
+| 고속·간선 명시 행 | 27 | 약 3,816 (중복 1.8km 포함) |
+| 기타 지선 | 81 | 659.7 |
+| **계** | **107** | **4,475.8** |
+
+OpenRail **52 `routeId`** 는 위 표 행과 **1:1이 아니다** — `data/reference/route-official-line-map.json` 에 `primary` / `split` / `overlay` / `compound` / `branch` / `planned` 로 연결.
+
+| 명령 | 용도 |
+|------|------|
+| `npm run generate:route-line-mapping` | `route-line-mapping.csv` (52행 + mapRelation·표 행#) |
+| `npm run audit:route-line-mapping` | 52 route ↔ 매핑 JSON 정합 |
+| `npm run audit:branch-lines` | 81지선 메타 · OpenRail 지선 route |
+| `npm run audit:split-route-crops` | split/compound crop 검수 |
+
+## 81지선 (`기타 81개 지선 659.7km`)
+
+- 카탈로그: `data/reference/korail-map-branch-lines-2026.json`
+- OpenRail이 다루는 여객·지도 지선 **14 branch 엔트리** (화물·기지·삼각 **67+** 는 레이어 미포함이 정상)
+- `route-line-mapping.csv` 의 `branchLineKey` 로 연결
+
+## 분할 노선 crop
+
+- [`docs/SPLIT-ROUTE-CROP-VERIFY.md`](SPLIT-ROUTE-CROP-VERIFY.md)
+- `data/reference/split-route-crop-verify.json`
+
 ## TODO
 
-- [ ] 2026.01.01 PDF 선번호 전수와 `routeId` 대조표 (CSV)
-- [ ] 미등록 공식 선은 `planned-*` 또는 삭제·병합 이슈로만 추가
+- [x] `routeId` 대조표 — `route-line-mapping.csv`
+- [x] 정본 표 간선 27행 + 107 합계 — `korail-map-line-table-2026.json`
+- [x] 52 routeId ↔ 표 행 — `route-official-line-map.json`
+- [x] 81지선 — OpenRail 보유분 명명·`branchLineKey` (`korail-map-branch-lines-2026.json`)
+- [x] split/compound crop 검수 메타 — `split-route-crop-verify.json`
+- [ ] 미등록 공식 선 추가 시 `planned-*` 또는 삭제·병합 이슈로만
 
 참고: `data/reference/lines.json`, `docs/LAUNCH-CHECKLIST.md`, `docs/CONV-ROUTES-REVIEW.md`

@@ -1,0 +1,259 @@
+{
+  "version": 1,
+  "source": "korail-map-line-table-2026.json + docs/OFFICIAL-LINE-MAPPING.md",
+  "relationTypes": {
+    "primary": "표 간선과 동일 구간·역 축",
+    "split": "표 한 노선의 부분집합(route 분할)",
+    "overlay": "고속·SRT 운행 축(별 path)",
+    "compound": "표에 여러 행에 걸친 ITX/연속 스냅 묶음",
+    "branch": "기타 81지선 중 해당 지선",
+    "planned": "정본 점선·건설 구간"
+  },
+  "routes": {
+    "ktx-gyeongbu": {
+      "lineKeys": ["gyeongbu-hsr"],
+      "relation": "overlay"
+    },
+    "ktx-honam": {
+      "lineKeys": ["honam-hsr"],
+      "relation": "overlay"
+    },
+    "ktx-jeolla": {
+      "lineKeys": ["honam-hsr", "jeolla"],
+      "relation": "overlay",
+      "notes": "전라고속 — 호남고속·전라 구간 혼합 축"
+    },
+    "ktx-gyeongjeon": {
+      "lineKeys": ["gyeongjeon"],
+      "relation": "overlay"
+    },
+    "ktx-donghae": {
+      "lineKeys": ["donghae"],
+      "relation": "overlay",
+      "notes": "동해고속 대표 정차만"
+    },
+    "srt-gyeongbu": {
+      "lineKeys": ["suseo-pyeongtaek-hsr", "gyeongbu-hsr"],
+      "relation": "overlay"
+    },
+    "srt-honam": {
+      "lineKeys": ["suseo-pyeongtaek-hsr", "honam-hsr"],
+      "relation": "overlay"
+    },
+    "conv-gyeongbu-main": {
+      "lineKeys": ["gyeongbu"],
+      "relation": "primary"
+    },
+    "conv-gyeongin": {
+      "lineKeys": ["gyeongin"],
+      "relation": "primary"
+    },
+    "conv-gyeongui-jungang": {
+      "lineKeys": ["gyeongui", "jungang"],
+      "relation": "compound",
+      "notes": "경의·중앙 ITX — 태백선 제외"
+    },
+    "conv-gyeongchun": {
+      "lineKeys": ["gyeongchun"],
+      "relation": "primary"
+    },
+    "conv-jungang": {
+      "lineKeys": ["jungang"],
+      "relation": "split",
+      "notes": "ITX 앵커(청량리~단양 일부)"
+    },
+    "conv-yeongdong": {
+      "lineKeys": ["yeongdong"],
+      "relation": "primary"
+    },
+    "conv-yeongdong-full": {
+      "lineKeys": ["yeongdong"],
+      "relation": "split",
+      "notes": "conv-yeongdong과 동일 표 행·동일 역셋"
+    },
+    "conv-honam": {
+      "lineKeys": ["honam"],
+      "relation": "primary",
+      "notes": "표 기점 대전조차장 — OpenRail 용산~목포 reference"
+    },
+    "conv-jeolla": {
+      "lineKeys": ["jeolla"],
+      "relation": "split",
+      "notes": "전주~순천(중앙) 구간"
+    },
+    "conv-gyeongjeon": {
+      "lineKeys": ["gyeongjeon"],
+      "relation": "split",
+      "notes": "동대구~여수 앵커"
+    },
+    "conv-bundang": {
+      "lineKeys": ["bundang"],
+      "relation": "split",
+      "notes": "왕십리~경기광주 앵커(표: 왕십리~수원)"
+    },
+    "conv-gwangyang": {
+      "lineKeys": ["branch-other"],
+      "relation": "branch",
+      "branchName": "광양선"
+    },
+    "conv-hadong": {
+      "lineKeys": ["branch-other"],
+      "relation": "branch",
+      "branchName": "하동선"
+    },
+    "conv-honam-branch": {
+      "lineKeys": ["gyeongjeon", "branch-other"],
+      "relation": "split",
+      "branchName": "순천~보성송정(벌교)",
+      "notes": "경전선 지선 구간"
+    },
+    "conv-namwon": {
+      "lineKeys": ["jeolla"],
+      "relation": "split",
+      "notes": "전주~곡성"
+    },
+    "conv-chungbuk": {
+      "lineKeys": ["chungbuk"],
+      "relation": "primary"
+    },
+    "conv-daegaya": {
+      "lineKeys": ["jungang"],
+      "relation": "split",
+      "notes": "상주~동대구"
+    },
+    "conv-gyeongsan": {
+      "lineKeys": ["branch-other"],
+      "relation": "branch",
+      "branchName": "경산선"
+    },
+    "conv-honam-west": {
+      "lineKeys": ["honam", "branch-other"],
+      "relation": "split",
+      "branchName": "익산~고창",
+      "notes": "호남 서해 지선"
+    },
+    "conv-chungnam-loop": {
+      "lineKeys": ["branch-other"],
+      "relation": "branch",
+      "branchName": "충남내륙선"
+    },
+    "conv-su-in": {
+      "lineKeys": ["branch-other"],
+      "relation": "branch",
+      "branchName": "수인선"
+    },
+    "conv-taebaek-detail": {
+      "lineKeys": ["taebaek"],
+      "relation": "primary"
+    },
+    "conv-jungang-full": {
+      "lineKeys": ["jungang"],
+      "relation": "split",
+      "notes": "왕십리~단양 28역(태백선 제외)"
+    },
+    "conv-gyeongui-north": {
+      "lineKeys": ["gyeongui"],
+      "relation": "split",
+      "notes": "문산~서울"
+    },
+    "conv-donghae-busan": {
+      "lineKeys": ["donghae"],
+      "relation": "split",
+      "notes": "부산진~태화강(표 동해선 서단)"
+    },
+    "conv-donghae-coast": {
+      "lineKeys": ["donghae"],
+      "relation": "split",
+      "notes": "해안·태백연장 묶음(표 동해선 부분집합)"
+    },
+    "conv-gyeonggang-wonju": {
+      "lineKeys": ["gangneung-line"],
+      "relation": "primary"
+    },
+    "conv-gyeonggang-yeoju": {
+      "lineKeys": ["gyeonggang"],
+      "relation": "primary",
+      "notes": "분당선과 판교 인접·궤적 분리(분당 hop 미적용, maxSeg 1.28km)"
+    },
+    "conv-gumi-pohang": {
+      "lineKeys": ["branch-other"],
+      "relation": "branch",
+      "branchName": "구미~포항선"
+    },
+    "conv-seohae-daegok-wonsi": {
+      "lineKeys": ["seohae-daegok-wonsi"],
+      "relation": "primary"
+    },
+    "conv-seohae-wonsi-ilsan": {
+      "lineKeys": ["seohae-daegok-wonsi", "ilsan"],
+      "relation": "compound",
+      "notes": "원시~대화(서해·일산 연결)"
+    },
+    "conv-seohae-hongseong": {
+      "lineKeys": ["seohae-hongseong"],
+      "relation": "split",
+      "notes": "홍성~송산 — 표 '서화성' 종점명과 동일 서해선 남부(crop·split-route-crop-verify)"
+    },
+    "conv-ilsan": {
+      "lineKeys": ["ilsan"],
+      "relation": "primary"
+    },
+    "conv-ansan": {
+      "lineKeys": ["ansan"],
+      "relation": "primary"
+    },
+    "conv-gwacheon": {
+      "lineKeys": ["gwacheon"],
+      "relation": "primary"
+    },
+    "conv-suin-bundang": {
+      "lineKeys": ["bundang", "branch-other"],
+      "relation": "compound",
+      "branchName": "수인선",
+      "notes": "수인·분당 연속 축"
+    },
+    "conv-jungbu-naeryuk": {
+      "lineKeys": ["jungbu-naeryuk"],
+      "relation": "primary"
+    },
+    "conv-daegyeong": {
+      "lineKeys": ["branch-other"],
+      "relation": "branch",
+      "branchName": "대경선"
+    },
+    "conv-gyeongwon-south": {
+      "lineKeys": ["gyeongwon"],
+      "relation": "split",
+      "notes": "용산~평택지제"
+    },
+    "conv-gyeongwon-north": {
+      "lineKeys": ["gyeongwon"],
+      "relation": "split",
+      "notes": "청량리~백마고지"
+    },
+    "conv-gyeongbuk": {
+      "lineKeys": ["jungang"],
+      "relation": "split",
+      "notes": "영주~안동 — 표 '경북선(김천~영주)'과 다른 중앙선 지선 구간"
+    },
+    "conv-janghang": {
+      "lineKeys": ["janghang"],
+      "relation": "primary"
+    },
+    "planned-gangneung-jejin": {
+      "lineKeys": ["gangneung-line"],
+      "relation": "planned",
+      "notes": "강릉~제진 점선"
+    },
+    "planned-chuncheon-sokcho": {
+      "lineKeys": ["branch-other"],
+      "relation": "planned",
+      "branchName": "춘천~속초(동해)"
+    },
+    "planned-nambu-inland": {
+      "lineKeys": ["branch-other"],
+      "relation": "planned",
+      "branchName": "남부내륙철도"
+    }
+  }
+}

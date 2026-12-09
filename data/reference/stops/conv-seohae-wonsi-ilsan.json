@@ -1,8 +1,8 @@
 {
   "routeId": "conv-seohae-wonsi-ilsan",
   "verified": true,
-  "checkedAt": "2026-12-06",
-  "source": "일반열차 서해선(2026.11.1) — 원시·시우·지축·일산·대화",
+  "checkedAt": "2026-12-09",
+  "source": "철도노선도(2026.1.1.).jpg",
   "notes": "검수 전 verified false. 게이트 통과 2026-12-06: stops↔nodeIds, 최대 이탈 26m (≤200m), 스냅 품질 OK.",
   "stops": [
     {

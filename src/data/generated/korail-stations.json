@@ -1,8 +1,7 @@
 {
   "version": 1,
-  "fetchedAt": "2026-12-01T15:12:32.703Z",
+  "fetchedAt": "2026-12-08T15:27:32.033Z",
   "regionsDone": [
-    "capital",
     "chungcheong-w",
     "chungcheong-e",
     "honam-w",
@@ -11,7 +10,8 @@
     "yeongnam-e",
     "gangwon-s",
     "gangwon-nw",
-    "gangwon-ne"
+    "gangwon-ne",
+    "capital"
   ],
   "stations": [
     {
@@ -2543,6 +2543,18 @@
       "kind": "major",
       "osmId": 11778014346,
       "region": "capital"
+    },
+    {
+      "id": "세종대왕릉",
+      "name": "세종대왕릉",
+      "geo": {
+        "lat": 37.293653,
+        "lng": 127.570796
+      },
+      "kind": "stop",
+      "osmId": 5930629975,
+      "region": "chungcheong-e",
+      "source": "OSM node 5930629975 (wikidata/Q23936228)"
     },
     {
       "id": "소래포구",

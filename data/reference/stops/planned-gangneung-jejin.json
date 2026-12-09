@@ -1,8 +1,8 @@
 {
   "routeId": "planned-gangneung-jejin",
   "verified": true,
-  "checkedAt": "2026-12-06",
-  "source": "코레일 2026.01.01 노선도 점선 — 동해북부(강릉~제진 공사)·강릉시 기본계획 6정거장 중 단말 2역 표기",
+  "checkedAt": "2026-12-09",
+  "source": "철도노선도(2026.1.1.).jpg",
   "notes": "2026 점선은 강릉·제진 단순 표기(중간 신설역은 미표기). 스냅 58점·corridor·정차 0m(2026-12-04). 게이트 통과 2026-12-06: stops↔nodeIds, 최대 이탈 0m (≤200m), 스냅 품질 OK.",
   "stops": [
     {

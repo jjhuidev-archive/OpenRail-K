@@ -1,8 +1,8 @@
 {
   "routeId": "conv-yeongdong-full",
   "verified": true,
-  "checkedAt": "2026-12-06",
-  "source": "영동선(동대구~강릉) 상세 nodeIds",
+  "checkedAt": "2026-12-09",
+  "source": "철도노선도(2026.1.1.).jpg",
   "notes": "영주 혼입 제거. 검수 전 verified false. 게이트 통과 2026-12-06: stops↔nodeIds, 최대 이탈 12m (≤200m), 스냅 품질 OK.",
   "stops": [
     {
@@ -37,8 +37,8 @@
     },
     {
       "order": 7,
-      "name": "영일",
-      "stationId": "pohang-yeongil"
+      "name": "포항",
+      "stationId": "pohang"
     },
     {
       "order": 8,
@@ -47,11 +47,121 @@
     },
     {
       "order": 9,
-      "name": "포항",
-      "stationId": "pohang"
+      "name": "영일",
+      "stationId": "pohang-yeongil"
     },
     {
       "order": 10,
+      "name": "월포",
+      "stationId": "wolpo"
+    },
+    {
+      "order": 11,
+      "name": "장사",
+      "stationId": "jangsa"
+    },
+    {
+      "order": 12,
+      "name": "강구",
+      "stationId": "ganggu"
+    },
+    {
+      "order": 13,
+      "name": "영덕",
+      "stationId": "yeongdeok"
+    },
+    {
+      "order": 14,
+      "name": "영해",
+      "stationId": "yeonghae"
+    },
+    {
+      "order": 15,
+      "name": "고래불",
+      "stationId": "goraebul"
+    },
+    {
+      "order": 16,
+      "name": "후포",
+      "stationId": "hupo"
+    },
+    {
+      "order": 17,
+      "name": "평해",
+      "stationId": "pyeonghae"
+    },
+    {
+      "order": 18,
+      "name": "기성",
+      "stationId": "giseong"
+    },
+    {
+      "order": 19,
+      "name": "매화",
+      "stationId": "maehwa"
+    },
+    {
+      "order": 20,
+      "name": "울진",
+      "stationId": "uljin"
+    },
+    {
+      "order": 21,
+      "name": "죽변",
+      "stationId": "jukbyeon"
+    },
+    {
+      "order": 22,
+      "name": "흥부",
+      "stationId": "heungbu"
+    },
+    {
+      "order": 23,
+      "name": "옥원",
+      "stationId": "okwon"
+    },
+    {
+      "order": 24,
+      "name": "임원",
+      "stationId": "imwon"
+    },
+    {
+      "order": 25,
+      "name": "근덕",
+      "stationId": "geundeok"
+    },
+    {
+      "order": 26,
+      "name": "삼척",
+      "stationId": "samcheok"
+    },
+    {
+      "order": 27,
+      "name": "삼척해변",
+      "stationId": "samcheokhaebeon"
+    },
+    {
+      "order": 28,
+      "name": "추암",
+      "stationId": "chuam"
+    },
+    {
+      "order": 29,
+      "name": "동해",
+      "stationId": "donghae"
+    },
+    {
+      "order": 30,
+      "name": "묵호",
+      "stationId": "mukho"
+    },
+    {
+      "order": 31,
+      "name": "정동진",
+      "stationId": "jeongdongjin"
+    },
+    {
+      "order": 32,
       "name": "강릉",
       "stationId": "gangneung"
     }

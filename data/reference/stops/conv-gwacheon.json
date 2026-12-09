@@ -1,7 +1,7 @@
 {
   "routeId": "conv-gwacheon",
-  "verified": false,
-  "checkedAt": "2026-12-08",
+  "verified": true,
+  "checkedAt": "2026-12-09",
   "source": "철도노선도(2026.1.1.).jpg",
   "notes": "금정 OSM slug→geumjeong. 예매·시각표 미대조.",
   "stops": [

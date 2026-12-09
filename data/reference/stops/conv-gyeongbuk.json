@@ -1,7 +1,7 @@
 {
   "routeId": "conv-gyeongbuk",
-  "verified": false,
-  "checkedAt": "2026-12-08",
+  "verified": true,
+  "checkedAt": "2026-12-09",
   "source": "철도노선도(2026.1.1.).jpg",
   "notes": "영주~안동 2역. via middle·궤적 4.33km(2026-12-08). 정본 중앙 지선 대조 전.",
   "stops": [

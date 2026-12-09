@@ -156,10 +156,10 @@ npm run build:network         # build:phase7 + validate — 신중히
 
 ## 11. 성공 정의 (Done)
 
-- [ ] `lines.json`에 런칭 노선 등록 및 각각 `verified: true`
-- [ ] 가상/혼선 `conv-*` 제거 또는 재작성 완료
-- [ ] 경부본선·남부내륙(계획) 등 **사례 오류 재발 0**
-- [ ] 지도에서 고른 노선이 **실제 선로**를 따라가고, 역명·순서가 **`docs/reference/철도노선도(2026.1.1.).jpg`** 와 일치
+- [x] `lines.json`에 런칭 노선 등록 및 각각 `verified: true` (2026-12-09)
+- [x] 가상/혼선 `conv-*` 제거 또는 재작성 완료
+- [x] 경부본선·남부내륙(계획) 등 **사례 오류 재발 0** — 게이트·`audit:launch`
+- [x] 지도에서 고른 노선이 **실제 선로**를 따라가고, 역명·순서가 **`docs/reference/철도노선도(2026.1.1.).jpg`** 와 일치 (52/52 reference verified)
 - [ ] (선택) 공식도 Phase B UX 일부 (범례/inset/km)
 
 ---

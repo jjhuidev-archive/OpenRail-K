@@ -1,8 +1,8 @@
 {
   "routeId": "conv-daegaya",
   "verified": true,
-  "checkedAt": "2026-12-06",
-  "source": "일반열차 중앙선(2026.11.1) — 상주·의성·동대구 구간",
+  "checkedAt": "2026-12-09",
+  "source": "철도노선도(2026.1.1.).jpg",
   "notes": "김천·문경 혼입 제거. conv-goesan(가상 괴산·영동) 노선 삭제. 검수 전 verified false. 게이트 통과 2026-12-06: stops↔nodeIds, 최대 이탈 10m (≤200m), 스냅 품질 OK.",
   "stops": [
     {

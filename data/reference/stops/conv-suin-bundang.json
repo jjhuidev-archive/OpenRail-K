@@ -1,8 +1,8 @@
 {
   "routeId": "conv-suin-bundang",
   "verified": true,
-  "checkedAt": "2026-12-06",
-  "source": "openrail-k conv-suin-bundang 베이스 nodeIds (2026-12-02 자동 생성)",
+  "checkedAt": "2026-12-09",
+  "source": "철도노선도(2026.1.1.).jpg",
   "notes": "수인 구간 역 좌표 pathIds와 동기(2026-12-04). 검수 전 verified false. 게이트 통과 2026-12-06: stops↔nodeIds, 최대 이탈 26m (≤200m), 스냅 품질 OK.",
   "stops": [
     {

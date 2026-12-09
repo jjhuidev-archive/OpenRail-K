@@ -1,0 +1,248 @@
+{
+  "sourceImage": "docs/reference/철도노선도(2026.1.1.).jpg",
+  "asOf": "2026-01-01",
+  "tableTitle": "주요노선 구간·거리",
+  "summary": {
+    "totalLineCount": 107,
+    "totalKm": 4475.8,
+    "namedTrunkRows": 27,
+    "branchLineCount": 81,
+    "branchLineKm": 659.7,
+    "notes": "표 하단 '기타: 81개 지선' + 상단 간선·고속 행 = 107노선. 수서평택고속본선은 표 본문 밖·코레일 운영노선(2026.9.1) 보조."
+  },
+  "lines": [
+    {
+      "key": "gyeongbu-hsr",
+      "tableOrder": 1,
+      "mapGroup": "고속",
+      "lineName": "경부고속선",
+      "segment": "시흥연결선~부산",
+      "km": 398.2
+    },
+    {
+      "key": "honam-hsr",
+      "tableOrder": 2,
+      "mapGroup": "고속",
+      "lineName": "호남고속선",
+      "segment": "오송~광주송정",
+      "km": 183.8
+    },
+    {
+      "key": "suseo-pyeongtaek-hsr",
+      "tableOrder": null,
+      "mapGroup": "고속",
+      "lineName": "수서평택고속본선",
+      "segment": "수서~평택지제",
+      "km": 61.1,
+      "sourceNote": "korail.com 운영노선 페이지(표 본문에 별도 행 없음)"
+    },
+    {
+      "key": "gyeongbu",
+      "tableOrder": 3,
+      "mapGroup": "간선",
+      "lineName": "경부선",
+      "segment": "서울~부산",
+      "km": 441.7
+    },
+    {
+      "key": "gyeongui",
+      "tableOrder": 4,
+      "mapGroup": "간선",
+      "lineName": "경의선",
+      "segment": "서울~도라산",
+      "km": 56.0
+    },
+    {
+      "key": "honam",
+      "tableOrder": 5,
+      "mapGroup": "간선",
+      "lineName": "호남선",
+      "segment": "대전조차장~목포",
+      "km": 252.5
+    },
+    {
+      "key": "gyeongwon",
+      "tableOrder": 6,
+      "mapGroup": "간선",
+      "lineName": "경원선",
+      "segment": "용산~백마고지",
+      "km": 94.3
+    },
+    {
+      "key": "chungbuk",
+      "tableOrder": 7,
+      "mapGroup": "간선",
+      "lineName": "충북선",
+      "segment": "조치원~봉양",
+      "km": 115.0
+    },
+    {
+      "key": "gyeongjeon",
+      "tableOrder": 8,
+      "mapGroup": "간선",
+      "lineName": "경전선",
+      "segment": "삼랑진~광주송정",
+      "km": 277.7
+    },
+    {
+      "key": "jungbu-naeryuk",
+      "tableOrder": 9,
+      "mapGroup": "간선",
+      "lineName": "중부내륙선",
+      "segment": "부발~문경",
+      "km": 94.1
+    },
+    {
+      "key": "gangneung-line",
+      "tableOrder": 10,
+      "mapGroup": "간선",
+      "lineName": "강릉선(경강선)",
+      "segment": "원주~강릉",
+      "km": 120.7
+    },
+    {
+      "key": "janghang",
+      "tableOrder": 11,
+      "mapGroup": "간선",
+      "lineName": "장항선",
+      "segment": "천안~익산",
+      "km": 152.8
+    },
+    {
+      "key": "jeolla",
+      "tableOrder": 12,
+      "mapGroup": "간선",
+      "lineName": "전라선",
+      "segment": "익산~여수엑스포",
+      "km": 180.4
+    },
+    {
+      "key": "gyeongchun",
+      "tableOrder": 13,
+      "mapGroup": "간선",
+      "lineName": "경춘선",
+      "segment": "망우~춘천",
+      "km": 80.7
+    },
+    {
+      "key": "donghae",
+      "tableOrder": 14,
+      "mapGroup": "간선",
+      "lineName": "동해선",
+      "segment": "부산진~삼척",
+      "km": 310.7
+    },
+    {
+      "key": "jungang",
+      "tableOrder": 15,
+      "mapGroup": "간선",
+      "lineName": "중앙선",
+      "segment": "청량리~모량",
+      "km": 323.0
+    },
+    {
+      "key": "yeongdong",
+      "tableOrder": 16,
+      "mapGroup": "간선",
+      "lineName": "영동선",
+      "segment": "영주~청량신호소",
+      "km": 188.9
+    },
+    {
+      "key": "gyeongbuk",
+      "tableOrder": 17,
+      "mapGroup": "간선",
+      "lineName": "경북선",
+      "segment": "김천~영주",
+      "km": 115.0
+    },
+    {
+      "key": "taebaek",
+      "tableOrder": 18,
+      "mapGroup": "간선",
+      "lineName": "태백선",
+      "segment": "제천~백산",
+      "km": 104.1
+    },
+    {
+      "key": "gyeongin",
+      "tableOrder": 19,
+      "mapGroup": "간선",
+      "lineName": "경인선",
+      "segment": "구로~인천",
+      "km": 27.0
+    },
+    {
+      "key": "ansan",
+      "tableOrder": 20,
+      "mapGroup": "간선",
+      "lineName": "안산선",
+      "segment": "금정~오이도",
+      "km": 26.0
+    },
+    {
+      "key": "gwacheon",
+      "tableOrder": 21,
+      "mapGroup": "간선",
+      "lineName": "과천선",
+      "segment": "금정~남태령",
+      "km": 14.4
+    },
+    {
+      "key": "bundang",
+      "tableOrder": 22,
+      "mapGroup": "간선",
+      "lineName": "분당선",
+      "segment": "왕십리~수원",
+      "km": 52.9
+    },
+    {
+      "key": "ilsan",
+      "tableOrder": 23,
+      "mapGroup": "간선",
+      "lineName": "일산선",
+      "segment": "지축~대화",
+      "km": 19.2
+    },
+    {
+      "key": "gyeonggang",
+      "tableOrder": 24,
+      "mapGroup": "간선",
+      "lineName": "경강선",
+      "segment": "판교~여주",
+      "km": 57.0
+    },
+    {
+      "key": "seohae-hongseong",
+      "tableOrder": 25,
+      "mapGroup": "간선",
+      "lineName": "서해선",
+      "segment": "홍성~서화성",
+      "km": 90.0
+    },
+    {
+      "key": "seohae-daegok-wonsi",
+      "tableOrder": 26,
+      "mapGroup": "간선",
+      "lineName": "서해선",
+      "segment": "대곡~원시",
+      "km": 41.8
+    },
+    {
+      "key": "seohae-daegok-neunggok-overlap",
+      "tableOrder": 27,
+      "mapGroup": "간선",
+      "lineName": "서해선(중복)",
+      "segment": "대곡~능곡",
+      "km": 1.8
+    },
+    {
+      "key": "branch-other",
+      "tableOrder": 28,
+      "mapGroup": "기타",
+      "lineName": "지선",
+      "segment": "81개 지선",
+      "km": 659.7
+    }
+  ]
+}

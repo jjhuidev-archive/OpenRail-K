@@ -1,8 +1,8 @@
 {
   "routeId": "conv-chungnam-loop",
   "verified": true,
-  "checkedAt": "2026-12-06",
-  "source": "코레일 충남내륙 묶음(천안~논산) — 황간은 경부 황간(hwanggan-gyeongbu)",
+  "checkedAt": "2026-12-09",
+  "source": "철도노선도(2026.1.1.).jpg",
   "notes": "잘못된 hwanggan slug 제거(2026-12-04). 스냅·예매 대조 전 verified false. 게이트 통과 2026-12-06: stops↔nodeIds, 최대 이탈 21m (≤200m), 스냅 품질 OK.",
   "stops": [
     {

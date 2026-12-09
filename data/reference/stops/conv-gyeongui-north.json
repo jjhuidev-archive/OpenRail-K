@@ -1,27 +1,99 @@
 {
   "routeId": "conv-gyeongui-north",
-  "verified": false,
-  "checkedAt": "2026-12-08",
+  "verified": true,
+  "checkedAt": "2026-12-09",
   "source": "철도노선도(2026.1.1.).jpg",
   "notes": "경의선 문산~서울. 임진강~행신 구간 역 보강(파주~능곡). 구정=운천.",
   "stops": [
-    { "order": 1, "name": "문산", "stationId": "munsan" },
-    { "order": 2, "name": "운천", "stationId": "gujeong" },
-    { "order": 3, "name": "임진강", "stationId": "imjingang" },
-    { "order": 4, "name": "파주", "stationId": "paju" },
-    { "order": 5, "name": "월롱", "stationId": "wollong" },
-    { "order": 6, "name": "금촌", "stationId": "geumchon" },
-    { "order": 7, "name": "금릉", "stationId": "geumneung" },
-    { "order": 8, "name": "운정", "stationId": "unjeong" },
-    { "order": 9, "name": "야당", "stationId": "yadang" },
-    { "order": 10, "name": "탄현", "stationId": "tanhyeon" },
-    { "order": 11, "name": "일산", "stationId": "ilsan" },
-    { "order": 12, "name": "풍산", "stationId": "pungsan" },
-    { "order": 13, "name": "백마", "stationId": "baengma" },
-    { "order": 14, "name": "곡산", "stationId": "goksan" },
-    { "order": 15, "name": "대곡", "stationId": "daegok" },
-    { "order": 16, "name": "능곡", "stationId": "neunggok" },
-    { "order": 17, "name": "행신", "stationId": "haengsin" },
-    { "order": 18, "name": "서울", "stationId": "seoul" }
+    {
+      "order": 1,
+      "name": "문산",
+      "stationId": "munsan"
+    },
+    {
+      "order": 2,
+      "name": "운천",
+      "stationId": "gujeong"
+    },
+    {
+      "order": 3,
+      "name": "임진강",
+      "stationId": "imjingang"
+    },
+    {
+      "order": 4,
+      "name": "파주",
+      "stationId": "paju"
+    },
+    {
+      "order": 5,
+      "name": "월롱",
+      "stationId": "wollong"
+    },
+    {
+      "order": 6,
+      "name": "금촌",
+      "stationId": "geumchon"
+    },
+    {
+      "order": 7,
+      "name": "금릉",
+      "stationId": "geumneung"
+    },
+    {
+      "order": 8,
+      "name": "운정",
+      "stationId": "unjeong"
+    },
+    {
+      "order": 9,
+      "name": "야당",
+      "stationId": "yadang"
+    },
+    {
+      "order": 10,
+      "name": "탄현",
+      "stationId": "tanhyeon"
+    },
+    {
+      "order": 11,
+      "name": "일산",
+      "stationId": "ilsan"
+    },
+    {
+      "order": 12,
+      "name": "풍산",
+      "stationId": "pungsan"
+    },
+    {
+      "order": 13,
+      "name": "백마",
+      "stationId": "baengma"
+    },
+    {
+      "order": 14,
+      "name": "곡산",
+      "stationId": "goksan"
+    },
+    {
+      "order": 15,
+      "name": "대곡",
+      "stationId": "daegok"
+    },
+    {
+      "order": 16,
+      "name": "능곡",
+      "stationId": "neunggok"
+    },
+    {
+      "order": 17,
+      "name": "행신",
+      "stationId": "haengsin"
+    },
+    {
+      "order": 18,
+      "name": "서울",
+      "stationId": "seoul"
+    }
   ]
 }

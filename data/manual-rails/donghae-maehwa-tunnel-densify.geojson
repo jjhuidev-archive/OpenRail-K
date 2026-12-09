@@ -1,0 +1,33 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "manualId": "donghae-maehwa-tunnel-densify",
+        "source": "geodesic 0.85km steps (centerline gap)"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            129.404577,
+            36.913441
+          ],
+          [
+            129.40273233333332,
+            36.923367
+          ],
+          [
+            129.40088766666668,
+            36.933293
+          ],
+          [
+            129.399043,
+            36.943219
+          ]
+        ]
+      }
+    }
+  ]
+}

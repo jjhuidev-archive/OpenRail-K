@@ -1,18 +1,59 @@
 {
   "routeId": "conv-gyeonggang-yeoju",
-  "verified": false,
-  "checkedAt": "2026-12-08",
+  "verified": true,
+  "checkedAt": "2026-12-09",
   "source": "철도노선도(2026.1.1.).jpg",
-  "notes": "2026-12-08 정본 경강선(판교~여주). OSM slug 4역→안정 id. 세종대왕릉은 korail-stations·MapNode 좌표 없음 — 부발~여주 사이 보류. 예매·시각표 미대조.",
+  "notes": "정본 경강선 10역(판교~여주). 세종대왕릉 OSM 5930629975·korail-stations 반영(2026-12-09).",
   "stops": [
-    { "order": 1, "name": "판교", "stationId": "pangyo" },
-    { "order": 2, "name": "삼동", "stationId": "samdong" },
-    { "order": 3, "name": "경기광주", "stationId": "gyeonggi-gwangju" },
-    { "order": 4, "name": "초월", "stationId": "chowol" },
-    { "order": 5, "name": "곤지암", "stationId": "gonjiam" },
-    { "order": 6, "name": "신둔도예촌", "stationId": "sindundoyechon" },
-    { "order": 7, "name": "이천", "stationId": "icheon" },
-    { "order": 8, "name": "부발", "stationId": "buphal" },
-    { "order": 9, "name": "여주", "stationId": "yeoju" }
+    {
+      "order": 1,
+      "name": "판교",
+      "stationId": "pangyo"
+    },
+    {
+      "order": 2,
+      "name": "삼동",
+      "stationId": "samdong"
+    },
+    {
+      "order": 3,
+      "name": "경기광주",
+      "stationId": "gyeonggi-gwangju"
+    },
+    {
+      "order": 4,
+      "name": "초월",
+      "stationId": "chowol"
+    },
+    {
+      "order": 5,
+      "name": "곤지암",
+      "stationId": "gonjiam"
+    },
+    {
+      "order": 6,
+      "name": "신둔도예촌",
+      "stationId": "sindundoyechon"
+    },
+    {
+      "order": 7,
+      "name": "이천",
+      "stationId": "icheon"
+    },
+    {
+      "order": 8,
+      "name": "부발",
+      "stationId": "buphal"
+    },
+    {
+      "order": 9,
+      "name": "세종대왕릉",
+      "stationId": "sejong-daewangneung"
+    },
+    {
+      "order": 10,
+      "name": "여주",
+      "stationId": "yeoju"
+    }
   ]
 }

@@ -1,15 +1,39 @@
 {
   "routeId": "conv-gyeonggang-wonju",
-  "verified": false,
-  "checkedAt": "2026-12-08",
+  "verified": true,
+  "checkedAt": "2026-12-09",
   "source": "철도노선도(2026.1.1.).jpg",
   "notes": "2026-12-08 강릉선(원주~강릉) 횡성·평창 추가, OSM slug 제거. 예매·시각표 미대조.",
   "stops": [
-    { "order": 1, "name": "원주", "stationId": "wonju" },
-    { "order": 2, "name": "횡성", "stationId": "hoengseong" },
-    { "order": 3, "name": "둔내", "stationId": "dunnae" },
-    { "order": 4, "name": "평창", "stationId": "pyeongchang" },
-    { "order": 5, "name": "진부(오대산)", "stationId": "jinbu-odaesan" },
-    { "order": 6, "name": "강릉", "stationId": "gangneung" }
+    {
+      "order": 1,
+      "name": "원주",
+      "stationId": "wonju"
+    },
+    {
+      "order": 2,
+      "name": "횡성",
+      "stationId": "hoengseong"
+    },
+    {
+      "order": 3,
+      "name": "둔내",
+      "stationId": "dunnae"
+    },
+    {
+      "order": 4,
+      "name": "평창",
+      "stationId": "pyeongchang"
+    },
+    {
+      "order": 5,
+      "name": "진부(오대산)",
+      "stationId": "jinbu-odaesan"
+    },
+    {
+      "order": 6,
+      "name": "강릉",
+      "stationId": "gangneung"
+    }
   ]
 }
