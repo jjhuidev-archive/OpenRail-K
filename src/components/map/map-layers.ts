@@ -336,9 +336,17 @@ const lineWidthExpr: ExpressionSpecification = [
 ];
 
 const casingWidthExpr: ExpressionSpecification = [
-  "*",
-  lineWidthExpr,
-  9 / 3.8,
+  "interpolate",
+  ["linear"],
+  ["zoom"],
+  5.5,
+  1.2 * (9 / 3.8),
+  8,
+  2.6 * (9 / 3.8),
+  10,
+  9,
+  14,
+  5.5 * (9 / 3.8),
 ];
 
 function applyRouteLineWidth(map: Map) {
@@ -411,7 +419,7 @@ async function fetchRailGeoJson(
   }
 }
 
-/** VWorld 철도중심선 우선, 없으면 OSM, 둘 다 없으면 역 직결 백드롭 */
+/** 국토지리정보원 철도중심선이 있으면 그 전국 선로만 깐다. 없으면 OSM, 둘 다 없으면 역 직결. */
 export async function loadOsmRailBackdrop(
   map: Map,
   beforeLayerId: string = LAYER_ROUTE_CASING,
@@ -419,7 +427,15 @@ export async function loadOsmRailBackdrop(
   const centerline = await fetchRailGeoJson(
     "/data/korea-rail-centerline.geojson",
   );
+  const centerlineSource = (
+    centerline as { meta?: { source?: string } } | null
+  )?.meta?.source;
   const osm = await fetchRailGeoJson("/data/korea-rail-backdrop.geojson");
+
+  if (centerline?.features?.length && centerlineSource === "ngii-rail-centerline") {
+    addBackdropLayer(map, centerline, beforeLayerId);
+    return true;
+  }
 
   if (centerline?.features?.length) {
     const merged: GeoJSON.FeatureCollection = {

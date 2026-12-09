@@ -18,7 +18,7 @@ export const phase7BranchStations = [
   st("neunggok", "능곡", 37.6189396, 126.8205157, "stop"),
   st("woljeong", "월정", 37.545545, 127.330327, "stop"),
   st("seowonju", "서원주", 37.3375, 127.918889, "stop"),
-  st("manjong", "만종", 37.311691, 127.943988, "stop"),
+  st("manjong", "만종", 37.356399, 127.896913, "stop"),
   st("sillim", "신림", 37.484722, 126.929722, "stop"),
   /** 구 수인선 승강장 — OSM/VWorld 선로 앵커(스냅 path 정합) */
   st("suin-anjeong", "안정", 37.236073, 126.786849, "stop"),
@@ -29,7 +29,7 @@ export const phase7BranchStations = [
   st("daegu-dongcheon", "동천", 35.880421, 128.629747, "stop"),
   st("pohang-yeongil", "영일", 36.010963, 129.377015, "stop"),
   st("pohang-heunghae", "흥해", 36.096885, 129.357631, "stop"),
-  st("honam-hampyeong", "함평", 35.065278, 126.515278, "stop"),
+  st("honam-hampyeong", "함평", 35.023917, 126.538829, "stop"),
   st("honam-muan", "무안", 34.990278, 126.473611, "stop"),
   st("honam-yeonggwang", "영광", 35.278056, 126.507222, "stop"),
   /** 시각표 오기 「구의」→ 중앙선 구리역(九里) */
@@ -40,4 +40,10 @@ export const phase7BranchStations = [
   st("taebaek-baejeon", "배전", 37.148517, 128.990282, "stop"),
   /** 태백선 창전 — VWorld/OSM 선로 앵커 */
   st("taebaek-changjeon", "창전", 37.142605, 128.995567, "stop"),
+  /** 정선선(관광) — 역사 좌표(위키·KRIC) */
+  st("baengnyeong-goji", "백룡가지", 37.170833, 128.976389, "stop"),
+  st("gohan", "고한", 37.199561, 128.853005, "stop"),
+  st("cheoram", "철암", 37.208056, 129.008889, "major"),
+  st("jeungseon", "정선", 37.375556, 128.845833, "major"),
+  st("auraji", "아우라지", 37.441667, 128.783333, "terminal"),
 ];

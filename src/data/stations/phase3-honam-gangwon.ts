@@ -14,7 +14,7 @@ export const phase3HonamGangwonStations = [
   st("danyang", "단양", 36.973247, 128.343701, "stop"),
   st("taebaek", "태백", 37.164457, 128.989784, "terminal"),
   st("yeongju", "영주", 36.805278, 128.628056, "major"),
-  st("andong", "안동", 36.574462, 128.674877, "major"),
+  st("andong", "안동", 36.562050, 128.731023, "major"),
   st("yeongcheon", "영천", 35.959045, 128.938891, "stop"),
   st("samcheok", "삼척", 37.4298811, 129.1785881, "terminal"),
   /** 시각표 「순천(중앙)」— 전라선 성산역 인근 */

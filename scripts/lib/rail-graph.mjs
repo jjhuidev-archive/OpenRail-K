@@ -2,8 +2,9 @@ import { haversineKm, nodeKey } from "./geo.mjs";
 
 /**
  * @param {import("geojson").FeatureCollection} collection
+ * @param {{ bridgeKm?: number }} [opts]
  */
-export function buildRailGraph(collection) {
+export function buildRailGraph(collection, opts = {}) {
   /** @type {Map<string, { lng: number, lat: number, id: number }>} */
   const keyToNode = new Map();
   /** @type {{ u: number, v: number, dist: number, coords: [number, number][] }[]} */
@@ -52,7 +53,7 @@ export function buildRailGraph(collection) {
     }
   }
 
-  connectNearbyNodes(nodes, edges, 0.12);
+  connectNearbyNodes(nodes, edges, opts.bridgeKm ?? 0.12);
 
   return { nodes, edges };
 }

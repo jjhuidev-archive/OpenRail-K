@@ -22,5 +22,5 @@ export const phase2CapitalStations = [
   st("bojeong", "보정", 37.319739, 127.106405, "stop"),
   st("osu", "오수", 37.209722, 127.073889, "stop"),
   st("gyeonggi-gwangju", "경기광주", 37.399722, 127.251389, "major"),
-  st("wonju", "원주", 37.316408, 127.922821, "major"),
+  st("wonju", "원주", 37.358250, 127.944163, "major"),
 ];

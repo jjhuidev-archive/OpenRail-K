@@ -12,6 +12,14 @@ export const phase5ChungcheongGyeongbukStations = [
   st("gyeongsan", "경산", 35.819315, 128.727547, "major"),
   st("uiseong", "의성", 36.35336, 128.693128, "stop"),
   st("gimcheon", "김천", 36.139303, 128.114872, "major"),
+  /** 경북선(김천~영주) — 역사 좌표(위키·KRIC) */
+  st("oksan", "옥산", 36.283291, 128.095064, "stop"),
+  st("cheongni-gyeongbuk", "청리", 36.338832, 128.128361, "stop"),
+  st("hamchang", "함창", 36.569871, 128.174674, "stop"),
+  st("jeomchon", "점촌", 36.595544, 128.203253, "major"),
+  st("yonggung", "용궁", 36.606820, 128.272788, "stop"),
+  st("gaepo", "개포", 36.627125, 128.328868, "stop"),
+  st("yecheon", "예천", 36.649025, 128.453983, "major"),
   st("sangju", "상주", 36.419172, 128.166902, "major"),
   /** 중부내륙선 종점(2024~) — slug mun-gyul 유지 */
   st("mun-gyul", "문경", 36.717939, 128.109184, "major"),

@@ -7,7 +7,7 @@ export const phase8Map2026Stations = [
   st("centum", "센텀", 35.172552, 129.134212, "major"),
   st("sinhaeundae", "신해운대", 35.182261, 129.174731, "major"),
   st("gijang", "기장", 35.242222, 129.218611, "stop"),
-  st("namchang", "남창", 35.317616, 129.252173, "stop"),
+  st("namchang", "남창", 35.417332, 129.283655, "stop"),
   st("taehwagang", "태화강", 35.5388089, 129.3540107, "major"),
   st("buk-ulsan", "북울산", 35.6148687, 129.3724491, "major"),
   st("seogyeongju", "서경주", 35.8846915, 129.1808636, "major"),
