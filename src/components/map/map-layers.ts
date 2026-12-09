@@ -740,9 +740,12 @@ export function applyFocusPaint(map: Map, focusRouteId: string | null) {
   }
 }
 
+const mapsWithBackgroundDismiss = new WeakSet<Map>();
+
 export function bindStationInteraction(
   map: Map,
   onSelectNode: (id: string) => void,
+  onClearSelection?: () => void,
 ) {
   const onHit = (e: MapLayerMouseEvent) => {
     const feature = e.features?.[0];
@@ -756,6 +759,17 @@ export function bindStationInteraction(
     });
     map.on("mouseleave", hitId, () => {
       map.getCanvas().style.cursor = "";
+    });
+  }
+
+  if (onClearSelection && !mapsWithBackgroundDismiss.has(map)) {
+    mapsWithBackgroundDismiss.add(map);
+    map.on("click", (e) => {
+      const layers = STATION_HIT_LAYER_IDS.filter((id) => map.getLayer(id));
+      if (layers.length === 0) return;
+      const hit = map.queryRenderedFeatures(e.point, { layers });
+      if (hit.length > 0) return;
+      onClearSelection();
     });
   }
 }

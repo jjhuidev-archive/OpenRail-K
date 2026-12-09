@@ -232,9 +232,14 @@
       "notes": "청량리~백마고지"
     },
     "conv-gyeongbuk": {
+      "lineKeys": ["gyeongbuk"],
+      "relation": "primary",
+      "notes": "김천~영주 정차역 10역(●)"
+    },
+    "conv-jungang-yeongju-andong": {
       "lineKeys": ["jungang"],
       "relation": "split",
-      "notes": "영주~안동 — 표 '경북선(김천~영주)'과 다른 중앙선 지선 구간"
+      "notes": "중앙선 영주~안동"
     },
     "conv-janghang": {
       "lineKeys": ["janghang"],
@@ -254,6 +259,26 @@
       "lineKeys": ["branch-other"],
       "relation": "planned",
       "branchName": "남부내륙철도"
+    },
+    "conv-samcheok": {
+      "lineKeys": ["branch-other"],
+      "relation": "branch",
+      "branchName": "삼척선"
+    },
+    "conv-jeongseon": {
+      "lineKeys": ["branch-other"],
+      "relation": "branch",
+      "branchName": "정선선"
+    },
+    "conv-ganggyeong": {
+      "lineKeys": ["branch-other"],
+      "relation": "branch",
+      "branchName": "강경선"
+    },
+    "conv-mangwoo": {
+      "lineKeys": ["branch-other"],
+      "relation": "branch",
+      "branchName": "망우선"
     }
   }
 }

@@ -1,9 +1,9 @@
 {
   "routeId": "conv-gyeongwon-south",
   "verified": true,
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-06",
   "source": "철도노선도(2026.1.1.).jpg",
-  "notes": "경원선(용산) 용산~평택지제. 영등포·화서·성환(path). 천안~지제 corridor splice. 2026-12-09 영등포↔수원 3앵커 Steiner로 화서 이탈 0m.",
+  "notes": "경원선(용산) 용산~평택지제. 영등포·화서·성환(path). 천안~지제 corridor splice. 2026-12-09 영등포↔수원 3앵커 Steiner로 화서 이탈 0m. 게이트 통과 2026-12-06: stops↔nodeIds, 최대 이탈 31m (≤200m), 스냅 품질 OK.",
   "stops": [
     {
       "order": 1,

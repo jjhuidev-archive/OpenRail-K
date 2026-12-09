@@ -1,0 +1,34 @@
+{
+  "routeId": "conv-jeongseon",
+  "verified": true,
+  "checkedAt": "2026-12-06",
+  "source": "철도노선도(2026.1.1.).jpg",
+  "notes": "정선선 관광철도. 정본 지선 예시·백룡가지~아우라지 정차 축. 게이트 통과 2026-12-06: stops↔nodeIds, 최대 이탈 0m (≤200m), 스냅 품질 OK.",
+  "stops": [
+    {
+      "order": 1,
+      "name": "백룡가지",
+      "stationId": "baengnyeong-goji"
+    },
+    {
+      "order": 2,
+      "name": "고한",
+      "stationId": "gohan"
+    },
+    {
+      "order": 3,
+      "name": "철암",
+      "stationId": "cheoram"
+    },
+    {
+      "order": 4,
+      "name": "정선",
+      "stationId": "jeungseon"
+    },
+    {
+      "order": 5,
+      "name": "아우라지",
+      "stationId": "auraji"
+    }
+  ]
+}

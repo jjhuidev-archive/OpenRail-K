@@ -36,6 +36,9 @@ SNAP_ROUTES=conv-honam-branch SNAP_BBOX=34.55,127.14,34.85,127.75 \
 | `yeongdong-andong-clip` | 영동 내륙 |
 | `jungang-wonju-clip` | 경의중앙·중앙 원주~제천 |
 | `donghae-uljin-clip` | 동해(KTX) 해안 |
+| `gyeongbuk-gimcheon-jeomchon-clip` · `gyeongbuk-jeomchon-yeongju-clip` | 경북선(김천~영주) |
+| `spine-samcheok-branch` · `samcheok-branch-clip` | 삼척선 |
+| `jeongseon-clip` · `jeongseon-spine` | 정선선 |
 
 병합 후 `snap:merge-if-better` / `snap:replace-suffix`로 해당 노선만 재스냅.
 

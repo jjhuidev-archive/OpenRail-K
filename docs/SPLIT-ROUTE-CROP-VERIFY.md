@@ -11,7 +11,8 @@
 
 - **split/compound** route **20**건 — crop 메타 **20/20** (`npm run audit:split-route-crops`)
 - 예외 메모:
-  - `conv-gyeongbuk`: 표 **경북선(김천~영주)** 과 다른 **중앙선 영주~안동** 구간
+  - `conv-jungang-yeongju-andong`: **중앙선 영주~안동** (구 `conv-gyeongbuk`)
+  - `conv-gyeongbuk`: 표 **경북선 김천~영주** 7역
   - `conv-seohae-hongseong`: 표 종점 **서화성** 명칭 — OpenRail **송산** 역은 동일 서해선 남부 축
 
 ## 명령

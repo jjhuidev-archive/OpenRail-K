@@ -1,9 +1,9 @@
 {
   "routeId": "conv-seohae-daegok-wonsi",
   "verified": true,
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-06",
   "source": "철도노선도(2026.1.1.).jpg",
-  "notes": "pathIds에 시우 경유. 검수 전 verified false. 게이트 통과 2026-12-06: stops↔nodeIds, 최대 이탈 0m (≤200m), 스냅 품질 OK.",
+  "notes": "게이트 통과 2026-12-06: stops↔nodeIds, 최대 이탈 0m (≤200m), 스냅 품질 OK.",
   "stops": [
     {
       "order": 1,

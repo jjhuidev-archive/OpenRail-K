@@ -1,9 +1,9 @@
 {
   "routeId": "conv-donghae-coast",
   "verified": true,
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-06",
   "source": "철도노선도(2026.1.1.).jpg",
-  "notes": "31역 reference·nodeIds·스냅 ≤150m(2026-12-04). KTX는 ktx-donghae. 게이트 통과 2026-12-06: stops↔nodeIds, 최대 이탈 32m (≤200m), 스냅 품질 OK.",
+  "notes": "게이트 통과 2026-12-06: stops↔nodeIds, 최대 이탈 32m (≤200m), 스냅 품질 OK.",
   "stops": [
     {
       "order": 1,

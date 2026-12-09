@@ -4,8 +4,6 @@ import { useState } from "react";
 import { RouteJourneyCard } from "@/components/layout/RouteJourneyCard";
 import { RailSearch } from "@/components/search/RailSearch";
 
-const DESIGN_DEFAULT_ROUTE_ID = "ktx-gyeongbu";
-
 type PanelTab = "routes" | "trains" | "favorites";
 
 export type MapDesktopPanelProps = {
@@ -24,7 +22,11 @@ export function MapDesktopPanel({
   onCollapse,
 }: MapDesktopPanelProps) {
   const [tab, setTab] = useState<PanelTab>("routes");
-  const journeyRouteId = focusRouteId ?? DESIGN_DEFAULT_ROUTE_ID;
+
+  const handlePickRoute = (routeId: string) => {
+    setTab("routes");
+    onPickRoute(routeId);
+  };
 
   return (
     <section className="ork-desktop-panel ork-side-panel" aria-label="메뉴">
@@ -37,25 +39,13 @@ export function MapDesktopPanel({
         >
           <MenuIcon />
         </button>
-        <RailSearch
-          variant="desktop-toolbar"
-          onPickStation={onPickStation}
-          onPickRoute={onPickRoute}
-        />
-        <button
-          type="button"
-          className="ork-panel-icon-btn ork-panel-icon-btn--search"
-          aria-label="검색"
-          onClick={() => {
-            document
-              .querySelector<HTMLInputElement>(
-                "[data-rail-search] input[type='search']",
-              )
-              ?.focus();
-          }}
-        >
-          <SearchIcon />
-        </button>
+        <div className="ork-panel-search-field">
+          <RailSearch
+            variant="desktop-toolbar"
+            onPickStation={onPickStation}
+            onPickRoute={handlePickRoute}
+          />
+        </div>
       </div>
 
       <div className="ork-panel-tabs" role="tablist" aria-label="패널 탭">
@@ -90,11 +80,17 @@ export function MapDesktopPanel({
 
       <div className="ork-desktop-panel__body">
         {tab === "routes" ? (
-          <RouteJourneyCard
-            routeId={journeyRouteId}
-            variant="desktop"
-            onViewRoute={() => onFocusRoute(journeyRouteId)}
-          />
+          focusRouteId ? (
+            <RouteJourneyCard
+              routeId={focusRouteId}
+              variant="desktop"
+              onViewRoute={() => onFocusRoute(focusRouteId)}
+            />
+          ) : (
+            <p className="ork-desktop-panel__placeholder">
+              상단 검색에서 역·노선을 선택하면 정차 목록이 표시됩니다.
+            </p>
+          )
         ) : (
           <p className="ork-desktop-panel__placeholder">
             {tab === "trains"
@@ -114,20 +110,6 @@ function MenuIcon() {
         d="M3 6H19M3 11H19M3 16H19"
         stroke="#1B2430"
         strokeWidth="2"
-        strokeLinecap="round"
-      />
-    </svg>
-  );
-}
-
-function SearchIcon() {
-  return (
-    <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden>
-      <circle cx="10" cy="10" r="6.5" stroke="#0B5BD3" strokeWidth="2.2" />
-      <path
-        d="M15 15L19 19"
-        stroke="#0B5BD3"
-        strokeWidth="2.2"
         strokeLinecap="round"
       />
     </svg>

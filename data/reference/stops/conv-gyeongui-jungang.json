@@ -1,9 +1,9 @@
 {
   "routeId": "conv-gyeongui-jungang",
   "verified": true,
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-06",
   "source": "철도노선도(2026.1.1.).jpg",
-  "notes": "경의·중앙 ITX: 문산~단양. 임진강~행신 역 보강(2026-12-08). 양평~월정 middle·원주~제천 corridor splice. 고명·삼곡·도담 보류.",
+  "notes": "경의·중앙 ITX: 문산~단양. 임진강~행신 역 보강(2026-12-08). 양평~월정 middle·원주~제천 corridor splice. 고명·삼곡·도담 보류. 게이트 통과 2026-12-06: stops↔nodeIds, 최대 이탈 25m (≤200m), 스냅 품질 OK.",
   "stops": [
     {
       "order": 1,

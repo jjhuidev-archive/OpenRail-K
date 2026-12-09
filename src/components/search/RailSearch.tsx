@@ -73,8 +73,13 @@ export function RailSearch({
   const mobile = variant === "mobile";
   const toolbar = variant === "desktop-toolbar";
 
+  const rootClass =
+    toolbar || mobile
+      ? "relative min-w-0 w-full flex-1 basis-0"
+      : "relative w-full min-w-0";
+
   return (
-    <div className="relative min-w-0 flex-1" data-rail-search>
+    <div className={rootClass} data-rail-search>
       <label
         htmlFor={inputId}
         className={mobile || toolbar ? "sr-only" : "ork-field-label"}

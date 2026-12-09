@@ -120,6 +120,13 @@ export const viaCatalog: Record<string, Omit<MapNode, "kind"> & { kind: "via" }>
     geo: { lat: 34.85, lng: 128.55 },
     kind: "via",
   },
+  /** 경부선 김천역 북측 경북선 분기 */
+  "via-gyeongbuk-gimcheon-jct": {
+    id: "via-gyeongbuk-gimcheon-jct",
+    name: "김천 경북선 분기",
+    geo: { lat: 36.152, lng: 128.128 },
+    kind: "via",
+  },
   /** 중앙선 영주~안동 (2021 이설 구간) */
   "via-gyeongbuk-yeongju-andong": {
     id: "via-gyeongbuk-yeongju-andong",

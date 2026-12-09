@@ -1,11 +1,11 @@
 # 런칭 게이트 `verified` 현황
 
-기준: `data/reference/stops/*.json` **52노선** + 고속 META. **`npm run audit:reference-verified`** 로 stops↔nodeIds·역 이탈(≤200m)·스냅 품질 재검증.
+기준: `data/reference/stops/*.json` **57노선** + 고속 META. **`npm run audit:reference-verified`** 로 stops↔nodeIds·역 이탈(≤200m)·스냅 품질 재검증.
 
 | 구분 | verified | 비고 |
 |------|----------|------|
 | `lines.json` 런칭 5노선 | **5/5** | 전역 오픈 문구 게이트 (`launch-gate.ts`) |
-| 전체 reference stops | **52/52** | 2026-12-06 게이트 일괄 통과 |
+| 전체 reference stops | **57/57** | 2026-12-10 강경·망우·호남지선·경북 역 좌표 정합 |
 
 ## 런칭 5노선 (lines.json)
 
@@ -19,7 +19,7 @@
 
 **전역 오픈**: lines.json **5/5 verified** — UI 문구 게이트 해제.
 
-## 자동 검수 게이트 (52노선 공통)
+## 자동 검수 게이트 (57노선 공통)
 
 1. `reference.stops[].stationId` === effective `nodeIds` (순서 포함)
 2. 각 역–스냅 경로 최대 이탈 **≤200m**

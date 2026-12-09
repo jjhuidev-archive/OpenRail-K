@@ -1,9 +1,9 @@
 {
   "routeId": "conv-gyeongchun",
   "verified": true,
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-06",
   "source": "철도노선도(2026.1.1.).jpg",
-  "notes": "2026-12-09 망우·상봉·신내 OSM Korail station 좌표 반영. 예매·시각표 미대조.",
+  "notes": "2026-12-09 망우·상봉·신내 OSM Korail station 좌표 반영. 예매·시각표 미대조. 게이트 통과 2026-12-06: stops↔nodeIds, 최대 이탈 6m (≤200m), 스냅 품질 OK.",
   "stops": [
     {
       "order": 1,

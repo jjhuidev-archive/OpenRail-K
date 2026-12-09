@@ -4,8 +4,8 @@
   "summary": {
     "mapBranchLineCount": 81,
     "mapBranchLineKm": 659.7,
-    "openRailBranchRoutes": 14,
-    "namedPassengerBranchesDocumented": 14,
+    "openRailBranchRoutes": 18,
+    "namedPassengerBranchesDocumented": 18,
     "notes": "81개는 화물·기지·삼각·연결선 포함. OpenRail은 여객·지도 표시 가능 지선만 routeId로 보유."
   },
   "branches": [
@@ -110,7 +110,7 @@
       "lineName": "중앙선",
       "parentTrunkKey": "jungang",
       "segment": "영주~안동(표 경북선과 별도)",
-      "routeIds": ["conv-gyeongbuk"],
+      "routeIds": ["conv-jungang-yeongju-andong"],
       "mapRelation": "split"
     },
     {
@@ -120,10 +120,41 @@
       "segment": "상주~동대구",
       "routeIds": ["conv-daegaya"],
       "mapRelation": "split"
+    },
+    {
+      "key": "samcheok-branch",
+      "lineName": "삼척선",
+      "parentTrunkKey": "donghae",
+      "segment": "삼척~삼척해변",
+      "routeIds": ["conv-samcheok"],
+      "mapRelation": "branch"
+    },
+    {
+      "key": "jeongseon",
+      "lineName": "정선선",
+      "parentTrunkKey": "taebaek",
+      "segment": "백룡가지~아우라지",
+      "routeIds": ["conv-jeongseon"],
+      "mapRelation": "branch"
+    },
+    {
+      "key": "ganggyeong-line",
+      "lineName": "강경선",
+      "parentTrunkKey": "honam",
+      "segment": "강경~연무대",
+      "routeIds": ["conv-ganggyeong"],
+      "mapRelation": "branch"
+    },
+    {
+      "key": "mangwoo-line",
+      "lineName": "망우선",
+      "parentTrunkKey": "gyeongchun",
+      "segment": "망우~광운대",
+      "routeIds": ["conv-mangwoo"],
+      "mapRelation": "branch"
     }
   ],
   "mapOnlyBranchExamples": [
-    "강경선",
     "옥구선",
     "익산삼각선",
     "군산화물선",
@@ -133,10 +164,7 @@
     "진해선",
     "용산삼각선",
     "대구선",
-    "정선선",
-    "삼척선",
-    "망우선",
     "교외선"
   ],
-  "reconcileNote": "mapOnlyBranchExamples는 정본 도면·철도거리표 지선 예시. 81−14 OpenRail route ≈ 화물/기지/삼각 전수 — 지도 레이어 미포함이 정상."
+  "reconcileNote": "mapOnlyBranchExamples는 정본 도면·철도거리표 지선 예시. 81−16 OpenRail branch catalog ≈ 화물/기지/삼각 미포함이 정상."
 }

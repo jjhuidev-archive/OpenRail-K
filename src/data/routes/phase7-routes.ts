@@ -169,4 +169,36 @@ export const phase7Routes = [
     ],
     ["무궁화", "ITX"],
   ),
+  conventionalRoute(
+    "conv-samcheok",
+    "삼척선",
+    "삼척",
+    ["samcheok", "samcheokhaebeon"],
+    ["무궁화", "ITX"],
+  ),
+  {
+    ...conventionalRoute(
+      "conv-jeongseon",
+      "정선선",
+      "정선",
+      ["baengnyeong-goji", "gohan", "cheoram", "jeungseon", "auraji"],
+      ["무궁화"],
+    ),
+    densify: false,
+  },
+  conventionalRoute(
+    "conv-ganggyeong",
+    "강경선",
+    "강경",
+    ["ganggyeong", "chaeun-ganggyeong", "yeonmudae"],
+    ["무궁화"],
+  ),
+  conventionalRoute(
+    "conv-mangwoo",
+    "망우선",
+    "망우",
+    ["mangwoo", "sangbong", "kwangwoon"],
+    ["무궁화", "ITX"],
+    ["mangwoo", "sangbong", "kwangwoon"],
+  ),
 ];

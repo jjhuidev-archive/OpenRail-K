@@ -40,11 +40,11 @@
       "note": "상주~동대구 — 중앙선(도담~경주) 내 구간"
     },
     {
-      "routeId": "conv-gyeongbuk",
+      "routeId": "conv-jungang-yeongju-andong",
       "parentLineKey": "jungang",
       "cropRef": null,
       "subsetVerified": true,
-      "note": "영주~안동. 표 #17 경북선(김천~영주)과 구간 불일치 — 의도적 route명"
+      "note": "영주~안동(구 conv-gyeongbuk)"
     },
     {
       "routeId": "conv-gyeongui-jungang",

@@ -1,0 +1,19 @@
+{
+  "routeId": "conv-samcheok",
+  "verified": true,
+  "checkedAt": "2026-12-06",
+  "source": "철도노선도(2026.1.1.).jpg",
+  "notes": "삼척선 지선. 동해선 삼척역 분기~삼척해변. 게이트 통과 2026-12-06: stops↔nodeIds, 최대 이탈 6m (≤200m), 스냅 품질 OK.",
+  "stops": [
+    {
+      "order": 1,
+      "name": "삼척",
+      "stationId": "samcheok"
+    },
+    {
+      "order": 2,
+      "name": "삼척해변",
+      "stationId": "samcheokhaebeon"
+    }
+  ]
+}

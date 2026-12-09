@@ -10,7 +10,6 @@ import { MapMobileChrome } from "@/components/layout/MapMobileChrome";
 import { MapMobileNav } from "@/components/layout/MapMobileNav";
 import { MapSidePanel } from "@/components/layout/MapSidePanel";
 import { KorailOfficialLegend } from "@/components/map/KorailOfficialLegend";
-import { MapToolButton } from "@/components/map/MapToolButton";
 import { findRouteById, isValidRouteId } from "@/lib/route-focus";
 import type { MapTheme } from "@/lib/map-styles";
 
@@ -49,7 +48,6 @@ export function MapExperience() {
   const [showSr, setShowSr] = useState(true);
   const [showConstruction, setShowConstruction] = useState(true);
   const [userLocationToken, setUserLocationToken] = useState(0);
-  const [capitalInsetToken, setCapitalInsetToken] = useState(0);
   const [locationNotice, setLocationNotice] = useState<string | null>(null);
   const locationNoticeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [stationFocusToken, setStationFocusToken] = useState(0);
@@ -99,10 +97,6 @@ export function MapExperience() {
     setUserLocationToken((token) => token + 1);
   }, []);
 
-  const onGoToCapitalInset = useCallback(() => {
-    setCapitalInsetToken((token) => token + 1);
-  }, []);
-
   useEffect(() => {
     return () => {
       if (locationNoticeTimer.current) {
@@ -114,6 +108,10 @@ export function MapExperience() {
   const onPickStation = useCallback((nodeId: string) => {
     setSelectedNodeId(nodeId);
     setStationFocusToken((token) => token + 1);
+  }, []);
+
+  const onClearStation = useCallback(() => {
+    setSelectedNodeId(null);
   }, []);
 
   const onPickRoute = useCallback(
@@ -159,10 +157,10 @@ export function MapExperience() {
             showConventional={showConventional}
             showConstruction={showConstruction}
             userLocationToken={userLocationToken}
+            onRequestUserLocation={onGoToUserLocation}
             onUserLocationError={onUserLocationError}
             stationFocusToken={stationFocusToken}
             routeFocusToken={routeFocusToken}
-            capitalInsetToken={capitalInsetToken}
           />
           <div className="pointer-events-none absolute inset-0 z-[5]">
             <div className="ork-map-overlay-stack pointer-events-none absolute bottom-[calc(5.5rem+env(safe-area-inset-bottom,0px))] left-2 flex max-w-[min(100%,14rem)] flex-col gap-2 md:bottom-4">
@@ -174,30 +172,11 @@ export function MapExperience() {
         </div>
       }
       mapChrome={
-        selectedNodeId ? null : (
-          <div className="map-my-location-chrome pointer-events-none flex flex-col items-center gap-2">
-            {locationNotice ? (
-              <p
-                className="pointer-events-auto max-w-[min(100%,18rem)] rounded-lg bg-ork-ink/90 px-3 py-2 text-center text-xs leading-snug text-white shadow-md"
-                role="status"
-              >
-                {locationNotice}
-              </p>
-            ) : null}
-            <div className="pointer-events-auto flex flex-col gap-2">
-              <MapToolButton
-                onClick={onGoToCapitalInset}
-                label="수도권"
-                className="shadow-[var(--ork-chrome-shadow)]"
-              />
-              <MapToolButton
-                onClick={onGoToUserLocation}
-                label="현재 위치로 보기"
-                variant="icon"
-              />
-            </div>
-          </div>
-        )
+        locationNotice ? (
+          <p className="map-location-notice" role="status">
+            {locationNotice}
+          </p>
+        ) : null
       }
       mobileChrome={
         <MapMobileChrome
@@ -230,7 +209,10 @@ export function MapExperience() {
       }
       mobileFooter={
         <>
-          <MapMobileBottomSheet selectedNodeId={selectedNodeId} />
+          <MapMobileBottomSheet
+            selectedNodeId={selectedNodeId}
+            onDismiss={onClearStation}
+          />
           <MapMobileNav />
         </>
       }

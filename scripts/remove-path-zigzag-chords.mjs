@@ -15,6 +15,7 @@ const ROUTES = process.env.ZIGZAG_ROUTES === "all"
   ? Object.keys(JSON.parse(readFileSync(SNAPPED, "utf8")))
   : [
       "conv-gyeongbuk",
+      "conv-jungang-yeongju-andong",
       "conv-donghae-coast",
       "conv-yeongdong",
       "conv-yeongdong-full",

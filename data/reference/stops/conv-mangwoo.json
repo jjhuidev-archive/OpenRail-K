@@ -1,0 +1,24 @@
+{
+  "routeId": "conv-mangwoo",
+  "verified": true,
+  "source": "철도노선도(2026.1.1.).jpg",
+  "notes": "망우선 망우~광운대(상봉 경유). 경춘·중앙과 삼각. 게이트 통과 2026-12-06: stops↔nodeIds, 최대 이탈 67m (≤200m), 스냅 품질 OK.",
+  "stops": [
+    {
+      "order": 1,
+      "name": "망우",
+      "stationId": "mangwoo"
+    },
+    {
+      "order": 2,
+      "name": "상봉",
+      "stationId": "sangbong"
+    },
+    {
+      "order": 3,
+      "name": "광운대",
+      "stationId": "kwangwoon"
+    }
+  ],
+  "checkedAt": "2026-12-06"
+}

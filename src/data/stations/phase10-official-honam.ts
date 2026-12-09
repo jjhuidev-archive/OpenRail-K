@@ -9,6 +9,8 @@ export const phase10OfficialHonamStations = [
   st("gyeryong", "계룡", 36.2724063, 127.2665313, "stop"),
   st("yeonsan", "연산", 36.2119554, 127.2009309, "stop"),
   st("ganggyeong", "강경", 36.1548371, 127.0172715, "stop"),
+  st("chaeun-ganggyeong", "채운", 36.181515, 127.041785, "stop"),
+  st("yeonmudae", "연무대", 36.128611, 127.082778, "stop"),
   st("hamyeol", "함열", 36.0801666, 126.9565697, "stop"),
   st("sintaein", "신태인", 35.6877264, 126.8841325, "stop"),
   st("baegyangsa", "백양사", 35.4317191, 126.80776, "stop"),
@@ -21,4 +23,5 @@ export const phase10OfficialHonamStations = [
   st("mongtan", "몽탄", 34.9298291, 126.5037002, "stop"),
   st("illo", "일로", 34.8485411, 126.4770913, "stop"),
   st("imseongri", "임성리", 34.8204653, 126.435209, "stop"),
+  st("kwangwoon", "광운대", 37.623889, 127.060833, "major"),
 ];

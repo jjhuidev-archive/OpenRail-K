@@ -1,9 +1,9 @@
 {
   "routeId": "conv-gyeongbu-main",
   "verified": true,
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-06",
   "source": "철도노선도(2026.1.1.).jpg",
-  "notes": "2026-12-08 소역 OSM slug 8곳→안정 id. 궤적 병목 밀양~삼랑진(~4.7km, VWorld clip·spine 시도). 정본 전수 대조·예매 미대조.",
+  "notes": "2026-12-08 소역 OSM slug 8곳→안정 id. 궤적 병목 밀양~삼랑진(~4.7km, VWorld clip·spine 시도). 정본 전수 대조·예매 미대조. 게이트 통과 2026-12-06: stops↔nodeIds, 최대 이탈 47m (≤200m), 스냅 품질 OK.",
   "stops": [
     {
       "order": 1,

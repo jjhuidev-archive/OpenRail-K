@@ -34,6 +34,10 @@ OpenRail-K **52 `routeId`** 는 지도·스냅·reference 단위 묶음이다. �
 | conv-yeongdong / conv-yeongdong-full | 영동선 분할 표현 | |
 | conv-jungang-full | 중앙선 (왕십리~단양) | 2026-12-08 28역·태백선 제외 |
 | conv-gyeongbu-main | 경부선 본선 41역 | 소역 OSM slug → 안정 id |
+| conv-gyeongbuk | 경북선 (김천~영주) | 10역 정차 ● (2026-12-09 교정) |
+| conv-jungang-yeongju-andong | 중앙선 (영주~안동) | 2역 — 구 routeId `conv-gyeongbuk` |
+| conv-samcheok | 삼척선 | 삼척~삼척해변 2역 |
+| conv-jeongseon | 정선선 | 백룡가지~아우라지 5역 |
 | conv-gyeonggang-yeoju | 경강선 (판교~여주) | 10역(세종대왕릉 포함, 2026-12-09) |
 | conv-honam | 호남선 (용산~목포) | 35역 전수 (2026-12-09) |
 | conv-yeongdong / conv-yeongdong-full | 영동선 (동대구~강릉) | 32역, 동해 해안 축 (2026-12-09) |
@@ -68,7 +72,7 @@ OpenRail **52 `routeId`** 는 위 표 행과 **1:1이 아니다** — `data/refe
 ## 81지선 (`기타 81개 지선 659.7km`)
 
 - 카탈로그: `data/reference/korail-map-branch-lines-2026.json`
-- OpenRail이 다루는 여객·지도 지선 **14 branch 엔트리** (화물·기지·삼각 **67+** 는 레이어 미포함이 정상)
+- OpenRail이 다루는 여객·지도 지선 **16 branch 엔트리** (화물·기지·삼각 **65+** 는 레이어 미포함이 정상)
 - `route-line-mapping.csv` 의 `branchLineKey` 로 연결
 
 ## 분할 노선 crop

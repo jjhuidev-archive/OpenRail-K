@@ -1,9 +1,9 @@
 {
   "routeId": "conv-jungbu-naeryuk",
   "verified": true,
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-06",
   "source": "철도노선도(2026.1.1.).jpg",
-  "notes": "가남·증평 OSM slug→안정 id(korail 좌표). 문경=mun-gyul. 예매·시각표 미대조.",
+  "notes": "가남·증평 OSM slug→안정 id(korail 좌표). 문경=mun-gyul. 예매·시각표 미대조. 게이트 통과 2026-12-06: stops↔nodeIds, 최대 이탈 28m (≤200m), 스냅 품질 OK.",
   "stops": [
     {
       "order": 1,

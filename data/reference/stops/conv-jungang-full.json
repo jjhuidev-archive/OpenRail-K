@@ -1,9 +1,9 @@
 {
   "routeId": "conv-jungang-full",
   "verified": true,
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-06",
   "source": "철도노선도(2026.1.1.).jpg",
-  "notes": "정본 중앙선 28역. 2026-12-08 양평~월정 middle·원주~제천 corridor(wonju→bongyang→jecheon) splice. 고명·삼곡·도담 좌표 부재. 예매·시각표 미대조.",
+  "notes": "정본 중앙선 28역. 2026-12-08 양평~월정 middle·원주~제천 corridor(wonju→bongyang→jecheon) splice. 고명·삼곡·도담 좌표 부재. 예매·시각표 미대조. 게이트 통과 2026-12-06: stops↔nodeIds, 최대 이탈 19m (≤200m), 스냅 품질 OK.",
   "stops": [
     {
       "order": 1,

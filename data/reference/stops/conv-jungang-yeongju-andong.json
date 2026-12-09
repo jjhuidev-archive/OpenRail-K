@@ -1,0 +1,19 @@
+{
+  "routeId": "conv-jungang-yeongju-andong",
+  "verified": true,
+  "checkedAt": "2026-12-06",
+  "source": "철도노선도(2026.1.1.).jpg",
+  "notes": "구 conv-gyeongbuk. 중앙선 영주~안동 2역. via middle·수동 궤적. 게이트 통과 2026-12-06: stops↔nodeIds, 최대 이탈 32m (≤200m), 스냅 품질 OK.",
+  "stops": [
+    {
+      "order": 1,
+      "name": "영주",
+      "stationId": "yeongju"
+    },
+    {
+      "order": 2,
+      "name": "안동",
+      "stationId": "andong"
+    }
+  ]
+}

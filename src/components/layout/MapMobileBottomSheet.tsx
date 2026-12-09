@@ -8,10 +8,12 @@ import {
 
 type MapMobileBottomSheetProps = {
   selectedNodeId: string | null;
+  onDismiss?: () => void;
 };
 
 export function MapMobileBottomSheet({
   selectedNodeId,
+  onDismiss,
 }: MapMobileBottomSheetProps) {
   if (!selectedNodeId) return null;
 
@@ -26,7 +28,19 @@ export function MapMobileBottomSheet({
       <article className="map-mobile-sheet__station">
         <div className="station-callout__head">
           <h2 className="station-callout__title">{stationDisplayName(node)}</h2>
-          <span className="station-callout__badge">정차</span>
+          <div className="station-callout__head-actions">
+            <span className="station-callout__badge">정차</span>
+            {onDismiss ? (
+              <button
+                type="button"
+                className="station-callout__close"
+                aria-label="역 선택 닫기"
+                onClick={onDismiss}
+              >
+                <span aria-hidden="true">×</span>
+              </button>
+            ) : null}
+          </div>
         </div>
         <p className="station-callout__subtitle">{stationRouteSubtitle(routes)}</p>
       </article>

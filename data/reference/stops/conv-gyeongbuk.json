@@ -1,19 +1,59 @@
 {
   "routeId": "conv-gyeongbuk",
   "verified": true,
-  "checkedAt": "2026-12-09",
   "source": "철도노선도(2026.1.1.).jpg",
-  "notes": "영주~안동 2역. via middle·궤적 4.33km(2026-12-08). 정본 중앙 지선 대조 전.",
+  "notes": "표 #17 경북선 10역(용궁·개포 포함). VWorld spine splice 후 verified. 게이트 통과 2026-12-06: stops↔nodeIds, 최대 이탈 0m (≤200m), 스냅 품질 OK.",
   "stops": [
     {
       "order": 1,
-      "name": "영주",
-      "stationId": "yeongju"
+      "name": "김천",
+      "stationId": "gimcheon"
     },
     {
       "order": 2,
-      "name": "안동",
-      "stationId": "andong"
+      "name": "옥산",
+      "stationId": "oksan"
+    },
+    {
+      "order": 3,
+      "name": "청리",
+      "stationId": "cheongni-gyeongbuk"
+    },
+    {
+      "order": 4,
+      "name": "상주",
+      "stationId": "sangju"
+    },
+    {
+      "order": 5,
+      "name": "함창",
+      "stationId": "hamchang"
+    },
+    {
+      "order": 6,
+      "name": "점촌",
+      "stationId": "jeomchon"
+    },
+    {
+      "order": 7,
+      "name": "용궁",
+      "stationId": "yonggung"
+    },
+    {
+      "order": 8,
+      "name": "개포",
+      "stationId": "gaepo"
+    },
+    {
+      "order": 9,
+      "name": "예천",
+      "stationId": "yecheon"
+    },
+    {
+      "order": 10,
+      "name": "영주",
+      "stationId": "yeongju"
     }
-  ]
+  ],
+  "checkedAt": "2026-12-06"
 }

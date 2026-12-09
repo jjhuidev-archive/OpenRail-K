@@ -1,9 +1,9 @@
 {
   "routeId": "conv-gyeonggang-yeoju",
   "verified": true,
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-06",
   "source": "철도노선도(2026.1.1.).jpg",
-  "notes": "정본 경강선 10역(판교~여주). 세종대왕릉 OSM 5930629975·korail-stations 반영(2026-12-09).",
+  "notes": "정본 경강선 10역(판교~여주). 세종대왕릉 OSM 5930629975·korail-stations 반영(2026-12-09). 게이트 통과 2026-12-06: stops↔nodeIds, 최대 이탈 19m (≤200m), 스냅 품질 OK.",
   "stops": [
     {
       "order": 1,

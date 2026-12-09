@@ -1,9 +1,9 @@
 {
   "routeId": "conv-gyeongui-north",
   "verified": true,
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-06",
   "source": "철도노선도(2026.1.1.).jpg",
-  "notes": "경의선 문산~서울. 임진강~행신 구간 역 보강(파주~능곡). 구정=운천.",
+  "notes": "경의선 문산~서울. 임진강~행신 구간 역 보강(파주~능곡). 구정=운천. 게이트 통과 2026-12-06: stops↔nodeIds, 최대 이탈 25m (≤200m), 스냅 품질 OK.",
   "stops": [
     {
       "order": 1,

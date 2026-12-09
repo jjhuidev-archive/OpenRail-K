@@ -32,7 +32,7 @@ export function MapMobileChrome({
   return (
     <div className="pointer-events-none flex w-full flex-col gap-2.5 bg-transparent pt-[max(1rem,env(safe-area-inset-top))]">
       <div className="pointer-events-auto px-4">
-        <div className="ork-mobile-search-shell">
+        <div className="ork-mobile-search-shell w-full min-w-0">
           <SearchIcon />
           <RailSearch
             variant="mobile"

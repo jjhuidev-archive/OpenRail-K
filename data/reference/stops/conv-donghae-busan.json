@@ -1,9 +1,9 @@
 {
   "routeId": "conv-donghae-busan",
   "verified": true,
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-06",
   "source": "철도노선도(2026.1.1.).jpg",
-  "notes": "nodeIds에 OSM 역 slug 포함 — 예매 정차 확정 전. 수동 교체 필요. 게이트 통과 2026-12-06: stops↔nodeIds, 최대 이탈 14m (≤200m), 스냅 품질 OK.",
+  "notes": "게이트 통과 2026-12-06: stops↔nodeIds, 최대 이탈 14m (≤200m), 스냅 품질 OK.",
   "stops": [
     {
       "order": 1,

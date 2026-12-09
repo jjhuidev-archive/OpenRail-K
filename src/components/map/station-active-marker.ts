@@ -10,6 +10,7 @@ const MARKER_WRAPPER_CLASS = "station-active-marker";
 
 export type StationCalloutOptions = {
   routes: RailRoute[];
+  onClose?: () => void;
 };
 
 function escapeHtml(text: string): string {
@@ -37,13 +38,20 @@ function buildMarkerElement(
       <div class="station-callout">
         <div class="station-callout__head">
           <b class="station-callout__title">${title}</b>
-          <span class="station-callout__badge">정차</span>
+          <div class="station-callout__head-actions">
+            <span class="station-callout__badge">정차</span>
+            <button type="button" class="station-callout__close" aria-label="역 선택 닫기">
+              <span aria-hidden="true">×</span>
+            </button>
+          </div>
         </div>
         <div class="station-callout__subtitle">${subtitle}</div>
       </div>
       <div class="station-active-marker__pin-wrap" aria-hidden="true"></div>
     </div>
   `;
+
+  wireCloseButton(root, callout.onClose);
 
   const pinWrap = root.querySelector(".station-active-marker__pin-wrap");
   if (pinWrap) {
@@ -60,6 +68,16 @@ function buildMarkerElement(
   return root;
 }
 
+function wireCloseButton(root: HTMLElement, onClose?: () => void): void {
+  const button = root.querySelector<HTMLButtonElement>(".station-callout__close");
+  if (!button) return;
+  button.onclick = (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+    onClose?.();
+  };
+}
+
 function updateCalloutContent(
   root: HTMLElement,
   node: MapNode,
@@ -69,6 +87,7 @@ function updateCalloutContent(
   const subtitle = root.querySelector(".station-callout__subtitle");
   if (title) title.textContent = stationDisplayName(node);
   if (subtitle) subtitle.textContent = stationRouteSubtitle(callout.routes);
+  wireCloseButton(root, callout.onClose);
 }
 
 export function syncStationActiveMarker(

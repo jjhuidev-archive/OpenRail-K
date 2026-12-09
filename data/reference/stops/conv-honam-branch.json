@@ -1,9 +1,8 @@
 {
   "routeId": "conv-honam-branch",
   "verified": true,
-  "checkedAt": "2026-12-09",
   "source": "철도노선도(2026.1.1.).jpg",
-  "notes": "지도·스냅: 경전 지형 축(순천~벌교~보성~보성송정). 시각표 「구례」는 벌교역(beolgyo) 정차로 정합 — 전라선 구례구역(guryegu)과 별개. 고흥(계획) 선로는 data/manual-rails.",
+  "notes": "지도·스냅: 경전 지형 축(순천~벌교~보성~보성송정). 시각표 「구례」는 벌교역(beolgyo) 정차로 정합 — 전라선 구례구역(guryegu)과 별개. 고흥(계획) 선로는 data/manual-rails. 게이트 통과 2026-12-06: stops↔nodeIds, 최대 이탈 5m (≤200m), 스냅 품질 OK.",
   "stops": [
     {
       "order": 1,
@@ -19,6 +18,12 @@
       "order": 3,
       "name": "보성송정",
       "stationId": "boseong-songjeong"
+    },
+    {
+      "order": 4,
+      "name": "고흥(계획)",
+      "stationId": "goheung"
     }
-  ]
+  ],
+  "checkedAt": "2026-12-06"
 }

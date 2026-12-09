@@ -1,0 +1,24 @@
+{
+  "routeId": "conv-ganggyeong",
+  "verified": true,
+  "source": "철도노선도(2026.1.1.).jpg",
+  "notes": "강경선(호남 강경 분기~연무대). 여객 희소·화물 위주. 게이트 통과 2026-12-06: stops↔nodeIds, 최대 이탈 124m (≤200m), 스냅 품질 OK.",
+  "stops": [
+    {
+      "order": 1,
+      "name": "강경",
+      "stationId": "ganggyeong"
+    },
+    {
+      "order": 2,
+      "name": "채운",
+      "stationId": "chaeun-ganggyeong"
+    },
+    {
+      "order": 3,
+      "name": "연무대",
+      "stationId": "yeonmudae"
+    }
+  ],
+  "checkedAt": "2026-12-06"
+}
