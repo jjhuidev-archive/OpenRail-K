@@ -34,7 +34,8 @@ npm run generate:route-line-mapping
 | 81지선 OpenRail 보유분 | `korail-map-branch-lines-2026.json` (14 branch · `branchLineKey`) |
 | split/compound crop | `split-route-crop-verify.json` · `docs/SPLIT-ROUTE-CROP-VERIFY.md` |
 | `npm run audit:launch` | 전 게이트 일괄 |
-| git | 커밋 완료 후 push는 요청 시 |
+| Phase B UX | 범례·수도권 inset·역간 km |
+| git | push 완료 (Phase B 커밋 별도) |
 
 ---
 

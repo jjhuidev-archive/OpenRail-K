@@ -17,6 +17,7 @@ import {
   KOREA_MIN_ZOOM,
   MAP_LOCAL_IDEOGRAPH_FONTS,
 } from "@/lib/map-bounds";
+import { CAPITAL_INSET_BOUNDS } from "@/lib/capital-inset-bounds";
 import { applyKoreanBasemapLabels } from "@/lib/map-basemap-labels";
 import { MAP_STYLE_URLS, type MapTheme } from "@/lib/map-styles";
 import {
@@ -46,6 +47,8 @@ export type GeographicRailMapProps = {
   stationFocusToken?: number;
   /** 노선 강조 시 구간 맞춤 */
   routeFocusToken?: number;
+  /** 증가할 때마다 수도권 inset 구역으로 이동 */
+  capitalInsetToken?: number;
 };
 
 export function GeographicRailMap({
@@ -62,6 +65,7 @@ export function GeographicRailMap({
   onUserLocationError,
   stationFocusToken = 0,
   routeFocusToken = 0,
+  capitalInsetToken = 0,
 }: GeographicRailMapProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<Map | null>(null);
@@ -298,6 +302,19 @@ export function GeographicRailMap({
       roll: 0,
     });
   }, [routeFocusToken, focusRouteId]);
+
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !mapReadyRef.current || capitalInsetToken === 0) return;
+    map.fitBounds(CAPITAL_INSET_BOUNDS, {
+      padding: 32,
+      maxZoom: 11,
+      duration: 650,
+      bearing: 0,
+      pitch: 0,
+      roll: 0,
+    });
+  }, [capitalInsetToken]);
 
   return (
     <div className="absolute inset-0">

@@ -670,8 +670,21 @@ body {
   box-sizing: border-box;
 }
 
-.ork-route-journey__status {
+.ork-route-journey__meta {
   margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.ork-route-journey__km {
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ork-muted);
+}
+
+.ork-route-journey__status {
   font-size: 12px;
   color: var(--ork-muted);
 }
@@ -973,5 +986,85 @@ body {
     opacity: 1;
     transform: translateY(0) scale(1);
   }
+}
+
+/* 코레일 노선도 범례 (Phase B) */
+.ork-korail-legend {
+  border-radius: 12px;
+  border: 1px solid var(--ork-border);
+  background: rgb(255 255 255 / 0.94);
+  box-shadow: var(--ork-chrome-shadow);
+  font-size: 11px;
+  color: var(--ork-ink);
+  backdrop-filter: blur(6px);
+}
+
+.ork-korail-legend__summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 8px 10px;
+  font-weight: 600;
+}
+
+.ork-korail-legend__summary::-webkit-details-marker {
+  display: none;
+}
+
+.ork-korail-legend__list {
+  margin: 0;
+  padding: 0 10px 8px;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ork-korail-legend__item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  line-height: 1.35;
+}
+
+.ork-korail-legend__line {
+  flex-shrink: 0;
+  width: 28px;
+  height: 0;
+  border-radius: 1px;
+}
+
+.ork-korail-legend__line--hsr {
+  border-top: 4px solid #d62828;
+}
+
+.ork-korail-legend__line--conventional {
+  border-top: 3px solid var(--ork-korail);
+}
+
+.ork-korail-legend__line--planned {
+  border-top: 3px dashed var(--ork-accent);
+}
+
+.ork-korail-legend__station {
+  flex-shrink: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2px solid var(--ork-ink);
+  background: var(--ork-surface);
+}
+
+.ork-korail-legend__station--major {
+  width: 12px;
+  height: 12px;
+  border-width: 2px;
+  box-shadow: 0 0 0 2px var(--ork-surface);
+}
+
+.ork-korail-legend__foot {
+  margin: 0;
+  padding: 0 10px 8px;
+  font-size: 10px;
+  color: var(--ork-muted);
 }
 

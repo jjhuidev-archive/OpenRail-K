@@ -13,5 +13,6 @@
 | 코레일 표↔route 매핑 문서 | OK — `OFFICIAL-LINE-MAPPING.md` |
 | 분할 노선 crop 검수 | OK — `SPLIT-ROUTE-CROP-VERIFY.md` |
 | `npm run audit:launch` | 전체 게이트 |
+| Phase B UX | 범례·수도권 버튼·노선 카드 km |
 
-**운영**: [`docs/NEXT-WORK-PROMPT.md`](NEXT-WORK-PROMPT.md) · push는 원격 반영 시 별도 요청.
+**운영**: [`docs/NEXT-WORK-PROMPT.md`](NEXT-WORK-PROMPT.md)

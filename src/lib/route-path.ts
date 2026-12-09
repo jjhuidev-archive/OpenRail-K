@@ -14,7 +14,7 @@ function toRad(deg: number) {
   return (deg * Math.PI) / 180;
 }
 
-function haversineKm(a: [number, number], b: [number, number]) {
+export function haversineKm(a: [number, number], b: [number, number]) {
   const [lng1, lat1] = a;
   const [lng2, lat2] = b;
   const dLat = toRad(lat2 - lat1);
@@ -33,6 +33,14 @@ function interpolate(
   const [lng1, lat1] = a;
   const [lng2, lat2] = b;
   return [lng1 + (lng2 - lng1) * t, lat1 + (lat2 - lat1) * t];
+}
+
+export function polylineLengthKm(coords: [number, number][]): number {
+  let sum = 0;
+  for (let i = 0; i < coords.length - 1; i++) {
+    sum += haversineKm(coords[i], coords[i + 1]);
+  }
+  return sum;
 }
 
 export function densifyPath(

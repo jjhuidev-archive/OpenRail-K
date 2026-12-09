@@ -2,6 +2,12 @@
 
 import { nodeMap } from "@/data/network";
 import { findRouteById } from "@/lib/route-focus";
+import {
+  haversineKm,
+  polylineLengthKm,
+  buildRoutePath,
+  stationDisplayLngLat,
+} from "@/lib/route-path";
 import type { MapNode, RailRoute } from "@/types/rail";
 
 type RouteJourneyCardProps = {
@@ -29,6 +35,9 @@ export function RouteJourneyCard({
 
   const title = journeyTitle(stations);
   const badge = journeyBadge(route);
+  const routePath = buildRoutePath(route, nodes);
+  const totalKm = polylineLengthKm(routePath);
+  const segmentKm = segmentKmToNext(stations, nodes);
 
   const rootClass =
     variant === "desktop"
@@ -66,11 +75,12 @@ export function RouteJourneyCard({
             key={station.id}
             station={station}
             stopKind={stopKind(station, index, stations.length)}
+            nextKm={segmentKm[index]}
           />
         ))}
       </ol>
       <p className="ork-route-journey__note">
-        예시 데이터 · 실제 정차 정보 연결 예정
+        선로 길이 약 {totalKm.toFixed(1)} km (스냅 경로 합) · 역간은 지리 추정
       </p>
     </div>
   );
@@ -99,12 +109,28 @@ function stopKind(station: MapNode, index: number, total: number): StopKind {
   return "pass";
 }
 
+function segmentKmToNext(
+  stations: MapNode[],
+  nodes: ReturnType<typeof nodeMap>,
+): (number | null)[] {
+  return stations.map((station, index) => {
+    if (index >= stations.length - 1) return null;
+    const next = stations[index + 1];
+    const a = stationDisplayLngLat(station.id, nodes);
+    const b = stationDisplayLngLat(next.id, nodes);
+    if (!a || !b) return null;
+    return haversineKm(a, b);
+  });
+}
+
 function JourneyStop({
   station,
   stopKind,
+  nextKm,
 }: {
   station: MapNode;
   stopKind: StopKind;
+  nextKm: number | null;
 }) {
   const isStop = stopKind === "stop";
 
@@ -119,14 +145,19 @@ function JourneyStop({
         aria-hidden
       />
       <span className={isStop ? undefined : "text-ork-muted"}>{station.name}</span>
-      <span
-        className={
-          isStop
-            ? "ork-route-journey__status ork-route-journey__status--stop"
-            : "ork-route-journey__status"
-        }
-      >
-        {isStop ? "정차" : "경유"}
+      <span className="ork-route-journey__meta">
+        {nextKm != null ? (
+          <span className="ork-route-journey__km">+{nextKm.toFixed(1)} km</span>
+        ) : null}
+        <span
+          className={
+            isStop
+              ? "ork-route-journey__status ork-route-journey__status--stop"
+              : "ork-route-journey__status"
+          }
+        >
+          {isStop ? "정차" : "경유"}
+        </span>
       </span>
     </li>
   );
