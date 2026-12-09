@@ -66,6 +66,10 @@ npm run generate:route-line-mapping
 
 ## 5. 세션 메모
 
+### 2026-12-09 (커밋)
+
+- `6922b47` — 정본 정합·매핑·궤적 일괄 (`npm run audit:launch` 통과)
+
 ### 2026-12-09 (문서·107노선 매핑 마감)
 
 - `korail-map-line-table-2026.json` · `route-official-line-map.json` · `korail-map-branch-lines-2026.json`
