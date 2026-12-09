@@ -20,6 +20,10 @@ const TABLE = join(__dirname, "../data/reference/korail-map-line-table-2026.json
 
 type LineFeature = Feature<LineString | MultiLineString>;
 
+type NgiiCenterlineCollection = FeatureCollection & {
+  meta?: { source?: string };
+};
+
 const EXTRA_NAMES: Record<string, string[]> = {
   "gyeongbu-hsr": ["경부고속철도"],
   "honam-hsr": ["호남고속철도"],
@@ -177,8 +181,10 @@ function shouldReplace(
 }
 
 function main() {
-  const centerline = JSON.parse(readFileSync(CENTERLINE, "utf8")) as FeatureCollection;
-  if (centerline.meta && (centerline as { meta?: { source?: string } }).meta?.source !== "ngii-rail-centerline") {
+  const centerline = JSON.parse(
+    readFileSync(CENTERLINE, "utf8"),
+  ) as NgiiCenterlineCollection;
+  if (centerline.meta?.source && centerline.meta.source !== "ngii-rail-centerline") {
     console.error("centerline is not the NGII ingest. Run ingest:ngii-centerline first.");
     process.exit(1);
   }
