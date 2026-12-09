@@ -67,41 +67,73 @@
       "notes": "정본 고속선 적색 누적 km(서울 기준). 시흥연결선 종점 기점과 수치계 다를 수 있음."
     },
     "conv-donghae-coast": {
-      "lineRef": "동해선 부산진 기점(표 310.7km) — OpenRail 해안 축",
-      "originStationId": "taehwagang",
-      "sourceCrop": "정본 동해 해안 crop(2026-12-09)",
-      "byStationId": {
-        "taehwagang": 68.4,
-        "buk-ulsan": 78.1,
-        "seogyeongju": 122.9,
-        "angang": 133.7,
-        "pohang": 149.7,
-        "wolpo": 165.0,
-        "jangsa": 174.1,
-        "ganggu": 181.7,
-        "yeongdeok": 188.3,
-        "yeonghae": 202.9,
-        "goraebul": 210.2,
-        "hupo": 219.6,
-        "pyeonghae": 224.9,
-        "giseong": 231.9,
-        "maehwa": 242.8,
-        "uljin": 254.0,
-        "jukbyeon": 261.8,
-        "heungbu": 268.2,
-        "okwon": 278.7,
-        "imwon": 285.0,
-        "geundeok": 294.6,
-        "samcheok": 310.7
-      },
-      "notes": "경주·흥해·영일·삼척해변~강릉은 기점 전환(삼척선·영동)으로 별도 보강. 부산진 기점 파란 표기."
+      "lineRef": "동해·영동 해안 축 (OpenRail 31역)",
+      "sourceCrop": "docs/reference/crop-map-chainage/donghae-ulsan-pohang.jpg 등",
+      "segments": [
+        {
+          "id": "donghae-busanjin",
+          "lineRef": "동해선 부산진 기점",
+          "originStationId": "taehwagang",
+          "byStationId": {
+            "taehwagang": 68.4,
+            "buk-ulsan": 78.1,
+            "gyeongju": 115.7,
+            "seogyeongju": 122.9,
+            "angang": 133.7,
+            "pohang": 149.7,
+            "pohang-heunghae": 155.8,
+            "pohang-yeongil": 160.5,
+            "wolpo": 165.0,
+            "jangsa": 174.1,
+            "ganggu": 181.7,
+            "yeongdeok": 188.3,
+            "yeonghae": 202.9,
+            "goraebul": 210.2,
+            "hupo": 219.6,
+            "pyeonghae": 224.9,
+            "giseong": 231.9,
+            "maehwa": 242.8,
+            "uljin": 254.0,
+            "jukbyeon": 261.8,
+            "heungbu": 268.2,
+            "okwon": 278.7,
+            "imwon": 285.0,
+            "geundeok": 294.6,
+            "samcheok": 310.7
+          }
+        },
+        {
+          "id": "yeongdong-gangneung",
+          "lineRef": "영동선(영주 기점 파란) 해안 꼬리",
+          "originStationId": "donghae",
+          "byStationId": {
+            "donghae": 147.6,
+            "mukho": 153.6,
+            "jeongdongjin": 176.5,
+            "gangneung": 223.2
+          }
+        }
+      ],
+      "notes": "삼척해변·추암은 삼척선(동해기점) 역순 km라 별도 미표기. 경주 115.7·흥해·영일은 정본·포항~월포 보간."
     },
     "conv-gyeongbu-main": {
       "lineRef": "경부선 서울~부산 (표 441.7km)",
       "originStationId": "seoul",
-      "sourceCrop": "정본 경부 축 crop(2026-12-09)",
+      "sourceCrop": "docs/reference/crop-map-chainage/gyeongbu-capital-inset-hires.jpg · gyeongbu-cheonan-daejeon.jpg",
       "byStationId": {
         "seoul": 0,
+        "yeongdeungpo": 9.1,
+        "anyang": 22.7,
+        "suwon": 41.5,
+        "osan": 56.5,
+        "seojeong-ri": 66.5,
+        "pyeongtaek": 75.0,
+        "seonghwan": 84.4,
+        "cheonan": 96.6,
+        "jeonui": 114.9,
+        "jochiwon": 129.3,
+        "bugang": 139.8,
+        "sintanjin": 151.9,
         "daejeon": 166.3,
         "okcheon": 182.5,
         "iwon": 190.8,
@@ -131,7 +163,17 @@
         "sasang": 430.3,
         "busan": 441.7
       },
-      "notes": "영등포~천안 구간·신탄진 등은 수도권 crop 별도 전사 예정. 대전 166.3~부산 441.7은 정본 파란 km."
+      "notes": "수도권·천안~신탄진: 정본 수도권 inset + 충청 crop 파란 km. 이후 구간은 동일 출처."
+    },
+    "planned-gangneung-jejin": {
+      "lineRef": "강릉~제진(건설) · 동해북부선 표기",
+      "originStationId": "gangneung",
+      "sourceCrop": "docs/reference/crop-map-chainage/donghae-bukbu-jejin-v3.jpg",
+      "byStationId": {
+        "gangneung": 223.2,
+        "jejin": 234.3
+      },
+      "notes": "강릉은 영동 적색 223.2. 제진은 점선 종점·동해북부선 제진~강호 11.1km를 합산(223.2+11.1)한 표시용."
     }
   }
 }

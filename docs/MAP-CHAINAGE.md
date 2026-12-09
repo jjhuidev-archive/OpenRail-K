@@ -6,7 +6,8 @@
 |------|------|
 | `data/reference/map-chainage-km.json` | routeId → `byStationId` 누적 km |
 | `src/lib/reference-chainage.ts` | 앱 조회 |
-| `npm run audit:map-chainage` | chainage ↔ `reference/stops` 정합 · 정차 순 **단조 증가** |
+| `npm run audit:map-chainage` | chainage ↔ `reference/stops` · **구간(segments)별** 단조 증가 |
+| `docs/reference/crop-map-chainage/` | 전사용 정본 crop 아카이브 |
 
 ## 보강 방법
 
@@ -18,16 +19,16 @@
 
 | routeId | 역 수 (stops) | chainage | 비고 |
 |---------|---------------|----------|------|
-| `conv-gyeongbu-main` | 41 | 29 | 서울·대전~부산; 수도권 소역 미입력 |
+| `conv-gyeongbu-main` | 41 | **41** | 서울 기점 전수 (inset+충청 crop) |
 | `ktx-gyeongbu` | 10 | 10 | 전수 |
-| `conv-donghae-coast` | 31 | 22 | 부산진 기점 해안; 경주·영동 꼬리 미입력 |
+| `conv-donghae-coast` | 31 | **27** | 동해+영동 2구간; 삼척해변·추암 미표기 |
 | `conv-gyeonggang-yeoju` | 10 | 10 | (런칭 외) |
 | `conv-gyeongchun` | 21 | 20 | 상봉 보류 |
-| `planned-gangneung-jejin` | 2 | 0 | 점선·전사 보류 |
+| `planned-gangneung-jejin` | 2 | 2 | 강릉 223.2 · 제진(건설) |
 | `planned-nambu-inland` | 7 | 0 | 공사 점선 |
 
 전체 **52** reference 노선 중 chainage 보유는 `npm run audit:map-chainage`의 `covered N`으로 확인.
 
 ## 복합 노선 주의
 
-동일 `routeId` 안에서 **기점이 바뀌는** 구간(동해선→삼척선→영동선 등)은 한 번에 단조 증가가 안 될 수 있다. 구간별로 나눠 넣거나, 전환 구간 역은 생략한다.
+`segments[]`로 기점이 다른 구간을 나눈다. UI **Δ km**는 **같은 segment 안** 연속 역에만 노선도 Δ를 표시한다.

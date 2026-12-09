@@ -1,5 +1,5 @@
 /**
- * map-chainage-km ↔ reference/stops stationId 정합 + 단조 증가
+ * map-chainage-km ↔ reference/stops stationId 정합 + 구간별 단조 증가
  * npm run audit:map-chainage
  */
 import { readFileSync, readdirSync } from "node:fs";
@@ -9,16 +9,35 @@ const root = join(import.meta.dirname, "..");
 const CHAINAGE_PATH = join(root, "data/reference/map-chainage-km.json");
 const STOPS_DIR = join(root, "data/reference/stops");
 
+type ChainSeg = { id: string; byStationId: Record<string, number>; originStationId?: string };
+type ChainRoute = {
+  byStationId?: Record<string, number>;
+  originStationId?: string;
+  segments?: ChainSeg[];
+};
+
+function expandSegments(chain: ChainRoute): ChainSeg[] {
+  if (chain.segments?.length) return chain.segments;
+  if (chain.byStationId) {
+    return [
+      {
+        id: "main",
+        byStationId: chain.byStationId,
+        originStationId: chain.originStationId,
+      },
+    ];
+  }
+  return [];
+}
+
 const doc = JSON.parse(readFileSync(CHAINAGE_PATH, "utf8")) as {
-  routes: Record<
-    string,
-    { byStationId: Record<string, number>; originStationId?: string }
-  >;
+  routes: Record<string, ChainRoute>;
 };
 
 let exitCode = 0;
 
 for (const [routeId, chain] of Object.entries(doc.routes)) {
+  const segments = expandSegments(chain);
   const stopPath = join(STOPS_DIR, `${routeId}.json`);
   let ref: { stops: { stationId: string }[] };
   try {
@@ -30,43 +49,39 @@ for (const [routeId, chain] of Object.entries(doc.routes)) {
   }
 
   const refIds = new Set(ref.stops.map((s) => s.stationId));
-  for (const sid of Object.keys(chain.byStationId)) {
-    if (!refIds.has(sid)) {
-      console.error(`unknown stationId in chainage: ${routeId} · ${sid}`);
-      exitCode = 1;
+  for (const seg of segments) {
+    for (const sid of Object.keys(seg.byStationId)) {
+      if (!refIds.has(sid)) {
+        console.error(`unknown stationId in chainage: ${routeId} · ${sid} (${seg.id})`);
+        exitCode = 1;
+      }
     }
-  }
-
-  if (chain.originStationId && !refIds.has(chain.originStationId)) {
-    console.error(`originStationId not in stops: ${routeId}`);
-    exitCode = 1;
-  }
-
-  const originKm = chain.originStationId
-    ? chain.byStationId[chain.originStationId]
-    : undefined;
-  if (
-    chain.originStationId &&
-    originKm !== undefined &&
-    originKm !== 0 &&
-    originKm !== Math.min(...Object.values(chain.byStationId))
-  ) {
-    console.warn(
-      `warn: origin ${chain.originStationId} km=${originKm} (expected 0 or min) @ ${routeId}`,
-    );
-  }
-
-  let prev: number | null = null;
-  for (const stop of ref.stops) {
-    const km = chain.byStationId[stop.stationId];
-    if (km == null) continue;
-    if (prev != null && km < prev - 0.05) {
-      console.error(
-        `non-monotonic km along stops: ${routeId} · ${stop.stationId} ${km} < ${prev}`,
+    const originKm = seg.originStationId
+      ? seg.byStationId[seg.originStationId]
+      : undefined;
+    if (
+      seg.originStationId &&
+      originKm !== undefined &&
+      originKm !== 0 &&
+      originKm !== Math.min(...Object.values(seg.byStationId))
+    ) {
+      console.warn(
+        `warn: origin ${seg.originStationId} km=${originKm} (expected 0 or min) @ ${routeId}/${seg.id}`,
       );
-      exitCode = 1;
     }
-    prev = km;
+
+    let prev: number | null = null;
+    for (const stop of ref.stops) {
+      const km = seg.byStationId[stop.stationId];
+      if (km == null) continue;
+      if (prev != null && km < prev - 0.05) {
+        console.error(
+          `non-monotonic km: ${routeId}/${seg.id} · ${stop.stationId} ${km} < ${prev}`,
+        );
+        exitCode = 1;
+      }
+      prev = km;
+    }
   }
 }
 
