@@ -684,6 +684,18 @@ body {
   color: var(--ork-muted);
 }
 
+.ork-route-journey__km--map {
+  font-weight: 600;
+  color: var(--ork-korail);
+}
+
+.ork-route-journey__map-km {
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  color: var(--ork-korail);
+}
+
 .ork-route-journey__status {
   font-size: 12px;
   color: var(--ork-muted);

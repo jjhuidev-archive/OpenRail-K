@@ -3,6 +3,13 @@
 import { nodeMap } from "@/data/network";
 import { findRouteById } from "@/lib/route-focus";
 import {
+  officialChainageMeta,
+  officialDeltaKm,
+  officialMapKm,
+  officialRouteExtentKm,
+  hasOfficialChainage,
+} from "@/lib/reference-chainage";
+import {
   haversineKm,
   polylineLengthKm,
   buildRoutePath,
@@ -36,8 +43,10 @@ export function RouteJourneyCard({
   const title = journeyTitle(stations);
   const badge = journeyBadge(route);
   const routePath = buildRoutePath(route, nodes);
-  const totalKm = polylineLengthKm(routePath);
-  const segmentKm = segmentKmToNext(stations, nodes);
+  const pathKm = polylineLengthKm(routePath);
+  const officialExtent = officialRouteExtentKm(route.id);
+  const segmentKm = segmentKmToNext(route.id, stations, nodes);
+  const chainMeta = officialChainageMeta(route.id);
 
   const rootClass =
     variant === "desktop"
@@ -76,11 +85,22 @@ export function RouteJourneyCard({
             station={station}
             stopKind={stopKind(station, index, stations.length)}
             nextKm={segmentKm[index]}
+            mapKm={officialMapKm(route.id, station.id)}
           />
         ))}
       </ol>
       <p className="ork-route-journey__note">
-        선로 길이 약 {totalKm.toFixed(1)} km (스냅 경로 합) · 역간은 지리 추정
+        {hasOfficialChainage(route.id) ? (
+          <>
+            노선도 누적 km ({chainMeta?.lineRef ?? "정본"}) · 미기재 역은 지리
+            추정
+            {officialExtent != null
+              ? ` · 표 구간 약 ${officialExtent.toFixed(1)} km`
+              : ""}
+          </>
+        ) : (
+          <>선로 약 {pathKm.toFixed(1)} km (스냅) · 역간 지리 추정</>
+        )}
       </p>
     </div>
   );
@@ -109,17 +129,24 @@ function stopKind(station: MapNode, index: number, total: number): StopKind {
   return "pass";
 }
 
+type SegmentHint = { km: number; source: "map" | "geo" };
+
 function segmentKmToNext(
+  routeId: string,
   stations: MapNode[],
   nodes: ReturnType<typeof nodeMap>,
-): (number | null)[] {
+): (SegmentHint | null)[] {
   return stations.map((station, index) => {
     if (index >= stations.length - 1) return null;
     const next = stations[index + 1];
+    const official = officialDeltaKm(routeId, station.id, next.id);
+    if (official != null && official > 0) {
+      return { km: official, source: "map" };
+    }
     const a = stationDisplayLngLat(station.id, nodes);
     const b = stationDisplayLngLat(next.id, nodes);
     if (!a || !b) return null;
-    return haversineKm(a, b);
+    return { km: haversineKm(a, b), source: "geo" };
   });
 }
 
@@ -127,10 +154,12 @@ function JourneyStop({
   station,
   stopKind,
   nextKm,
+  mapKm,
 }: {
   station: MapNode;
   stopKind: StopKind;
-  nextKm: number | null;
+  nextKm: SegmentHint | null;
+  mapKm?: number;
 }) {
   const isStop = stopKind === "stop";
 
@@ -144,10 +173,26 @@ function JourneyStop({
         }
         aria-hidden
       />
-      <span className={isStop ? undefined : "text-ork-muted"}>{station.name}</span>
+      <span className={isStop ? undefined : "text-ork-muted"}>
+        {station.name}
+        {mapKm != null ? (
+          <span className="ork-route-journey__map-km"> {mapKm.toFixed(1)}</span>
+        ) : null}
+      </span>
       <span className="ork-route-journey__meta">
         {nextKm != null ? (
-          <span className="ork-route-journey__km">+{nextKm.toFixed(1)} km</span>
+          <span
+            className={
+              nextKm.source === "map"
+                ? "ork-route-journey__km ork-route-journey__km--map"
+                : "ork-route-journey__km"
+            }
+            title={
+              nextKm.source === "map" ? "노선도 거리" : "지리 추정 거리"
+            }
+          >
+            +{nextKm.km.toFixed(1)} km
+          </span>
         ) : null}
         <span
           className={

@@ -35,6 +35,7 @@ npm run generate:route-line-mapping
 | split/compound crop | `split-route-crop-verify.json` · `docs/SPLIT-ROUTE-CROP-VERIFY.md` |
 | `npm run audit:launch` | 전 게이트 일괄 |
 | Phase B UX | 범례·수도권 inset·역간 km |
+| 노선도 누적 km | `map-chainage-km.json` (경강 여주 10역) · [`docs/MAP-CHAINAGE.md`](MAP-CHAINAGE.md) |
 | git | push 완료 (Phase B 커밋 별도) |
 
 ---

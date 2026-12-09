@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "source": "docs/reference/철도노선도(2026.1.1.).jpg",
+  "asOf": "2026-01-01",
+  "unit": "km",
+  "description": "노선도에 적힌 누적 거리(기점→역). routeId별 stationId 키.",
+  "routes": {
+    "conv-gyeonggang-yeoju": {
+      "lineRef": "경강선 판교~여주 (표 57.0km)",
+      "originStationId": "pangyo",
+      "byStationId": {
+        "pangyo": 0,
+        "samdong": 8.9,
+        "gyeonggi-gwangju": 13.8,
+        "chowol": 18.8,
+        "gonjiam": 23.7,
+        "sindundoyechon": 30.5,
+        "icheon": 38.3,
+        "buphal": 42.8,
+        "sejong-daewangneung": 51.1,
+        "yeoju": 56.5
+      }
+    }
+  }
+}
