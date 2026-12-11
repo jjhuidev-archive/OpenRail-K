@@ -1,0 +1,54 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "manualId": "snap-segment-spine-yeongdong-maehwa-uljin",
+        "region": "spine-yeongdong-maehwa-uljin",
+        "source": "conv-donghae-coast maehwa→uljin"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            129.40978685873273,
+            36.88280697670108
+          ],
+          [
+            129.407316,
+            36.9011553
+          ],
+          [
+            129.4045771,
+            36.9134407
+          ],
+          [
+            129.399043,
+            36.943219
+          ],
+          [
+            129.3997914,
+            36.9635149
+          ],
+          [
+            129.39911997663728,
+            36.97479075845037
+          ],
+          [
+            129.39844486461166,
+            36.976156265794216
+          ],
+          [
+            129.39678200416836,
+            36.97927881920239
+          ],
+          [
+            129.3955139230006,
+            36.9816569291508
+          ]
+        ]
+      }
+    }
+  ]
+}

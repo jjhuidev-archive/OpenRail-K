@@ -7,6 +7,7 @@ OSM/Overpass 공백·단절 구간용. `public/data/korea-rail-backdrop.geojson`
 - 현행 경전선은 **벌교·득량·보성** 축까지 VWorld centerline에 존재.
 - **고흥(계획)** 역은 제5차 국가철도망(벌교~고흥~녹동) 후보이며, 기존 지선 선로 그래프와 **미연결**.
 - `npm run fetch:honam-goheung-rails` — 2×2 타일 Overpass(실패 시 `--tile=N`).
+- `spine-seohae-coast-corridor.geojson` · `spine-chuncheon-sokcho-corridor.geojson` — 계획선 corridor (`STEP_KM=0.25`, via 4점 · `snap-splice-corridor` 대상, 2026-12-11).
 
 Overpass 불가 시:
 
@@ -38,6 +39,7 @@ SNAP_ROUTES=conv-honam-branch SNAP_BBOX=34.55,127.14,34.85,127.75 \
 | `donghae-uljin-clip` | 동해(KTX) 해안 |
 | `gyeongbuk-gimcheon-jeomchon-clip` · `gyeongbuk-jeomchon-yeongju-clip` | 경북선(김천~영주) |
 | `spine-samcheok-branch` · `samcheok-branch-clip` | 삼척선 |
+| `honam-goheung-refresh` | 경전 보성~고흥(계획) 국소 centerline |
 | `jeongseon-clip` · `jeongseon-spine` | 정선선 |
 
 병합 후 `snap:merge-if-better` / `snap:replace-suffix`로 해당 노선만 재스냅.

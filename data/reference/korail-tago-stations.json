@@ -1,0 +1,2451 @@
+{
+  "source": "국토부 TAGO TrainInfo GetCtyAcctoTrainSttnList",
+  "fetchedAt": "2026-12-11T14:35:03.301Z",
+  "count": 349,
+  "mappedToOpenRail": 252,
+  "stations": [
+    {
+      "nodeId": "NAT280090",
+      "name": "가남",
+      "cityCode": "31",
+      "cityName": "경기도",
+      "stationId": "ganam"
+    },
+    {
+      "nodeId": "NAT140576",
+      "name": "가평",
+      "cityCode": "31",
+      "cityName": "경기도",
+      "stationId": "gapyeong"
+    },
+    {
+      "nodeId": "NAT012054",
+      "name": "각계",
+      "cityCode": "33",
+      "cityName": "충청북도",
+      "stationId": "gakgye"
+    },
+    {
+      "nodeId": "NAT280212",
+      "name": "감곡장호원",
+      "cityCode": "33",
+      "cityName": "충청북도",
+      "stationId": "osm-9104562711"
+    },
+    {
+      "nodeId": "NAT030607",
+      "name": "강경",
+      "cityCode": "34",
+      "cityName": "충청남도",
+      "stationId": "ganggyeong"
+    },
+    {
+      "nodeId": "NAT8B0671",
+      "name": "강구",
+      "cityCode": "37",
+      "cityName": "경상북도",
+      "stationId": "ganggu"
+    },
+    {
+      "nodeId": "NAT601936",
+      "name": "강릉",
+      "cityCode": "32",
+      "cityName": "강원특별자치도",
+      "stationId": "gangneung"
+    },
+    {
+      "nodeId": "NAT470446",
+      "name": "강진",
+      "cityCode": "36",
+      "cityName": "전라남도",
+      "stationId": "gangjin"
+    },
+    {
+      "nodeId": "NAT140701",
+      "name": "강촌",
+      "cityCode": "32",
+      "cityName": "강원특별자치도",
+      "stationId": "gangchon"
+    },
+    {
+      "nodeId": "NAT300733",
+      "name": "개포",
+      "cityCode": "37",
+      "cityName": "경상북도",
+      "stationId": "gaepo"
+    },
+    {
+      "nodeId": "NATC10325",
+      "name": "검암",
+      "cityCode": "23",
+      "cityName": "인천광역시",
+      "stationId": "osm-5919544721"
+    },
+    {
+      "nodeId": "NAT013395",
+      "name": "경산",
+      "cityCode": "37",
+      "cityName": "경상북도",
+      "stationId": "gyeongsan"
+    },
+    {
+      "nodeId": "NATH13421",
+      "name": "경주",
+      "cityCode": "37",
+      "cityName": "경상북도",
+      "stationId": "gyeongju"
+    },
+    {
+      "nodeId": "NAT030254",
+      "name": "계룡",
+      "cityCode": "34",
+      "cityName": "충청남도",
+      "stationId": "gyeryong"
+    },
+    {
+      "nodeId": "NAT752102",
+      "name": "고래불",
+      "cityCode": "37",
+      "cityName": "경상북도",
+      "stationId": "goraebul"
+    },
+    {
+      "nodeId": "NAT650828",
+      "name": "고한",
+      "cityCode": "32",
+      "cityName": "강원특별자치도",
+      "stationId": "gohan"
+    },
+    {
+      "nodeId": "NAT041072",
+      "name": "곡성",
+      "cityCode": "36",
+      "cityName": "전라남도",
+      "stationId": "goksung"
+    },
+    {
+      "nodeId": "NATH20438",
+      "name": "공주",
+      "cityCode": "34",
+      "cityName": "충청남도",
+      "stationId": "osm-7839145036"
+    },
+    {
+      "nodeId": "NAT040496",
+      "name": "관촌",
+      "cityCode": "35",
+      "cityName": "전북특별자치도",
+      "stationId": null
+    },
+    {
+      "nodeId": "NATH10219",
+      "name": "광명",
+      "cityCode": "31",
+      "cityName": "경기도",
+      "stationId": "gwangmyeong"
+    },
+    {
+      "nodeId": "NAT881708",
+      "name": "광양",
+      "cityCode": "36",
+      "cityName": "전라남도",
+      "stationId": "gwangyang"
+    },
+    {
+      "nodeId": "NAT130182",
+      "name": "광운대",
+      "cityCode": "11",
+      "cityName": "서울특별시",
+      "stationId": "kwangwoon"
+    },
+    {
+      "nodeId": "NAT883012",
+      "name": "광주",
+      "cityCode": "24",
+      "cityName": "광주광역시",
+      "stationId": "gwangju-old"
+    },
+    {
+      "nodeId": "NAT031857",
+      "name": "광주송정",
+      "cityCode": "24",
+      "cityName": "광주광역시",
+      "stationId": "gwangju"
+    },
+    {
+      "nodeId": "NAT080749",
+      "name": "광천",
+      "cityCode": "34",
+      "cityName": "충청남도",
+      "stationId": null
+    },
+    {
+      "nodeId": "NAT041285",
+      "name": "구례구",
+      "cityCode": "36",
+      "cityName": "전라남도",
+      "stationId": "guryegu"
+    },
+    {
+      "nodeId": "NAT012775",
+      "name": "구미",
+      "cityCode": "37",
+      "cityName": "경상북도",
+      "stationId": "gumi"
+    },
+    {
+      "nodeId": "NAT023821",
+      "name": "구서경주",
+      "cityCode": "37",
+      "cityName": "경상북도",
+      "stationId": null
+    },
+    {
+      "nodeId": "NAT751296",
+      "name": "구안강",
+      "cityCode": "37",
+      "cityName": "경상북도",
+      "stationId": null
+    },
+    {
+      "nodeId": "NAT014281",
+      "name": "구포",
+      "cityCode": "21",
+      "cityName": "부산광역시",
+      "stationId": "gupo"
+    },
+    {
+      "nodeId": "NAT880608",
+      "name": "군북",
+      "cityCode": "38",
+      "cityName": "경상남도",
+      "stationId": "osm-4691563267"
+    },
+    {
+      "nodeId": "NAT081388",
+      "name": "군산",
+      "cityCode": "35",
+      "cityName": "전북특별자치도",
+      "stationId": "gunsan"
+    },
+    {
+      "nodeId": "NAT023073",
+      "name": "군위",
+      "cityCode": "22",
+      "cityName": "대구광역시",
+      "stationId": "osm-11953618205"
+    },
+    {
+      "nodeId": "NAT883086",
+      "name": "극락강",
+      "cityCode": "24",
+      "cityName": "광주광역시",
+      "stationId": "geungnakgang"
+    },
+    {
+      "nodeId": "NAT752946",
+      "name": "근덕",
+      "cityCode": "32",
+      "cityName": "강원특별자치도",
+      "stationId": "geundeok"
+    },
+    {
+      "nodeId": "NAT752319",
+      "name": "기성",
+      "cityCode": "37",
+      "cityName": "경상북도",
+      "stationId": "giseong"
+    },
+    {
+      "nodeId": "NAT750329",
+      "name": "기장",
+      "cityCode": "21",
+      "cityName": "부산광역시",
+      "stationId": "gijang"
+    },
+    {
+      "nodeId": "NAT140787",
+      "name": "김유정",
+      "cityCode": "32",
+      "cityName": "강원특별자치도",
+      "stationId": "gimyujeong"
+    },
+    {
+      "nodeId": "NAT031056",
+      "name": "김제",
+      "cityCode": "35",
+      "cityName": "전북특별자치도",
+      "stationId": "gimje"
+    },
+    {
+      "nodeId": "NAT012546",
+      "name": "김천",
+      "cityCode": "37",
+      "cityName": "경상북도",
+      "stationId": "gimcheon"
+    },
+    {
+      "nodeId": "NATH12383",
+      "name": "김천구미",
+      "cityCode": "37",
+      "cityName": "경상북도",
+      "stationId": "gimcheon-gumi"
+    },
+    {
+      "nodeId": "NAT610326",
+      "name": "나전",
+      "cityCode": "32",
+      "cityName": "강원특별자치도",
+      "stationId": null
+    },
+    {
+      "nodeId": "NAT031998",
+      "name": "나주",
+      "cityCode": "36",
+      "cityName": "전라남도",
+      "stationId": "naju"
+    },
+    {
+      "nodeId": "NAT013542",
+      "name": "남성현",
+      "cityCode": "37",
+      "cityName": "경상북도",
+      "stationId": "namseonghyeon"
+    },
+    {
+      "nodeId": "NAT040868",
+      "name": "남원",
+      "cityCode": "35",
+      "cityName": "전북특별자치도",
+      "stationId": "namwon"
+    },
+    {
+      "nodeId": "NAT750560",
+      "name": "남창",
+      "cityCode": "26",
+      "cityName": "울산광역시",
+      "stationId": "namchang"
+    },
+    {
+      "nodeId": "NAT140840",
+      "name": "남춘천",
+      "cityCode": "32",
+      "cityName": "강원특별자치도",
+      "stationId": "namchuncheon"
+    },
+    {
+      "nodeId": "NAT882847",
+      "name": "남평",
+      "cityCode": "36",
+      "cityName": "전라남도",
+      "stationId": "osm-368637836"
+    },
+    {
+      "nodeId": "NAT010058",
+      "name": "노량진",
+      "cityCode": "11",
+      "cityName": "서울특별시",
+      "stationId": "noryangjin"
+    },
+    {
+      "nodeId": "NAT030508",
+      "name": "논산",
+      "cityCode": "34",
+      "cityName": "충청남도",
+      "stationId": "nonsan"
+    },
+    {
+      "nodeId": "NAT110165",
+      "name": "능곡",
+      "cityCode": "31",
+      "cityName": "경기도",
+      "stationId": "neunggok"
+    },
+    {
+      "nodeId": "NAT882666",
+      "name": "능주",
+      "cityCode": "36",
+      "cityName": "전라남도",
+      "stationId": "osm-4660944411"
+    },
+    {
+      "nodeId": "NAT032099",
+      "name": "다시",
+      "cityCode": "36",
+      "cityName": "전라남도",
+      "stationId": "dasi"
+    },
+    {
+      "nodeId": "NAT021784",
+      "name": "단양",
+      "cityCode": "33",
+      "cityName": "충청북도",
+      "stationId": "danyang"
+    },
+    {
+      "nodeId": "NAT110180",
+      "name": "대곡",
+      "cityCode": "31",
+      "cityName": "경기도",
+      "stationId": "daegok"
+    },
+    {
+      "nodeId": "NAT130844",
+      "name": "대광리",
+      "cityCode": "31",
+      "cityName": "경기도",
+      "stationId": null
+    },
+    {
+      "nodeId": "NAT013239",
+      "name": "대구",
+      "cityCode": "22",
+      "cityName": "대구광역시",
+      "stationId": "daegu"
+    },
+    {
+      "nodeId": "NAT140362",
+      "name": "대성리",
+      "cityCode": "31",
+      "cityName": "경기도",
+      "stationId": "daeseongri"
+    },
+    {
+      "nodeId": "NAT320131",
+      "name": "대야",
+      "cityCode": "35",
+      "cityName": "전북특별자치도",
+      "stationId": "osm-8234193098"
+    },
+    {
+      "nodeId": "NAT011668",
+      "name": "대전",
+      "cityCode": "25",
+      "cityName": "대전광역시",
+      "stationId": "daejeon"
+    },
+    {
+      "nodeId": "NAT080952",
+      "name": "대천",
+      "cityCode": "34",
+      "cityName": "충청남도",
+      "stationId": "daecheon"
+    },
+    {
+      "nodeId": "NAT020178",
+      "name": "덕소",
+      "cityCode": "31",
+      "cityName": "경기도",
+      "stationId": "deokso"
+    },
+    {
+      "nodeId": "NAT750653",
+      "name": "덕하",
+      "cityCode": "26",
+      "cityName": "울산광역시",
+      "stationId": null
+    },
+    {
+      "nodeId": "NAT601122",
+      "name": "도계",
+      "cityCode": "32",
+      "cityName": "강원특별자치도",
+      "stationId": null
+    },
+    {
+      "nodeId": "NAT080309",
+      "name": "도고온천",
+      "cityCode": "34",
+      "cityName": "충청남도",
+      "stationId": null
+    },
+    {
+      "nodeId": "NAT021723",
+      "name": "도담",
+      "cityCode": "33",
+      "cityName": "충청북도",
+      "stationId": null
+    },
+    {
+      "nodeId": "NAT110557",
+      "name": "도라산",
+      "cityCode": "31",
+      "cityName": "경기도",
+      "stationId": null
+    },
+    {
+      "nodeId": "NAT013271",
+      "name": "동대구",
+      "cityCode": "22",
+      "cityName": "대구광역시",
+      "stationId": "dongdaegu"
+    },
+    {
+      "nodeId": "NAT130531",
+      "name": "동두천",
+      "cityCode": "31",
+      "cityName": "경기도",
+      "stationId": "dongducheon"
+    },
+    {
+      "nodeId": "NAT750106",
+      "name": "동래",
+      "cityCode": "21",
+      "cityName": "부산광역시",
+      "stationId": null
+    },
+    {
+      "nodeId": "NAT651053",
+      "name": "동백산",
+      "cityCode": "32",
+      "cityName": "강원특별자치도",
+      "stationId": null
+    },
+    {
+      "nodeId": "NAT040173",
+      "name": "동산",
+      "cityCode": "35",
+      "cityName": "전북특별자치도",
+      "stationId": null
+    },
+    {
+      "nodeId": "NAT600830",
+      "name": "동점",
+      "cityCode": "32",
+      "cityName": "강원특별자치도",
+      "stationId": null
+    },
+    {
+      "nodeId": "NATH30326",
+      "name": "동탄",
+      "cityCode": "31",
+      "cityName": "경기도",
+      "stationId": "dongtan"
+    },
+    {
+      "nodeId": "NAT601485",
+      "name": "동해",
+      "cityCode": "32",
+      "cityName": "강원특별자치도",
+      "stationId": "donghae"
+    },
+    {
+      "nodeId": "NAT020986",
+      "name": "동화",
+      "cityCode": "32",
+      "cityName": "강원특별자치도",
+      "stationId": null
+    },
+    {
+      "nodeId": "NATN10428",
+      "name": "둔내",
+      "cityCode": "32",
+      "cityName": "강원특별자치도",
+      "stationId": "dunnae"
+    },
+    {
+      "nodeId": "NAT882237",
+      "name": "득량",
+      "cityCode": "36",
+      "cityName": "전라남도",
+      "stationId": null
+    },
+    {
+      "nodeId": "NAT880345",
+      "name": "마산",
+      "cityCode": "38",
+      "cityName": "경상남도",
+      "stationId": "osm-8153431901"
+    },
+    {
+      "nodeId": "NAT140277",
+      "name": "마석",
+      "cityCode": "31",
+      "cityName": "경기도",
+      "stationId": "maseok"
+    },
+    {
+      "nodeId": "NAT021033",
+      "name": "만종",
+      "cityCode": "32",
+      "cityName": "강원특별자치도",
+      "stationId": "manjong"
+    },
+    {
+      "nodeId": "NAT601605",
+      "name": "망상",
+      "cityCode": "32",
+      "cityName": "강원특별자치도",
+      "stationId": null
+    },
+    {
+      "nodeId": "NAT601602",
+      "name": "망상해변",
+      "cityCode": "32",
+      "cityName": "강원특별자치도",
+      "stationId": null
+    },
+    {
+      "nodeId": "NAT020803",
+      "name": "매곡",
+      "cityCode": "31",
+      "cityName": "경기도",
+      "stationId": "maegok"
+    },
+    {
+      "nodeId": "NAT752428",
+      "name": "매화",
+      "cityCode": "37",
+      "cityName": "경상북도",
+      "stationId": "maehwa"
+    },
+    {
+      "nodeId": "NAT882416",
+      "name": "명봉",
+      "cityCode": "36",
+      "cityName": "전라남도",
+      "stationId": null
+    },
+    {
+      "nodeId": "NAT032563",
+      "name": "목포",
+      "cityCode": "36",
+      "cityName": "전라남도",
+      "stationId": "mokpo"
+    },
+    {
+      "nodeId": "NAT050881",
+      "name": "목행",
+      "cityCode": "33",
+      "cityName": "충청북도",
+      "stationId": "osm-368637081"
+    },
+    {
+      "nodeId": "NAT032313",
+      "name": "몽탄",
+      "cityCode": "36",
+      "cityName": "전라남도",
+      "stationId": "mongtan"
+    },
+    {
+      "nodeId": "NAT032273",
+      "name": "무안",
+      "cityCode": "36",
+      "cityName": "전라남도",
+      "stationId": "honam-muan"
+    },
+    {
+      "nodeId": "NAT601545",
+      "name": "묵호",
+      "cityCode": "32",
+      "cityName": "강원특별자치도",
+      "stationId": "mukho"
+    },
+    {
+      "nodeId": "NAT280927",
+      "name": "문경",
+      "cityCode": "37",
+      "cityName": "경상북도",
+      "stationId": "mun-gyul"
+    },
+    {
+      "nodeId": "NAT110460",
+      "name": "문산",
+      "cityCode": "31",
+      "cityName": "경기도",
+      "stationId": "munsan"
+    },
+    {
+      "nodeId": "NAT014150",
+      "name": "물금",
+      "cityCode": "38",
+      "cityName": "경상남도",
+      "stationId": "mulgeum"
+    },
+    {
+      "nodeId": "NAT650722",
+      "name": "민둥산",
+      "cityCode": "32",
+      "cityName": "강원특별자치도",
+      "stationId": null
+    },
+    {
+      "nodeId": "NAT013841",
+      "name": "밀양",
+      "cityCode": "38",
+      "cityName": "경상남도",
+      "stationId": "miryang"
+    },
+    {
+      "nodeId": "NAT021175",
+      "name": "반곡",
+      "cityCode": "32",
+      "cityName": "강원특별자치도",
+      "stationId": null
+    },
+    {
+      "nodeId": "NAT880766",
+      "name": "반성",
+      "cityCode": "38",
+      "cityName": "경상남도",
+      "stationId": "osm-4691566557"
+    },
+    {
+      "nodeId": "NAT130944",
+      "name": "백마고지",
+      "cityCode": "32",
+      "cityName": "강원특별자치도",
+      "stationId": "baengmagoji"
+    },
+    {
+      "nodeId": "NAT140681",
+      "name": "백양리",
+      "cityCode": "32",
+      "cityName": "강원특별자치도",
+      "stationId": "baengyangri"
+    },
+    {
+      "nodeId": "NAT031486",
+      "name": "백양사",
+      "cityCode": "36",
+      "cityName": "전라남도",
+      "stationId": "baegyangsa"
+    },
+    {
+      "nodeId": "NAT882034",
+      "name": "벌교",
+      "cityCode": "36",
+      "cityName": "전라남도",
+      "stationId": "beolgyo"
+    },
+    {
+      "nodeId": "NAT610064",
+      "name": "별어곡",
+      "cityCode": "32",
+      "cityName": "강원특별자치도",
+      "stationId": null
+    },
+    {
+      "nodeId": "NAT882328",
+      "name": "보성",
+      "cityCode": "36",
+      "cityName": "전라남도",
+      "stationId": "boseong"
+    },
+    {
+      "nodeId": "NAT600257",
+      "name": "봉성",
+      "cityCode": "37",
+      "cityName": "경상북도",
+      "stationId": null
+    },
+    {
+      "nodeId": "NAT021478",
+      "name": "봉양",
+      "cityCode": "33",
+      "cityName": "충청북도",
+      "stationId": "bongyang"
+    },
+    {
+      "nodeId": "NAT600147",
+      "name": "봉화",
+      "cityCode": "37",
+      "cityName": "경상북도",
+      "stationId": "bonghwa"
+    },
+    {
+      "nodeId": "NAT011403",
+      "name": "부강",
+      "cityCode": "12",
+      "cityName": "세종특별자치시",
+      "stationId": "bugang"
+    },
+    {
+      "nodeId": "NAT250428",
+      "name": "부발",
+      "cityCode": "31",
+      "cityName": "경기도",
+      "stationId": "buphal"
+    },
+    {
+      "nodeId": "NAT014445",
+      "name": "부산",
+      "cityCode": "21",
+      "cityName": "부산광역시",
+      "stationId": "busan"
+    },
+    {
+      "nodeId": "NAT750046",
+      "name": "부전",
+      "cityCode": "21",
+      "cityName": "부산광역시",
+      "stationId": "bujeon"
+    },
+    {
+      "nodeId": "NAT751354",
+      "name": "부조",
+      "cityCode": "37",
+      "cityName": "경상북도",
+      "stationId": null
+    },
+    {
+      "nodeId": "NAT060121",
+      "name": "부천",
+      "cityCode": "31",
+      "cityName": "경기도",
+      "stationId": null
+    },
+    {
+      "nodeId": "NAT023424",
+      "name": "북영천",
+      "cityCode": "37",
+      "cityName": "경상북도",
+      "stationId": null
+    },
+    {
+      "nodeId": "NAT750781",
+      "name": "북울산",
+      "cityCode": "26",
+      "cityName": "울산광역시",
+      "stationId": "buk-ulsan"
+    },
+    {
+      "nodeId": "NAT881269",
+      "name": "북천",
+      "cityCode": "38",
+      "cityName": "경상남도",
+      "stationId": "osm-8998267318"
+    },
+    {
+      "nodeId": "NAT600593",
+      "name": "분천",
+      "cityCode": "37",
+      "cityName": "경상북도",
+      "stationId": null
+    },
+    {
+      "nodeId": "NAT600635",
+      "name": "비동",
+      "cityCode": "37",
+      "cityName": "경상북도",
+      "stationId": null
+    },
+    {
+      "nodeId": "NAT012821",
+      "name": "사곡",
+      "cityCode": "37",
+      "cityName": "경상북도",
+      "stationId": null
+    },
+    {
+      "nodeId": "NAT140133",
+      "name": "사릉",
+      "cityCode": "31",
+      "cityName": "경기도",
+      "stationId": "sareung"
+    },
+    {
+      "nodeId": "NAT751238",
+      "name": "사방",
+      "cityCode": "37",
+      "cityName": "경상북도",
+      "stationId": null
+    },
+    {
+      "nodeId": "NAT650782",
+      "name": "사북",
+      "cityCode": "32",
+      "cityName": "강원특별자치도",
+      "stationId": null
+    },
+    {
+      "nodeId": "NAT014331",
+      "name": "사상",
+      "cityCode": "21",
+      "cityName": "부산광역시",
+      "stationId": "sasang"
+    },
+    {
+      "nodeId": "NAT280666",
+      "name": "살미",
+      "cityCode": "33",
+      "cityName": "충청북도",
+      "stationId": null
+    },
+    {
+      "nodeId": "NAT013967",
+      "name": "삼랑진",
+      "cityCode": "38",
+      "cityName": "경상남도",
+      "stationId": "samnangjin"
+    },
+    {
+      "nodeId": "NAT040133",
+      "name": "삼례",
+      "cityCode": "35",
+      "cityName": "전북특별자치도",
+      "stationId": "osm-368636158"
+    },
+    {
+      "nodeId": "NAT020884",
+      "name": "삼산",
+      "cityCode": "31",
+      "cityName": "경기도",
+      "stationId": "jungang-samsan"
+    },
+    {
+      "nodeId": "NAT630129",
+      "name": "삼척",
+      "cityCode": "32",
+      "cityName": "강원특별자치도",
+      "stationId": "samcheok"
+    },
+    {
+      "nodeId": "NAT630078",
+      "name": "삼척해변",
+      "cityCode": "32",
+      "cityName": "강원특별자치도",
+      "stationId": "samcheokhaebeon"
+    },
+    {
+      "nodeId": "NAT051006",
+      "name": "삼탄",
+      "cityCode": "33",
+      "cityName": "충청북도",
+      "stationId": "osm-13711016079"
+    },
+    {
+      "nodeId": "NAT080492",
+      "name": "삽교",
+      "cityCode": "34",
+      "cityName": "충청남도",
+      "stationId": null
+    },
+    {
+      "nodeId": "NAT013747",
+      "name": "상동",
+      "cityCode": "38",
+      "cityName": "경상남도",
+      "stationId": "sangdong-gyeongbu"
+    },
+    {
+      "nodeId": "NAT020040",
+      "name": "상봉",
+      "cityCode": "11",
+      "cityName": "서울특별시",
+      "stationId": "sangbong"
+    },
+    {
+      "nodeId": "NAT300360",
+      "name": "상주",
+      "cityCode": "37",
+      "cityName": "경상북도",
+      "stationId": "sangju"
+    },
+    {
+      "nodeId": "NAT8B0082",
+      "name": "서경주",
+      "cityCode": "37",
+      "cityName": "경상북도",
+      "stationId": "seogyeongju"
+    },
+    {
+      "nodeId": "NAT882936",
+      "name": "서광주",
+      "cityCode": "24",
+      "cityName": "광주광역시",
+      "stationId": "osm-7783042838"
+    },
+    {
+      "nodeId": "NAT013189",
+      "name": "서대구",
+      "cityCode": "22",
+      "cityName": "대구광역시",
+      "stationId": "osm-8259053324"
+    },
+    {
+      "nodeId": "NAT030057",
+      "name": "서대전",
+      "cityCode": "25",
+      "cityName": "대전광역시",
+      "stationId": "seodaejeon"
+    },
+    {
+      "nodeId": "NAT130036",
+      "name": "서빙고",
+      "cityCode": "11",
+      "cityName": "서울특별시",
+      "stationId": null
+    },
+    {
+      "nodeId": "NAT010000",
+      "name": "서울",
+      "cityCode": "11",
+      "cityName": "서울특별시",
+      "stationId": "seoul"
+    },
+    {
+      "nodeId": "NAT020864",
+      "name": "서원주",
+      "cityCode": "32",
+      "cityName": "강원특별자치도",
+      "stationId": "seowonju"
+    },
+    {
+      "nodeId": "NAT010670",
+      "name": "서정리",
+      "cityCode": "31",
+      "cityName": "경기도",
+      "stationId": "seojeong-ri"
+    },
+    {
+      "nodeId": "NAT081343",
+      "name": "서천",
+      "cityCode": "34",
+      "cityName": "충청남도",
+      "stationId": "seocheon"
+    },
+    {
+      "nodeId": "NAT460000",
+      "name": "서화성",
+      "cityCode": "31",
+      "cityName": "경기도",
+      "stationId": null
+    },
+    {
+      "nodeId": "NAT020717",
+      "name": "석불",
+      "cityCode": "31",
+      "cityName": "경기도",
+      "stationId": "seokbul"
+    },
+    {
+      "nodeId": "NAT600768",
+      "name": "석포",
+      "cityCode": "37",
+      "cityName": "경상북도",
+      "stationId": null
+    },
+    {
+      "nodeId": "NAT610137",
+      "name": "선평",
+      "cityCode": "32",
+      "cityName": "강원특별자치도",
+      "stationId": null
+    },
+    {
+      "nodeId": "NAT010848",
+      "name": "성환",
+      "cityCode": "34",
+      "cityName": "충청남도",
+      "stationId": "seonghwan"
+    },
+    {
+      "nodeId": "NAT750161",
+      "name": "센텀",
+      "cityCode": "21",
+      "cityName": "부산광역시",
+      "stationId": "centum"
+    },
+    {
+      "nodeId": "NAT130556",
+      "name": "소요산",
+      "cityCode": "31",
+      "cityName": "경기도",
+      "stationId": "soyosan"
+    },
+    {
+      "nodeId": "NAT011079",
+      "name": "소정리",
+      "cityCode": "12",
+      "cityName": "세종특별자치시",
+      "stationId": null
+    },
+    {
+      "nodeId": "NAT750254",
+      "name": "송정",
+      "cityCode": "21",
+      "cityName": "부산광역시",
+      "stationId": null
+    },
+    {
+      "nodeId": "NAT150231",
+      "name": "송추",
+      "cityCode": "31",
+      "cityName": "경기도",
+      "stationId": "osm-7249447663"
+    },
+    {
+      "nodeId": "NATH30000",
+      "name": "수서",
+      "cityCode": "11",
+      "cityName": "서울특별시",
+      "stationId": "suseo"
+    },
+    {
+      "nodeId": "NAT280751",
+      "name": "수안보온천",
+      "cityCode": "33",
+      "cityName": "충청북도",
+      "stationId": null
+    },
+    {
+      "nodeId": "NAT010415",
+      "name": "수원",
+      "cityCode": "31",
+      "cityName": "경기도",
+      "stationId": "suwon"
+    },
+    {
+      "nodeId": "NAT041595",
+      "name": "순천",
+      "cityCode": "36",
+      "cityName": "전라남도",
+      "stationId": "suncheon"
+    },
+    {
+      "nodeId": "NAT600692",
+      "name": "승부",
+      "cityCode": "37",
+      "cityName": "경상북도",
+      "stationId": null
+    },
+    {
+      "nodeId": "NAT601275",
+      "name": "신기",
+      "cityCode": "32",
+      "cityName": "강원특별자치도",
+      "stationId": null
+    },
+    {
+      "nodeId": "NAT023279",
+      "name": "신녕",
+      "cityCode": "37",
+      "cityName": "경상북도",
+      "stationId": null
+    },
+    {
+      "nodeId": "NAT010106",
+      "name": "신도림",
+      "cityCode": "11",
+      "cityName": "서울특별시",
+      "stationId": null
+    },
+    {
+      "nodeId": "NAT013067",
+      "name": "신동",
+      "cityCode": "37",
+      "cityName": "경상북도",
+      "stationId": "sindong-gyeongbu"
+    },
+    {
+      "nodeId": "NAT080353",
+      "name": "신례원",
+      "cityCode": "34",
+      "cityName": "충청남도",
+      "stationId": null
+    },
+    {
+      "nodeId": "NAT040352",
+      "name": "신리",
+      "cityCode": "35",
+      "cityName": "전북특별자치도",
+      "stationId": null
+    },
+    {
+      "nodeId": "NAT021357",
+      "name": "신림",
+      "cityCode": "32",
+      "cityName": "강원특별자치도",
+      "stationId": "sillim"
+    },
+    {
+      "nodeId": "NAT130774",
+      "name": "신망리",
+      "cityCode": "31",
+      "cityName": "경기도",
+      "stationId": null
+    },
+    {
+      "nodeId": "NAT470804",
+      "name": "신보성",
+      "cityCode": "36",
+      "cityName": "전라남도",
+      "stationId": null
+    },
+    {
+      "nodeId": "NAT080216",
+      "name": "신창",
+      "cityCode": "34",
+      "cityName": "충청남도",
+      "stationId": "sinchang"
+    },
+    {
+      "nodeId": "NAT810048",
+      "name": "신창원",
+      "cityCode": "38",
+      "cityName": "경상남도",
+      "stationId": null
+    },
+    {
+      "nodeId": "NAT130888",
+      "name": "신탄리",
+      "cityCode": "31",
+      "cityName": "경기도",
+      "stationId": null
+    },
+    {
+      "nodeId": "NAT011524",
+      "name": "신탄진",
+      "cityCode": "25",
+      "cityName": "대전광역시",
+      "stationId": "sintanjin"
+    },
+    {
+      "nodeId": "NAT031179",
+      "name": "신태인",
+      "cityCode": "35",
+      "cityName": "전북특별자치도",
+      "stationId": "sintaein"
+    },
+    {
+      "nodeId": "NAT750189",
+      "name": "신해운대",
+      "cityCode": "21",
+      "cityName": "부산광역시",
+      "stationId": "sinhaeundae"
+    },
+    {
+      "nodeId": "NAT012016",
+      "name": "심천",
+      "cityCode": "33",
+      "cityName": "충청북도",
+      "stationId": "simcheon"
+    },
+    {
+      "nodeId": "NAT650177",
+      "name": "쌍룡",
+      "cityCode": "32",
+      "cityName": "강원특별자치도",
+      "stationId": "osm-4423233270"
+    },
+    {
+      "nodeId": "NAT080045",
+      "name": "아산",
+      "cityCode": "34",
+      "cityName": "충청남도",
+      "stationId": "asan"
+    },
+    {
+      "nodeId": "NAT020471",
+      "name": "아신",
+      "cityCode": "31",
+      "cityName": "경기도",
+      "stationId": "jungang-asin"
+    },
+    {
+      "nodeId": "NAT610387",
+      "name": "아우라지",
+      "cityCode": "32",
+      "cityName": "강원특별자치도",
+      "stationId": "auraji"
+    },
+    {
+      "nodeId": "NAT012700",
+      "name": "아포",
+      "cityCode": "37",
+      "cityName": "경상북도",
+      "stationId": null
+    },
+    {
+      "nodeId": "NAT023601",
+      "name": "아화",
+      "cityCode": "37",
+      "cityName": "경상북도",
+      "stationId": "osm-8962684261"
+    },
+    {
+      "nodeId": "NAT8B0190",
+      "name": "안강",
+      "cityCode": "37",
+      "cityName": "경상북도",
+      "stationId": "angang"
+    },
+    {
+      "nodeId": "NAT022558",
+      "name": "안동",
+      "cityCode": "37",
+      "cityName": "경상북도",
+      "stationId": "andong"
+    },
+    {
+      "nodeId": "NAT010239",
+      "name": "안양",
+      "cityCode": "31",
+      "cityName": "경기도",
+      "stationId": "anyang"
+    },
+    {
+      "nodeId": "NAT460378",
+      "name": "안중",
+      "cityCode": "31",
+      "cityName": "경기도",
+      "stationId": null
+    },
+    {
+      "nodeId": "NAT280358",
+      "name": "앙성온천",
+      "cityCode": "33",
+      "cityName": "충청북도",
+      "stationId": "osm-9104562082"
+    },
+    {
+      "nodeId": "NAT012903",
+      "name": "약목",
+      "cityCode": "37",
+      "cityName": "경상북도",
+      "stationId": "apbaek"
+    },
+    {
+      "nodeId": "NAT020845",
+      "name": "양동",
+      "cityCode": "31",
+      "cityName": "경기도",
+      "stationId": "yangdong"
+    },
+    {
+      "nodeId": "NAT881323",
+      "name": "양보",
+      "cityCode": "38",
+      "cityName": "경상남도",
+      "stationId": null
+    },
+    {
+      "nodeId": "NAT600655",
+      "name": "양원",
+      "cityCode": "37",
+      "cityName": "경상북도",
+      "stationId": "jungang-yangwon"
+    },
+    {
+      "nodeId": "NAT751325",
+      "name": "양자동",
+      "cityCode": "37",
+      "cityName": "경상북도",
+      "stationId": null
+    },
+    {
+      "nodeId": "NAT020524",
+      "name": "양평",
+      "cityCode": "31",
+      "cityName": "경기도",
+      "stationId": "yangpyeong"
+    },
+    {
+      "nodeId": "NAT041993",
+      "name": "여수EXPO",
+      "cityCode": "36",
+      "cityName": "전라남도",
+      "stationId": "yeosu"
+    },
+    {
+      "nodeId": "NAT041866",
+      "name": "여천",
+      "cityCode": "36",
+      "cityName": "전라남도",
+      "stationId": "yeocheon"
+    },
+    {
+      "nodeId": "NAT650253",
+      "name": "연당",
+      "cityCode": "32",
+      "cityName": "강원특별자치도",
+      "stationId": "osm-368637895"
+    },
+    {
+      "nodeId": "NAT340090",
+      "name": "연무대",
+      "cityCode": "34",
+      "cityName": "충청남도",
+      "stationId": "yeonmudae"
+    },
+    {
+      "nodeId": "NAT030396",
+      "name": "연산",
+      "cityCode": "34",
+      "cityName": "충청남도",
+      "stationId": "yeonsan"
+    },
+    {
+      "nodeId": "NAT130738",
+      "name": "연천",
+      "cityCode": "31",
+      "cityName": "경기도",
+      "stationId": null
+    },
+    {
+      "nodeId": "NAT280814",
+      "name": "연풍",
+      "cityCode": "33",
+      "cityName": "충청북도",
+      "stationId": null
+    },
+    {
+      "nodeId": "NAT8B0737",
+      "name": "영덕",
+      "cityCode": "37",
+      "cityName": "경상북도",
+      "stationId": "yeongdeok"
+    },
+    {
+      "nodeId": "NAT012124",
+      "name": "영동",
+      "cityCode": "33",
+      "cityName": "충청북도",
+      "stationId": "yeongdong"
+    },
+    {
+      "nodeId": "NAT010091",
+      "name": "영등포",
+      "cityCode": "11",
+      "cityName": "서울특별시",
+      "stationId": "yeongdeungpo"
+    },
+    {
+      "nodeId": "NAT470133",
+      "name": "영암",
+      "cityCode": "36",
+      "cityName": "전라남도",
+      "stationId": "osm-9021551364"
+    },
+    {
+      "nodeId": "NAT650341",
+      "name": "영월",
+      "cityCode": "32",
+      "cityName": "강원특별자치도",
+      "stationId": "yeongwol"
+    },
+    {
+      "nodeId": "NAT022188",
+      "name": "영주",
+      "cityCode": "37",
+      "cityName": "경상북도",
+      "stationId": "yeongju"
+    },
+    {
+      "nodeId": "NAT023449",
+      "name": "영천",
+      "cityCode": "37",
+      "cityName": "경상북도",
+      "stationId": "yeongcheon"
+    },
+    {
+      "nodeId": "NAT752029",
+      "name": "영해",
+      "cityCode": "37",
+      "cityName": "경상북도",
+      "stationId": "yeonghae"
+    },
+    {
+      "nodeId": "NAT882194",
+      "name": "예당",
+      "cityCode": "36",
+      "cityName": "전라남도",
+      "stationId": null
+    },
+    {
+      "nodeId": "NAT650515",
+      "name": "예미",
+      "cityCode": "32",
+      "cityName": "강원특별자치도",
+      "stationId": null
+    },
+    {
+      "nodeId": "NAT080402",
+      "name": "예산",
+      "cityCode": "34",
+      "cityName": "충청남도",
+      "stationId": "yesan"
+    },
+    {
+      "nodeId": "NAT300850",
+      "name": "예천",
+      "cityCode": "37",
+      "cityName": "경상북도",
+      "stationId": "yecheon"
+    },
+    {
+      "nodeId": "NAT050215",
+      "name": "오근장",
+      "cityCode": "33",
+      "cityName": "충청북도",
+      "stationId": "ogwon"
+    },
+    {
+      "nodeId": "NAT010570",
+      "name": "오산",
+      "cityCode": "31",
+      "cityName": "경기도",
+      "stationId": "osan"
+    },
+    {
+      "nodeId": "NAT050044",
+      "name": "오송",
+      "cityCode": "33",
+      "cityName": "충청북도",
+      "stationId": "osong"
+    },
+    {
+      "nodeId": "NAT040667",
+      "name": "오수",
+      "cityCode": "35",
+      "cityName": "전북특별자치도",
+      "stationId": "osu"
+    },
+    {
+      "nodeId": "NAT881584",
+      "name": "옥곡",
+      "cityCode": "36",
+      "cityName": "전라남도",
+      "stationId": null
+    },
+    {
+      "nodeId": "NAT300200",
+      "name": "옥산",
+      "cityCode": "37",
+      "cityName": "경상북도",
+      "stationId": "oksan"
+    },
+    {
+      "nodeId": "NAT130070",
+      "name": "옥수",
+      "cityCode": "11",
+      "cityName": "서울특별시",
+      "stationId": null
+    },
+    {
+      "nodeId": "NAT752787",
+      "name": "옥원",
+      "cityCode": "32",
+      "cityName": "강원특별자치도",
+      "stationId": "okwon"
+    },
+    {
+      "nodeId": "NAT011833",
+      "name": "옥천",
+      "cityCode": "33",
+      "cityName": "충청북도",
+      "stationId": "okcheon"
+    },
+    {
+      "nodeId": "NAT080147",
+      "name": "온양온천",
+      "cityCode": "34",
+      "cityName": "충청남도",
+      "stationId": "onyang-oncheon"
+    },
+    {
+      "nodeId": "NAT881168",
+      "name": "완사",
+      "cityCode": "38",
+      "cityName": "경상남도",
+      "stationId": "osm-368637453"
+    },
+    {
+      "nodeId": "NAT130104",
+      "name": "왕십리",
+      "cityCode": "11",
+      "cityName": "서울특별시",
+      "stationId": "wangsimni"
+    },
+    {
+      "nodeId": "NAT012968",
+      "name": "왜관",
+      "cityCode": "37",
+      "cityName": "경상북도",
+      "stationId": "waegwan"
+    },
+    {
+      "nodeId": "NAT300669",
+      "name": "용궁",
+      "cityCode": "37",
+      "cityName": "경상북도",
+      "stationId": "yonggung"
+    },
+    {
+      "nodeId": "NAT030667",
+      "name": "용동",
+      "cityCode": "35",
+      "cityName": "전북특별자치도",
+      "stationId": null
+    },
+    {
+      "nodeId": "NAT020641",
+      "name": "용문",
+      "cityCode": "31",
+      "cityName": "경기도",
+      "stationId": "jungang-yongmun"
+    },
+    {
+      "nodeId": "NAT010032",
+      "name": "용산",
+      "cityCode": "11",
+      "cityName": "서울특별시",
+      "stationId": "yongsan"
+    },
+    {
+      "nodeId": "NAT110497",
+      "name": "운천",
+      "cityCode": "31",
+      "cityName": "경기도",
+      "stationId": "gujeong"
+    },
+    {
+      "nodeId": "NATH13717",
+      "name": "울산",
+      "cityCode": "26",
+      "cityName": "울산광역시",
+      "stationId": "ulsan"
+    },
+    {
+      "nodeId": "NAT752540",
+      "name": "울진",
+      "cityCode": "37",
+      "cityName": "경상북도",
+      "stationId": "uljin"
+    },
+    {
+      "nodeId": "NAT081099",
+      "name": "웅천",
+      "cityCode": "34",
+      "cityName": "충청남도",
+      "stationId": null
+    },
+    {
+      "nodeId": "NAT014058",
+      "name": "원동",
+      "cityCode": "38",
+      "cityName": "경상남도",
+      "stationId": "wondong"
+    },
+    {
+      "nodeId": "NAT150057",
+      "name": "원릉",
+      "cityCode": "31",
+      "cityName": "경기도",
+      "stationId": "osm-7394341200"
+    },
+    {
+      "nodeId": "NAT880644",
+      "name": "원북",
+      "cityCode": "38",
+      "cityName": "경상남도",
+      "stationId": null
+    },
+    {
+      "nodeId": "NAT020947",
+      "name": "원주",
+      "cityCode": "32",
+      "cityName": "강원특별자치도",
+      "stationId": "wonju"
+    },
+    {
+      "nodeId": "NAT8B0504",
+      "name": "월포",
+      "cityCode": "37",
+      "cityName": "경상북도",
+      "stationId": "wolpo"
+    },
+    {
+      "nodeId": "NAT041710",
+      "name": "율촌",
+      "cityCode": "36",
+      "cityName": "전라남도",
+      "stationId": null
+    },
+    {
+      "nodeId": "NAT050596",
+      "name": "음성",
+      "cityCode": "33",
+      "cityName": "충청북도",
+      "stationId": "osm-3649543267"
+    },
+    {
+      "nodeId": "NAT022844",
+      "name": "의성",
+      "cityCode": "37",
+      "cityName": "경상북도",
+      "stationId": "uiseong"
+    },
+    {
+      "nodeId": "NAT130312",
+      "name": "의정부",
+      "cityCode": "31",
+      "cityName": "경기도",
+      "stationId": "osm-12518370670"
+    },
+    {
+      "nodeId": "NAT882544",
+      "name": "이양",
+      "cityCode": "36",
+      "cityName": "전라남도",
+      "stationId": "osm-368637872"
+    },
+    {
+      "nodeId": "NAT011916",
+      "name": "이원",
+      "cityCode": "33",
+      "cityName": "충청북도",
+      "stationId": "iwon"
+    },
+    {
+      "nodeId": "NAT030879",
+      "name": "익산",
+      "cityCode": "35",
+      "cityName": "전북특별자치도",
+      "stationId": "iksan"
+    },
+    {
+      "nodeId": "NAT460553",
+      "name": "인주",
+      "cityCode": "34",
+      "cityName": "충청남도",
+      "stationId": null
+    },
+    {
+      "nodeId": "NATC10580",
+      "name": "인천공항T1",
+      "cityCode": "23",
+      "cityName": "인천광역시",
+      "stationId": null
+    },
+    {
+      "nodeId": "NATC30058",
+      "name": "인천공항T2",
+      "cityCode": "23",
+      "cityName": "인천광역시",
+      "stationId": null
+    },
+    {
+      "nodeId": "NAT032422",
+      "name": "일로",
+      "cityCode": "36",
+      "cityName": "전라남도",
+      "stationId": "illo"
+    },
+    {
+      "nodeId": "NAT110249",
+      "name": "일산",
+      "cityCode": "31",
+      "cityName": "경기도",
+      "stationId": "ilsan"
+    },
+    {
+      "nodeId": "NAT020760",
+      "name": "일신",
+      "cityCode": "31",
+      "cityName": "경기도",
+      "stationId": null
+    },
+    {
+      "nodeId": "NAT150167",
+      "name": "일영",
+      "cityCode": "31",
+      "cityName": "경기도",
+      "stationId": "osm-368637985"
+    },
+    {
+      "nodeId": "NAT600476",
+      "name": "임기",
+      "cityCode": "37",
+      "cityName": "경상북도",
+      "stationId": null
+    },
+    {
+      "nodeId": "NAT032489",
+      "name": "임성리",
+      "cityCode": "36",
+      "cityName": "전라남도",
+      "stationId": "imseongri"
+    },
+    {
+      "nodeId": "NAT040536",
+      "name": "임실",
+      "cityCode": "35",
+      "cityName": "전북특별자치도",
+      "stationId": "imsil"
+    },
+    {
+      "nodeId": "NAT752850",
+      "name": "임원",
+      "cityCode": "32",
+      "cityName": "강원특별자치도",
+      "stationId": "imwon"
+    },
+    {
+      "nodeId": "NAT110520",
+      "name": "임진강",
+      "cityCode": "31",
+      "cityName": "경기도",
+      "stationId": "imjingang"
+    },
+    {
+      "nodeId": "NAT750933",
+      "name": "입실",
+      "cityCode": "37",
+      "cityName": "경상북도",
+      "stationId": null
+    },
+    {
+      "nodeId": "NAT470718",
+      "name": "장동",
+      "cityCode": "36",
+      "cityName": "전라남도",
+      "stationId": "osm-7106135784"
+    },
+    {
+      "nodeId": "NAT650050",
+      "name": "장락",
+      "cityCode": "33",
+      "cityName": "충청북도",
+      "stationId": null
+    },
+    {
+      "nodeId": "NAT8B0595",
+      "name": "장사",
+      "cityCode": "37",
+      "cityName": "경상북도",
+      "stationId": "jangsa"
+    },
+    {
+      "nodeId": "NAT031638",
+      "name": "장성",
+      "cityCode": "36",
+      "cityName": "전라남도",
+      "stationId": "jangseong-honam"
+    },
+    {
+      "nodeId": "NAT081318",
+      "name": "장항",
+      "cityCode": "34",
+      "cityName": "충청남도",
+      "stationId": "janghang"
+    },
+    {
+      "nodeId": "NAT150191",
+      "name": "장흥",
+      "cityCode": "31",
+      "cityName": "경기도",
+      "stationId": "osm-7394341197"
+    },
+    {
+      "nodeId": "NAT130652",
+      "name": "전곡",
+      "cityCode": "31",
+      "cityName": "경기도",
+      "stationId": null
+    },
+    {
+      "nodeId": "NAT470584",
+      "name": "전남장흥",
+      "cityCode": "36",
+      "cityName": "전라남도",
+      "stationId": "osm-7106197685"
+    },
+    {
+      "nodeId": "NAT011154",
+      "name": "전의",
+      "cityCode": "12",
+      "cityName": "세종특별자치시",
+      "stationId": "jeonui"
+    },
+    {
+      "nodeId": "NAT040257",
+      "name": "전주",
+      "cityCode": "35",
+      "cityName": "전북특별자치도",
+      "stationId": "jeonju"
+    },
+    {
+      "nodeId": "NAT300600",
+      "name": "점촌",
+      "cityCode": "37",
+      "cityName": "경상북도",
+      "stationId": "jeomchon"
+    },
+    {
+      "nodeId": "NAT601774",
+      "name": "정동진",
+      "cityCode": "32",
+      "cityName": "강원특별자치도",
+      "stationId": "jeongdongjin"
+    },
+    {
+      "nodeId": "NAT610226",
+      "name": "정선",
+      "cityCode": "32",
+      "cityName": "강원특별자치도",
+      "stationId": "jeungseon"
+    },
+    {
+      "nodeId": "NAT031314",
+      "name": "정읍",
+      "cityCode": "35",
+      "cityName": "전북특별자치도",
+      "stationId": "jeongeup"
+    },
+    {
+      "nodeId": "NAT021549",
+      "name": "제천",
+      "cityCode": "33",
+      "cityName": "충청북도",
+      "stationId": "jecheon"
+    },
+    {
+      "nodeId": "NAT882141",
+      "name": "조성",
+      "cityCode": "36",
+      "cityName": "전라남도",
+      "stationId": null
+    },
+    {
+      "nodeId": "NAT011298",
+      "name": "조치원",
+      "cityCode": "12",
+      "cityName": "세종특별자치시",
+      "stationId": "jochiwon"
+    },
+    {
+      "nodeId": "NAT750412",
+      "name": "좌천",
+      "cityCode": "21",
+      "cityName": "부산광역시",
+      "stationId": null
+    },
+    {
+      "nodeId": "NAT050719",
+      "name": "주덕",
+      "cityCode": "33",
+      "cityName": "충청북도",
+      "stationId": "osm-3649529962"
+    },
+    {
+      "nodeId": "NAT060231",
+      "name": "주안",
+      "cityCode": "23",
+      "cityName": "인천광역시",
+      "stationId": null
+    },
+    {
+      "nodeId": "NAT752618",
+      "name": "죽변",
+      "cityCode": "37",
+      "cityName": "경상북도",
+      "stationId": "jukbyeon"
+    },
+    {
+      "nodeId": "NAT880408",
+      "name": "중리",
+      "cityCode": "38",
+      "cityName": "경상남도",
+      "stationId": "osm-13472835117"
+    },
+    {
+      "nodeId": "NAT050366",
+      "name": "증평",
+      "cityCode": "33",
+      "cityName": "충청북도",
+      "stationId": "jeungpyeong"
+    },
+    {
+      "nodeId": "NAT011972",
+      "name": "지탄",
+      "cityCode": "33",
+      "cityName": "충청북도",
+      "stationId": "jitan"
+    },
+    {
+      "nodeId": "NAT020677",
+      "name": "지평",
+      "cityCode": "31",
+      "cityName": "경기도",
+      "stationId": "jipyeong"
+    },
+    {
+      "nodeId": "NAT880179",
+      "name": "진례",
+      "cityCode": "38",
+      "cityName": "경상남도",
+      "stationId": null
+    },
+    {
+      "nodeId": "NATN10787",
+      "name": "진부",
+      "cityCode": "32",
+      "cityName": "강원특별자치도",
+      "stationId": "jinbu-odaesan"
+    },
+    {
+      "nodeId": "NAT881538",
+      "name": "진상",
+      "cityCode": "36",
+      "cityName": "전라남도",
+      "stationId": "osm-8998267344"
+    },
+    {
+      "nodeId": "NAT880825",
+      "name": "진성",
+      "cityCode": "38",
+      "cityName": "경상남도",
+      "stationId": null
+    },
+    {
+      "nodeId": "NAT880177",
+      "name": "진영",
+      "cityCode": "38",
+      "cityName": "경상남도",
+      "stationId": null
+    },
+    {
+      "nodeId": "NAT881014",
+      "name": "진주",
+      "cityCode": "38",
+      "cityName": "경상남도",
+      "stationId": "jinju"
+    },
+    {
+      "nodeId": "NAT810195",
+      "name": "진해",
+      "cityCode": "38",
+      "cityName": "경상남도",
+      "stationId": null
+    },
+    {
+      "nodeId": "NAT880310",
+      "name": "창원",
+      "cityCode": "38",
+      "cityName": "경상남도",
+      "stationId": null
+    },
+    {
+      "nodeId": "NAT880281",
+      "name": "창원중앙",
+      "cityCode": "38",
+      "cityName": "경상남도",
+      "stationId": "masan"
+    },
+    {
+      "nodeId": "NAT010971",
+      "name": "천안",
+      "cityCode": "34",
+      "cityName": "충청남도",
+      "stationId": "cheonan"
+    },
+    {
+      "nodeId": "NATH10960",
+      "name": "천안아산",
+      "cityCode": "34",
+      "cityName": "충청남도",
+      "stationId": "cheonan-asan"
+    },
+    {
+      "nodeId": "NAT600870",
+      "name": "철암",
+      "cityCode": "32",
+      "cityName": "강원특별자치도",
+      "stationId": "cheoram"
+    },
+    {
+      "nodeId": "NAT013629",
+      "name": "청도",
+      "cityCode": "37",
+      "cityName": "경상북도",
+      "stationId": "cheongdo-gyeongbu"
+    },
+    {
+      "nodeId": "NAT130126",
+      "name": "청량리",
+      "cityCode": "11",
+      "cityName": "서울특별시",
+      "stationId": "cheongnyangni"
+    },
+    {
+      "nodeId": "NAT300271",
+      "name": "청리",
+      "cityCode": "37",
+      "cityName": "경상북도",
+      "stationId": "cheongni-gyeongbuk"
+    },
+    {
+      "nodeId": "NAT080827",
+      "name": "청소",
+      "cityCode": "34",
+      "cityName": "충청남도",
+      "stationId": null
+    },
+    {
+      "nodeId": "NAT050114",
+      "name": "청주",
+      "cityCode": "33",
+      "cityName": "충청북도",
+      "stationId": "cheongju"
+    },
+    {
+      "nodeId": "NAT050244",
+      "name": "청주공항",
+      "cityCode": "33",
+      "cityName": "충청북도",
+      "stationId": "osm-4631438436"
+    },
+    {
+      "nodeId": "NAT140436",
+      "name": "청평",
+      "cityCode": "31",
+      "cityName": "경기도",
+      "stationId": "cheongpyeong"
+    },
+    {
+      "nodeId": "NAT130597",
+      "name": "초성리",
+      "cityCode": "31",
+      "cityName": "경기도",
+      "stationId": null
+    },
+    {
+      "nodeId": "NAT630064",
+      "name": "추암",
+      "cityCode": "32",
+      "cityName": "강원특별자치도",
+      "stationId": "chuam"
+    },
+    {
+      "nodeId": "NAT650918",
+      "name": "추전",
+      "cityCode": "32",
+      "cityName": "강원특별자치도",
+      "stationId": null
+    },
+    {
+      "nodeId": "NAT012355",
+      "name": "추풍령",
+      "cityCode": "33",
+      "cityName": "충청북도",
+      "stationId": "chupungryeong"
+    },
+    {
+      "nodeId": "NAT600379",
+      "name": "춘양",
+      "cityCode": "37",
+      "cityName": "경상북도",
+      "stationId": null
+    },
+    {
+      "nodeId": "NAT140873",
+      "name": "춘천",
+      "cityCode": "32",
+      "cityName": "강원특별자치도",
+      "stationId": "chuncheon"
+    },
+    {
+      "nodeId": "NAT050827",
+      "name": "충주",
+      "cityCode": "33",
+      "cityName": "충청북도",
+      "stationId": "chungju"
+    },
+    {
+      "nodeId": "NAT110265",
+      "name": "탄현",
+      "cityCode": "31",
+      "cityName": "경기도",
+      "stationId": "tanhyeon"
+    },
+    {
+      "nodeId": "NAT022961",
+      "name": "탑리",
+      "cityCode": "37",
+      "cityName": "경상북도",
+      "stationId": null
+    },
+    {
+      "nodeId": "NAT650978",
+      "name": "태백",
+      "cityCode": "32",
+      "cityName": "강원특별자치도",
+      "stationId": "taebaek"
+    },
+    {
+      "nodeId": "NAT750726",
+      "name": "태화강",
+      "cityCode": "26",
+      "cityName": "울산광역시",
+      "stationId": "taehwagang"
+    },
+    {
+      "nodeId": "NAT140098",
+      "name": "퇴계원",
+      "cityCode": "31",
+      "cityName": "경기도",
+      "stationId": "toegyewon"
+    },
+    {
+      "nodeId": "NAT110407",
+      "name": "파주",
+      "cityCode": "31",
+      "cityName": "경기도",
+      "stationId": "paju"
+    },
+    {
+      "nodeId": "NAT250007",
+      "name": "판교(경기)",
+      "cityCode": "31",
+      "cityName": "경기도",
+      "stationId": "pangyo"
+    },
+    {
+      "nodeId": "NAT081240",
+      "name": "판교(충남)",
+      "cityCode": "34",
+      "cityName": "충청남도",
+      "stationId": "pangyo"
+    },
+    {
+      "nodeId": "NAT140214",
+      "name": "평내호평",
+      "cityCode": "31",
+      "cityName": "경기도",
+      "stationId": "pyeongnae-hopyeong"
+    },
+    {
+      "nodeId": "NATN10625",
+      "name": "평창",
+      "cityCode": "32",
+      "cityName": "강원특별자치도",
+      "stationId": "pyeongchang"
+    },
+    {
+      "nodeId": "NAT880702",
+      "name": "평촌",
+      "cityCode": "38",
+      "cityName": "경상남도",
+      "stationId": "pyeongchon"
+    },
+    {
+      "nodeId": "NAT010754",
+      "name": "평택",
+      "cityCode": "31",
+      "cityName": "경기도",
+      "stationId": "pyeongtaek"
+    },
+    {
+      "nodeId": "NAT752245",
+      "name": "평해",
+      "cityCode": "37",
+      "cityName": "경상북도",
+      "stationId": "pyeonghae"
+    },
+    {
+      "nodeId": "NAT8B0351",
+      "name": "포항",
+      "cityCode": "37",
+      "cityName": "경상북도",
+      "stationId": "pohang"
+    },
+    {
+      "nodeId": "NAT022053",
+      "name": "풍기",
+      "cityCode": "37",
+      "cityName": "경상북도",
+      "stationId": null
+    },
+    {
+      "nodeId": "NAT881460",
+      "name": "하동",
+      "cityCode": "38",
+      "cityName": "경상남도",
+      "stationId": "hadong"
+    },
+    {
+      "nodeId": "NAT830200",
+      "name": "하양",
+      "cityCode": "37",
+      "cityName": "경상북도",
+      "stationId": "osm-8221953269"
+    },
+    {
+      "nodeId": "NAT880099",
+      "name": "한림정",
+      "cityCode": "38",
+      "cityName": "경상남도",
+      "stationId": null
+    },
+    {
+      "nodeId": "NAT130627",
+      "name": "한탄강",
+      "cityCode": "31",
+      "cityName": "경기도",
+      "stationId": null
+    },
+    {
+      "nodeId": "NAT650567",
+      "name": "함백",
+      "cityCode": "32",
+      "cityName": "강원특별자치도",
+      "stationId": null
+    },
+    {
+      "nodeId": "NAT880520",
+      "name": "함안",
+      "cityCode": "38",
+      "cityName": "경상남도",
+      "stationId": "osm-13676737826"
+    },
+    {
+      "nodeId": "NAT030718",
+      "name": "함열",
+      "cityCode": "35",
+      "cityName": "전북특별자치도",
+      "stationId": "hamyeol"
+    },
+    {
+      "nodeId": "NAT300558",
+      "name": "함창",
+      "cityCode": "37",
+      "cityName": "경상북도",
+      "stationId": "hamchang"
+    },
+    {
+      "nodeId": "NAT032212",
+      "name": "함평",
+      "cityCode": "36",
+      "cityName": "전라남도",
+      "stationId": "honam-hampyeong"
+    },
+    {
+      "nodeId": "NAT460641",
+      "name": "합덕",
+      "cityCode": "34",
+      "cityName": "충청남도",
+      "stationId": null
+    },
+    {
+      "nodeId": "NAT470312",
+      "name": "해남",
+      "cityCode": "36",
+      "cityName": "전라남도",
+      "stationId": "osm-9021551363"
+    },
+    {
+      "nodeId": "NAT110147",
+      "name": "행신",
+      "cityCode": "31",
+      "cityName": "경기도",
+      "stationId": "haengsin"
+    },
+    {
+      "nodeId": "NAT460187",
+      "name": "향남",
+      "cityCode": "31",
+      "cityName": "경기도",
+      "stationId": null
+    },
+    {
+      "nodeId": "NAT600527",
+      "name": "현동",
+      "cityCode": "37",
+      "cityName": "경상북도",
+      "stationId": null
+    },
+    {
+      "nodeId": "NAT080622",
+      "name": "홍성",
+      "cityCode": "34",
+      "cityName": "충청남도",
+      "stationId": "hongseong"
+    },
+    {
+      "nodeId": "NAT014244",
+      "name": "화명",
+      "cityCode": "21",
+      "cityName": "부산광역시",
+      "stationId": "hwamyeong"
+    },
+    {
+      "nodeId": "NAT023127",
+      "name": "화본",
+      "cityCode": "22",
+      "cityName": "대구광역시",
+      "stationId": null
+    },
+    {
+      "nodeId": "NAT460073",
+      "name": "화성시청",
+      "cityCode": "31",
+      "cityName": "경기도",
+      "stationId": null
+    },
+    {
+      "nodeId": "NAT882755",
+      "name": "화순",
+      "cityCode": "36",
+      "cityName": "전라남도",
+      "stationId": "osm-9907371996"
+    },
+    {
+      "nodeId": "NAT012270",
+      "name": "황간",
+      "cityCode": "33",
+      "cityName": "충청북도",
+      "stationId": "hwanggan-gyeongbu"
+    },
+    {
+      "nodeId": "NATN10230",
+      "name": "횡성",
+      "cityCode": "32",
+      "cityName": "강원특별자치도",
+      "stationId": "hoengseong"
+    },
+    {
+      "nodeId": "NAT881386",
+      "name": "횡천",
+      "cityCode": "38",
+      "cityName": "경상남도",
+      "stationId": "osm-4691577004"
+    },
+    {
+      "nodeId": "NAT750760",
+      "name": "효문",
+      "cityCode": "26",
+      "cityName": "울산광역시",
+      "stationId": null
+    },
+    {
+      "nodeId": "NAT882904",
+      "name": "효천",
+      "cityCode": "24",
+      "cityName": "광주광역시",
+      "stationId": "osm-368638080"
+    },
+    {
+      "nodeId": "NAT752196",
+      "name": "후포",
+      "cityCode": "37",
+      "cityName": "경상북도",
+      "stationId": "hupo"
+    },
+    {
+      "nodeId": "NAT030173",
+      "name": "흑석리",
+      "cityCode": "25",
+      "cityName": "대전광역시",
+      "stationId": null
+    },
+    {
+      "nodeId": "NAT752682",
+      "name": "흥부",
+      "cityCode": "37",
+      "cityName": "경상북도",
+      "stationId": "heungbu"
+    }
+  ]
+}

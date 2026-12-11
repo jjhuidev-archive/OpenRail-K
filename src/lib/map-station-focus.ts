@@ -49,3 +49,23 @@ export function easeMapToStation(
     essential: true,
   });
 }
+
+/** 출발·도착 역이 함께 보이도록 */
+export function fitMapToJourney(
+  map: MapLibreMap,
+  a: MapNode,
+  b: MapNode,
+  nodes: Map<string, MapNode>,
+): void {
+  const [lng1, lat1] = nodeLngLat(a, nodes);
+  const [lng2, lat2] = nodeLngLat(b, nodes);
+  const sw: [number, number] = [Math.min(lng1, lng2), Math.min(lat1, lat2)];
+  const ne: [number, number] = [Math.max(lng1, lng2), Math.max(lat1, lat2)];
+  map.fitBounds([sw, ne], {
+    padding: { top: 80, bottom: 120, left: 48, right: 48 },
+    maxZoom: 9,
+    duration: 500,
+    pitch: 0,
+    bearing: 0,
+  });
+}

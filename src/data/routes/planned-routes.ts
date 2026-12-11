@@ -47,7 +47,7 @@ export const plannedRoutes: RailRoute[] = [
     "춘천~속초(동해)",
     "속초",
     ["chuncheon", "sokcho-planned"],
-    ["chuncheon", "via-chuncheon-sokcho", "sokcho-planned"],
+    ["chuncheon", "via-chuncheon-sokcho", "via-chuncheon-sokcho-ridge", "sokcho-planned"],
   ),
   plannedRoute(
     "planned-nambu-inland",

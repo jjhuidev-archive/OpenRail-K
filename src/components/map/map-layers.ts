@@ -4,6 +4,7 @@ import type {
   Map,
   MapLayerMouseEvent,
 } from "maplibre-gl";
+import type { FeatureCollection } from "geojson";
 import {
   buildNetworkBackdropCollection,
   buildRouteCollection,
@@ -13,6 +14,14 @@ import {
 
 export const SOURCE_ROUTES = "rail-routes";
 export const SOURCE_STATIONS = "rail-stations";
+export const SOURCE_JOURNEY = "rail-journey";
+export const LAYER_JOURNEY_CASING = "rail-journey-casing";
+export const LAYER_JOURNEY_LINE = "rail-journey-line";
+
+const EMPTY_JOURNEY: FeatureCollection = {
+  type: "FeatureCollection",
+  features: [],
+};
 export const LAYER_ROUTE_CASING = "rail-route-casing";
 export const LAYER_ROUTE_LINE = "rail-route-line";
 export const LAYER_STATION_HALO_TERMINAL = "rail-station-halo-terminal";
@@ -663,6 +672,7 @@ export function ensureRailLayers(
   applyStationLayout(map, focusRouteId, selectedNodeId);
   applyFocusPaint(map, focusRouteId);
   applySelectedStationPaint(map, selectedNodeId, focusRouteId);
+  ensureJourneyLayers(map);
 }
 
 /** 역 마커 크기·스타일 (레이어가 이미 있어도 갱신) */
@@ -736,6 +746,133 @@ export function applyFocusPaint(map: Map, focusRouteId: string | null) {
       LAYER_ROUTE_CASING,
       "line-opacity",
       focusRouteId ? ["case", routeMatch(focusRouteId), 0.35, 0.06] : 0.2,
+    );
+  }
+}
+
+function journeyRouteOpacityExpr(
+  routeIds: string[],
+): ExpressionSpecification {
+  if (!routeIds.length) {
+    const base = routeOpacityExpr(null);
+    return typeof base === "number" ? ["literal", base] : base;
+  }
+  return [
+    "case",
+    ["any", ...routeIds.map((id) => routeMatch(id))],
+    0.55,
+    0.08,
+  ];
+}
+
+function journeyCasingOpacityExpr(
+  routeIds: string[],
+): ExpressionSpecification {
+  if (!routeIds.length) {
+    return ["literal", 0.2];
+  }
+  return [
+    "case",
+    ["any", ...routeIds.map((id) => routeMatch(id))],
+    0.42,
+    0.06,
+  ];
+}
+
+export function ensureJourneyLayers(map: Map) {
+  if (!map.getSource(SOURCE_JOURNEY)) {
+    map.addSource(SOURCE_JOURNEY, { type: "geojson", data: EMPTY_JOURNEY });
+  }
+
+  if (!map.getLayer(LAYER_JOURNEY_CASING)) {
+    map.addLayer({
+      id: LAYER_JOURNEY_CASING,
+      type: "line",
+      source: SOURCE_JOURNEY,
+      layout: { "line-cap": "round", "line-join": "round" },
+      paint: {
+        "line-color": "#ffffff",
+        "line-width": 14,
+        "line-opacity": 0.95,
+      },
+    });
+  }
+
+  if (!map.getLayer(LAYER_JOURNEY_LINE)) {
+    map.addLayer({
+      id: LAYER_JOURNEY_LINE,
+      type: "line",
+      source: SOURCE_JOURNEY,
+      layout: { "line-cap": "round", "line-join": "round" },
+      paint: {
+        "line-color": "#0b5bd3",
+        "line-width": 7,
+        "line-opacity": 1,
+      },
+    });
+  }
+}
+
+export function updateJourneyPath(
+  map: Map,
+  coordinates: [number, number][] | null,
+) {
+  ensureJourneyLayers(map);
+  const source = map.getSource(SOURCE_JOURNEY) as GeoJSONSource | undefined;
+  if (!source) return;
+
+  if (!coordinates || coordinates.length < 2) {
+    source.setData(EMPTY_JOURNEY);
+    if (map.getLayer(LAYER_JOURNEY_LINE)) {
+      map.setLayoutProperty(LAYER_JOURNEY_LINE, "visibility", "none");
+    }
+    if (map.getLayer(LAYER_JOURNEY_CASING)) {
+      map.setLayoutProperty(LAYER_JOURNEY_CASING, "visibility", "none");
+    }
+    return;
+  }
+
+  source.setData({
+    type: "FeatureCollection",
+    features: [
+      {
+        type: "Feature",
+        properties: {},
+        geometry: { type: "LineString", coordinates },
+      },
+    ],
+  });
+  if (map.getLayer(LAYER_JOURNEY_LINE)) {
+    map.setLayoutProperty(LAYER_JOURNEY_LINE, "visibility", "visible");
+  }
+  if (map.getLayer(LAYER_JOURNEY_CASING)) {
+    map.setLayoutProperty(LAYER_JOURNEY_CASING, "visibility", "visible");
+  }
+}
+
+export function applyJourneyRouteHighlight(
+  map: Map,
+  focusRouteId: string | null,
+  active: boolean,
+  routeIds: string[],
+) {
+  if (!active || routeIds.length === 0) {
+    applyFocusPaint(map, focusRouteId);
+    return;
+  }
+
+  if (map.getLayer(LAYER_ROUTE_LINE)) {
+    map.setPaintProperty(
+      LAYER_ROUTE_LINE,
+      "line-opacity",
+      journeyRouteOpacityExpr(routeIds),
+    );
+  }
+  if (map.getLayer(LAYER_ROUTE_CASING)) {
+    map.setPaintProperty(
+      LAYER_ROUTE_CASING,
+      "line-opacity",
+      journeyCasingOpacityExpr(routeIds),
     );
   }
 }

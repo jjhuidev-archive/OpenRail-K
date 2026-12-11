@@ -35,7 +35,7 @@
         "geumgok": 17.2,
         "pyeongnae-hopyeong": 18.6,
         "cheonmasan": 22.8,
-        "maseok": 25.0,
+        "maseok": 25,
         "daeseongri": 32.4,
         "cheongpyeong": 39.9,
         "sangcheon": 44.7,
@@ -44,21 +44,55 @@
         "baengyangri": 59.4,
         "gangchon": 64.7,
         "gimyujeong": 72.1,
-        "namchuncheon": 78.0,
-        "chuncheon": 80.7
+        "namchuncheon": 78,
+        "chuncheon": 80.7,
+        "sangbong": 0.6
       },
-      "notes": "상봉·망우~신내 구간은 정본 수치 재정렬 필요 시 보강. 서쪽 구간은 crop-gyeonggang-line 병합."
+      "notes": "상봉=망우→상봉 0.6 km(중앙선 표). 서쪽은 crop-gyeonggang-line 병합."
+    },
+    "srt-gyeongbu": {
+      "lineRef": "SRT 수서~부산 (수서평택 103 + 경부고속)",
+      "sourceCrop": "docs/reference/crop-map-chainage/gyeongbu-capital-inset-hires.jpg",
+      "segments": [
+        {
+          "id": "srt-suseo-line",
+          "lineRef": "수서평택고속선 (수서 기점)",
+          "originStationId": "suseo",
+          "byStationId": {
+            "suseo": 0,
+            "dongtan": 32.4,
+            "pyeongtaek-jije": 53.4
+          },
+          "notes": "표 누계 0.2 km를 수서=0으로 평행이동."
+        },
+        {
+          "id": "srt-gyeongbu-hsr",
+          "lineRef": "경부고속 (천안아산=서울 83.5 km 기준 0)",
+          "originStationId": "cheonan-asan",
+          "byStationId": {
+            "cheonan-asan": 0,
+            "osong": 44.6,
+            "daejeon": 82.5,
+            "gimcheon-gumi": 187.5,
+            "dongdaegu": 209.8,
+            "singyeongju": 247.4,
+            "ulsan": 310.4,
+            "busan": 314.7
+          },
+          "notes": "ktx-gyeongbu 서울 기점 km −83.5."
+        }
+      ]
     },
     "ktx-gyeongbu": {
       "lineRef": "경부고속선 서울~부산 (표 398.2km)",
       "originStationId": "seoul",
       "byStationId": {
         "seoul": 0,
-        "gwangmyeong": 18.0,
+        "gwangmyeong": 18,
         "cheonan-asan": 83.5,
         "osong": 128.1,
-        "daejeon": 166.0,
-        "gimcheon-gumi": 271.0,
+        "daejeon": 166,
+        "gimcheon-gumi": 271,
         "dongdaegu": 293.3,
         "singyeongju": 330.9,
         "ulsan": 393.9,
@@ -83,7 +117,7 @@
             "pohang": 149.7,
             "pohang-heunghae": 155.8,
             "pohang-yeongil": 160.5,
-            "wolpo": 165.0,
+            "wolpo": 165,
             "jangsa": 174.1,
             "ganggu": 181.7,
             "yeongdeok": 188.3,
@@ -93,13 +127,24 @@
             "pyeonghae": 224.9,
             "giseong": 231.9,
             "maehwa": 242.8,
-            "uljin": 254.0,
+            "uljin": 254,
             "jukbyeon": 261.8,
             "heungbu": 268.2,
             "okwon": 278.7,
-            "imwon": 285.0,
+            "imwon": 285,
             "geundeok": 294.6,
             "samcheok": 310.7
+          }
+        },
+        {
+          "id": "samcheok-branch",
+          "lineRef": "삼척선(동해 기점 12.9km, 삼척 기점 역환)",
+          "originStationId": "samcheok",
+          "sourceCrop": "docs/reference/crop-map-chainage/donghae-samcheok-yeongdong.jpg",
+          "byStationId": {
+            "samcheok": 0,
+            "samcheokhaebeon": 5.1,
+            "chuam": 6.5
           }
         },
         {
@@ -114,7 +159,7 @@
           }
         }
       ],
-      "notes": "삼척해변·추암은 삼척선(동해기점) 역순 km라 별도 미표기. 경주 115.7·흥해·영일은 정본·포항~월포 보간."
+      "notes": "삼척해변·추암은 samcheok-branch(동해 기점 12.9·7.8·6.4 km를 삼척 기점 역환). 경주 115.7·흥해·영일은 정본·포항~월포 보간."
     },
     "conv-gyeongbu-main": {
       "lineRef": "경부선 서울~부산 (표 441.7km)",
@@ -127,7 +172,7 @@
         "suwon": 41.5,
         "osan": 56.5,
         "seojeong-ri": 66.5,
-        "pyeongtaek": 75.0,
+        "pyeongtaek": 75,
         "seonghwan": 84.4,
         "cheonan": 96.6,
         "jeonui": 114.9,
@@ -146,7 +191,7 @@
         "gimcheon": 253.8,
         "gumi": 276.7,
         "apbaek": 289.5,
-        "waegwan": 296.0,
+        "waegwan": 296,
         "sindong-gyeongbu": 305.9,
         "daegu": 323.1,
         "dongdaegu": 326.3,
@@ -165,6 +210,458 @@
       },
       "notes": "수도권·천안~신탄진: 정본 수도권 inset + 충청 crop 파란 km. 이후 구간은 동일 출처."
     },
+    "conv-gyeongwon-north": {
+      "lineRef": "경원선 청량리~백마고지 ITX (용산 기점 파란 km−12.7)",
+      "originStationId": "cheongnyangni",
+      "sourceCrop": "docs/reference/crop-gyeongwon-north.jpg · seoul-east.jpg(백마고지 94.3)",
+      "byStationId": {
+        "cheongnyangni": 0,
+        "hoegi": 1.4,
+        "yangju": 22.6,
+        "deokjeong": 30.8,
+        "dongducheon": 40.4,
+        "soyosan": 42.8,
+        "baengmagoji": 81.6
+      },
+      "notes": "영업거리 용산 기점(12.7·14.1·35.3·43.5·53.1·55.5·94.3 km). OpenRail 구간은 청량리=0."
+    },
+    "conv-samcheok": {
+      "lineRef": "삼척선 동해~삼척 (삼척 기점)",
+      "originStationId": "samcheok",
+      "sourceCrop": "docs/reference/crop-map-chainage/donghae-samcheok-yeongdong.jpg",
+      "byStationId": {
+        "samcheok": 0,
+        "samcheokhaebeon": 5.1
+      },
+      "notes": "동해 기점 12.9·7.8 km를 삼척=0 기준 역환."
+    },
+    "conv-gyeongui-north": {
+      "lineRef": "경의선 문산~서울 (서울역 기점 파란 km)",
+      "sourceCrop": "docs/reference/crop-map-chainage/capital-inset-metro.jpg",
+      "segments": [
+        {
+          "id": "gyeongui-dmz-shuttle",
+          "lineRef": "문산~임진강 (DMZ 셔틀 축)",
+          "originStationId": "munsan",
+          "byStationId": {
+            "munsan": 0,
+            "gujeong": 3.7,
+            "imjingang": 6
+          }
+        },
+        {
+          "id": "gyeongui-seoul-bound",
+          "lineRef": "파주~서울 (본선)",
+          "originStationId": "paju",
+          "byStationId": {
+            "paju": 0,
+            "wollong": 2.2,
+            "geumchon": 6.3,
+            "geumneung": 8.4,
+            "unjeong": 11.5,
+            "yadang": 13,
+            "tanhyeon": 15.1,
+            "ilsan": 16.8,
+            "pungsan": 18.7,
+            "baengma": 20.4,
+            "goksan": 22,
+            "daegok": 23.7,
+            "neunggok": 25.5,
+            "haengsin": 27,
+            "seoul": 41.9
+          }
+        }
+      ],
+      "notes": "gujeong=운천(50.0). dmz 구간은 서울기점 46.3·50.0·52.3 km에서 문산=0 역환. 본선은 파주=0·서울=41.9(서울기점 km 차)."
+    },
+    "planned-nambu-inland": {
+      "lineRef": "남부내륙철도 공사 김천~거제 (korail 운영노선 174.6 km)",
+      "originStationId": "gimcheon",
+      "sourceCrop": "docs/reference/crop-map-chainage/planned-nambu-inland-corridor.jpg",
+      "byStationId": {
+        "gimcheon": 0,
+        "geoje-planned": 174.6,
+        "seongju-planned": 29.1,
+        "hapcheon-planned": 58.2,
+        "jinju": 87.3,
+        "goseong-planned": 116.4,
+        "tongyeong-planned": 145.5
+      },
+      "notes": "종점 거제 174.6 km(정본). 중간 예정역은 선형 보간(점선·역별 km 미공개)."
+    },
+    "conv-honam": {
+      "lineRef": "호남선 용산~목포 (표 252.5 km·대전조차장 기점)",
+      "sourceCrop": "docs/reference/crop-map-chainage/gyeongbu-capital-inset-hires.jpg · 철도거리표 호남선(304)",
+      "segments": [
+        {
+          "id": "honam-yongsan-capital",
+          "lineRef": "경부병행 용산~신탄진 (서울 기점 파란−3.2)",
+          "originStationId": "yongsan",
+          "byStationId": {
+            "yongsan": 0,
+            "yeongdeungpo": 5.9,
+            "anyang": 20.7,
+            "suwon": 38.3,
+            "seojeong-ri": 63.3,
+            "pyeongtaek": 71.8,
+            "seonghwan": 81.2,
+            "cheonan": 93.4,
+            "jeonui": 111.7,
+            "jochiwon": 126.1,
+            "bugang": 136.6,
+            "sintanjin": 148.7
+          }
+        },
+        {
+          "id": "honam-daejeon-yard",
+          "lineRef": "대전조차장 기점 본선",
+          "originStationId": "seodaejeon",
+          "byStationId": {
+            "seodaejeon": 5.7,
+            "gyeryong": 25.4,
+            "yeonsan": 39.6,
+            "nonsan": 50.8,
+            "ganggyeong": 60.7,
+            "hamyeol": 71.8,
+            "iksan": 87.9,
+            "gimje": 105.6,
+            "sintaein": 117.9,
+            "jeongeup": 131.4,
+            "baegyangsa": 148.6,
+            "jangseong-honam": 163.8
+          },
+          "notes": "seodaejeon=5.7은 표 기점 대전조차장=0 기준. OpenRail 정차 축과 동일."
+        },
+        {
+          "id": "honam-gwangju-branch",
+          "lineRef": "광주선(광주송정분기) 극락강~구광주",
+          "originStationId": "geungnakgang",
+          "byStationId": {
+            "geungnakgang": 0,
+            "gwangju-old": 7.4
+          },
+          "notes": "철도거리표 광주선 30704. 구광주 11.9 km는 분기 기준."
+        },
+        {
+          "id": "honam-songjeong-mokpo",
+          "lineRef": "광주송정~목포",
+          "originStationId": "gwangju",
+          "byStationId": {
+            "gwangju": 185.7,
+            "naju": 201.5,
+            "dasi": 208.9,
+            "hampyeong": 218.9,
+            "muan": 226.5,
+            "mongtan": 230.3,
+            "illo": 239.9,
+            "imseongri": 245.2,
+            "mokpo": 252.5
+          }
+        }
+      ],
+      "notes": "동부는 수도권 inset 파란(용산 3.2=서울 0). 서부는 2026 표·호남선 거리표(304)와 종장 252.5 km 일치."
+    },
+    "conv-gyeongui-jungang": {
+      "lineRef": "경의·중앙 ITX 문산~단양 (중앙선 표 154.5 km)",
+      "sourceCrop": "docs/reference/crop-map-chainage/capital-inset-metro.jpg · crop-jungang/jungang-mid.jpg · jungang-danyang.jpg",
+      "segments": [
+        {
+          "id": "gyeongui-dmz-shuttle",
+          "lineRef": "문산~임진강 (DMZ 셔틀)",
+          "originStationId": "munsan",
+          "byStationId": {
+            "munsan": 0,
+            "gujeong": 3.7,
+            "imjingang": 6
+          }
+        },
+        {
+          "id": "gyeongui-seoul-bound",
+          "lineRef": "파주~서울",
+          "originStationId": "paju",
+          "byStationId": {
+            "paju": 0,
+            "wollong": 2.2,
+            "geumchon": 6.3,
+            "geumneung": 8.4,
+            "unjeong": 11.5,
+            "yadang": 13,
+            "tanhyeon": 15.1,
+            "ilsan": 16.8,
+            "pungsan": 18.7,
+            "baengma": 20.4,
+            "goksan": 22,
+            "daegok": 23.7,
+            "neunggok": 25.5,
+            "haengsin": 27,
+            "seoul": 41.9
+          }
+        },
+        {
+          "id": "gyeongui-jungang-seoul-link",
+          "lineRef": "서울~청량리 (경원 연결)",
+          "originStationId": "seoul",
+          "byStationId": {
+            "seoul": 0,
+            "wangsimni": 3.7,
+            "cheongnyangni": 6.1
+          },
+          "notes": "왕십리↔청량리 2.4 km(경원 표). 서울역 기점 연결 구간."
+        },
+        {
+          "id": "jungang-cheongnyangni-danyang",
+          "lineRef": "중앙선 본선 (청량리 기점)",
+          "originStationId": "cheongnyangni",
+          "byStationId": {
+            "cheongnyangni": 0,
+            "guri": 9.5,
+            "donong": 11.2,
+            "yangjeong-jungang": 14.9,
+            "deokso": 17.2,
+            "dosim": 18.7,
+            "paldang": 22.9,
+            "ungilsan": 29.3,
+            "jungang-yangwon": 31.2,
+            "jungang-guksu": 38.8,
+            "jungang-asin": 42.9,
+            "jungang-obin": 45.7,
+            "yangpyeong": 47.9,
+            "jungang-yongmun": 58.5,
+            "jipyeong": 62.1,
+            "seokbul": 65,
+            "jungang-ilsan": 68.5,
+            "maegok": 72.3,
+            "yangdong": 75.3,
+            "jungang-samsan": 79.2,
+            "seowonju": 86.4,
+            "manjong": 91.1,
+            "wonju": 94.7,
+            "bongyang": 125.2,
+            "jecheon": 132.1,
+            "danyang": 154.5,
+            "woljeong": 82.5
+          },
+          "notes": "철도거리표·정본. 양원=표 양수 31.2. 만종=서원주+경강 4.7. 월정=82.5(crop 미표기·삼산↔서원주 보간).",
+          "sourceCrop": "docs/reference/crop-jungang/yangpyeong-wonju.jpg"
+        }
+      ]
+    },
+    "conv-jungang-full": {
+      "lineRef": "중앙선 왕십리~단양 (표 청량리~모량 323 km 중 154.5)",
+      "sourceCrop": "docs/reference/crop-jungang/jungang-mid.jpg · jungang-danyang.jpg",
+      "segments": [
+        {
+          "id": "jungang-wangsimni-cheongnyangni",
+          "lineRef": "왕십리~청량리",
+          "originStationId": "wangsimni",
+          "byStationId": {
+            "wangsimni": 0,
+            "cheongnyangni": 2.4
+          },
+          "notes": "경원선 표 역간 2.4 km."
+        },
+        {
+          "id": "jungang-cheongnyangni-danyang",
+          "lineRef": "중앙선 본선 (청량리 기점)",
+          "originStationId": "cheongnyangni",
+          "byStationId": {
+            "cheongnyangni": 0,
+            "guri": 9.5,
+            "donong": 11.2,
+            "yangjeong-jungang": 14.9,
+            "deokso": 17.2,
+            "dosim": 18.7,
+            "paldang": 22.9,
+            "ungilsan": 29.3,
+            "jungang-yangwon": 31.2,
+            "jungang-guksu": 38.8,
+            "jungang-asin": 42.9,
+            "jungang-obin": 45.7,
+            "yangpyeong": 47.9,
+            "jungang-yongmun": 58.5,
+            "jipyeong": 62.1,
+            "seokbul": 65,
+            "jungang-ilsan": 68.5,
+            "maegok": 72.3,
+            "yangdong": 75.3,
+            "jungang-samsan": 79.2,
+            "seowonju": 86.4,
+            "manjong": 91.1,
+            "wonju": 94.7,
+            "bongyang": 125.2,
+            "jecheon": 132.1,
+            "danyang": 154.5,
+            "woljeong": 82.5
+          },
+          "notes": "철도거리표·정본. 양원=표 양수 31.2. 만종=서원주+경강 4.7. 월정=82.5(crop 미표기·삼산↔서원주 보간).",
+          "sourceCrop": "docs/reference/crop-jungang/yangpyeong-wonju.jpg"
+        }
+      ]
+    },
+    "conv-jungang": {
+      "lineRef": "중앙선 ITX 앵커 (청량리~단양)",
+      "originStationId": "cheongnyangni",
+      "sourceCrop": "docs/reference/crop-jungang/jungang-danyang.jpg",
+      "byStationId": {
+        "cheongnyangni": 0,
+        "wonju": 94.7,
+        "jecheon": 132.1,
+        "danyang": 154.5
+      },
+      "notes": "정본·거리표 주요 정차 앵커 4역."
+    },
+    "conv-gyeongbuk": {
+      "lineRef": "경북선 김천~영주 (표 115.0 km)",
+      "originStationId": "gimcheon",
+      "sourceCrop": "docs/reference/crop-map-chainage/gyeongbuk-gimcheon-yeongju.jpg",
+      "byStationId": {
+        "gimcheon": 0,
+        "oksan": 20,
+        "cheongni-gyeongbuk": 27.1,
+        "sangju": 36,
+        "hamchang": 55.8,
+        "jeomchon": 60,
+        "yonggung": 66.9,
+        "gaepo": 73.3,
+        "yecheon": 85,
+        "yeongju": 115.2
+      },
+      "notes": "철도거리표 경북선(314). 백원(44.4)은 OpenRail 미정차. 표 종장 115.0≈영주 115.2."
+    },
+    "conv-chungbuk": {
+      "lineRef": "충북선 조치원~제천 (표 115.0 km·봉양)",
+      "originStationId": "jochiwon",
+      "sourceCrop": "docs/reference/crop-map-chainage/gyeongbu-cheonan-daejeon.jpg",
+      "byStationId": {
+        "jochiwon": 0,
+        "cheongju": 11.4,
+        "ogwon": 21.5,
+        "chungju": 82.7,
+        "jecheon": 121.9
+      },
+      "notes": "철도거리표 충북선(306). 제천=봉양 115.0+중앙 6.9 km(조치원 기점 환산)."
+    },
+    "srt-honam": {
+      "lineRef": "SRT 호남 (수서평택+호남고속+전주+목포)",
+      "sourceCrop": "docs/reference/crop-map-chainage/gyeongbu-capital-inset-hires.jpg",
+      "segments": [
+        {
+          "id": "srt-honam-suseo",
+          "lineRef": "수서평택고속선",
+          "originStationId": "suseo",
+          "byStationId": {
+            "suseo": 0,
+            "dongtan": 32.4,
+            "pyeongtaek-jije": 53.4
+          }
+        },
+        {
+          "id": "srt-honam-hsr",
+          "lineRef": "호남고속선 (오송 분기)",
+          "originStationId": "osong",
+          "byStationId": {
+            "osong": 0,
+            "iksan": 89.8,
+            "gwangju": 182.4
+          }
+        },
+        {
+          "id": "srt-honam-jeolla",
+          "lineRef": "전라선 (익산 기점·전주)",
+          "originStationId": "iksan",
+          "byStationId": {
+            "iksan": 0,
+            "jeonju": 22.5
+          }
+        },
+        {
+          "id": "srt-honam-mokpo",
+          "lineRef": "광주송정~목포",
+          "originStationId": "gwangju",
+          "byStationId": {
+            "gwangju": 185.7,
+            "naju": 201.5,
+            "mokpo": 252.5
+          }
+        }
+      ],
+      "notes": "오송~익산은 cheonan 미정차. gwangju는 hsr·mokpo segment 각각."
+    },
+    "ktx-honam": {
+      "lineRef": "호남 KTX (고속+목포 본선)",
+      "sourceCrop": "docs/reference/crop-map-chainage/gyeongbu-capital-inset-hires.jpg",
+      "segments": [
+        {
+          "id": "ktx-honam-capital-hsr",
+          "lineRef": "용산~오송 (서울 기점 고속 적색−3.2)",
+          "originStationId": "yongsan",
+          "byStationId": {
+            "yongsan": 0,
+            "gwangmyeong": 14.8,
+            "osong": 124.9
+          }
+        },
+        {
+          "id": "ktx-honam-hsr",
+          "lineRef": "호남고속선 (오송 분기)",
+          "originStationId": "osong",
+          "byStationId": {
+            "osong": 0,
+            "daejeon": 37.9,
+            "iksan": 89.8,
+            "gwangju": 182.4
+          },
+          "notes": "익산 90.5·송정 183.1은 표 분기 0.7 km 보정(오송=0)."
+        },
+        {
+          "id": "ktx-honam-mokpo",
+          "lineRef": "광주송정~목포 (대전조차장 기점)",
+          "originStationId": "gwangju",
+          "byStationId": {
+            "gwangju": 185.7,
+            "naju": 201.5,
+            "mokpo": 252.5
+          }
+        }
+      ]
+    },
+    "ktx-jeolla": {
+      "lineRef": "전라 KTX (호남고속+전라선)",
+      "sourceCrop": "docs/reference/crop-map-chainage/gyeongbu-capital-inset-hires.jpg",
+      "segments": [
+        {
+          "id": "ktx-jeolla-capital-hsr",
+          "lineRef": "용산~오송 (서울 기점 고속 적색−3.2)",
+          "originStationId": "yongsan",
+          "byStationId": {
+            "yongsan": 0,
+            "gwangmyeong": 14.8,
+            "osong": 124.9
+          }
+        },
+        {
+          "id": "ktx-jeolla-hsr",
+          "lineRef": "호남고속선 (오송~송정)",
+          "originStationId": "osong",
+          "byStationId": {
+            "osong": 0,
+            "iksan": 89.8,
+            "gwangju": 182.4
+          }
+        },
+        {
+          "id": "ktx-jeolla-jeolla",
+          "lineRef": "전라선 (익산 기점)",
+          "originStationId": "iksan",
+          "byStationId": {
+            "iksan": 0,
+            "suncheon": 145.6,
+            "yeosu": 180.4
+          },
+          "notes": "광주송정은 hsr segment. 여수=yeosu stationId."
+        }
+      ]
+    },
     "planned-gangneung-jejin": {
       "lineRef": "강릉~제진(건설) · 동해북부선 표기",
       "originStationId": "gangneung",
@@ -174,6 +671,758 @@
         "jejin": 234.3
       },
       "notes": "강릉은 영동 적색 223.2. 제진은 점선 종점·동해북부선 제진~강호 11.1km를 합산(223.2+11.1)한 표시용."
+    },
+    "conv-daegyeong": {
+      "lineRef": "대경선 (경부 표)",
+      "segments": [
+        {
+          "id": "daegyeong-north",
+          "originStationId": "gumi",
+          "byStationId": {
+            "gumi": 0,
+            "waegwan": 19.3,
+            "gyeongsan": 61.9
+          }
+        },
+        {
+          "id": "daegyeong-hub",
+          "originStationId": "dongdaegu",
+          "byStationId": {
+            "dongdaegu": 0
+          },
+          "notes": "동대구 km 역전 — 별도 segment."
+        }
+      ]
+    },
+    "conv-gyeongsan": {
+      "lineRef": "경산선 (경부·동해)",
+      "originStationId": "dongdaegu",
+      "byStationId": {
+        "dongdaegu": 0,
+        "gyeongsan": 12.3,
+        "gyeongju": 38
+      },
+      "notes": "경주=동해선 서경주 환산."
+    },
+    "conv-donghae-busan": {
+      "lineRef": "동해선 부산진~태화강 (311)",
+      "originStationId": "bujeon",
+      "sourceCrop": "docs/reference/crop-map-chainage/donghae-ulsan-pohang.jpg",
+      "byStationId": {
+        "bujeon": 0,
+        "centum": 9.4,
+        "sinhaeundae": 15.3,
+        "gijang": 25,
+        "namchang": 47.6,
+        "taehwagang": 63.8
+      },
+      "notes": "철도거리표 311. 부산진=4.6 km 기준 평행이동."
+    },
+    "conv-gumi-pohang": {
+      "lineRef": "구미~포항 (경부·경북·동해)",
+      "segments": [
+        {
+          "id": "gumi-cheongdo",
+          "originStationId": "gumi",
+          "byStationId": {
+            "gumi": 0,
+            "cheongdo-gyeongbu": 85.1
+          }
+        },
+        {
+          "id": "sangju-yeongcheon",
+          "originStationId": "sangju",
+          "byStationId": {
+            "sangju": 0,
+            "yeongcheon": 38
+          },
+          "notes": "경북선 상주·영천 환산."
+        },
+        {
+          "id": "yeongcheon-pohang",
+          "originStationId": "yeongcheon",
+          "byStationId": {
+            "yeongcheon": 0,
+            "pohang": 52
+          }
+        }
+      ]
+    },
+    "conv-yeongdong": {
+      "lineRef": "영동 복합 (대구~강릉)",
+      "sourceCrop": "docs/reference/crop-map-chainage/donghae-samcheok-yeongdong.jpg",
+      "segments": [
+        {
+          "id": "yeongdong-west",
+          "lineRef": "동대구~포항 (경부·중앙 표 환산)",
+          "originStationId": "dongdaegu",
+          "byStationId": {
+            "dongdaegu": 0,
+            "daegu-beomeo": 1.8,
+            "daegu": 3.2,
+            "daegu-dongcheon": 6.5,
+            "yeongcheon": 48,
+            "andong": 125.3,
+            "pohang": 145
+          },
+          "notes": "포항=동해선 환산. yeongcheon~andong 중앙선 역환."
+        },
+        {
+          "id": "yeongdong-coast",
+          "lineRef": "동해선 포항~삼척 (태화강 기점 역환)",
+          "originStationId": "pohang",
+          "byStationId": {
+            "pohang": 0,
+            "pohang-heunghae": 6.1,
+            "pohang-yeongil": 10.8,
+            "wolpo": 15.3,
+            "jangsa": 24.4,
+            "ganggu": 32,
+            "yeongdeok": 38.6,
+            "yeonghae": 53.2,
+            "goraebul": 60.5,
+            "hupo": 69.9,
+            "pyeonghae": 75.2,
+            "giseong": 82.2,
+            "maehwa": 93.1,
+            "uljin": 104.3,
+            "jukbyeon": 112.1,
+            "heungbu": 118.5,
+            "okwon": 129,
+            "imwon": 135.3,
+            "geundeok": 144.9,
+            "samcheok": 161
+          }
+        },
+        {
+          "id": "yeongdong-samcheok-branch",
+          "lineRef": "삼척지선",
+          "originStationId": "samcheok",
+          "byStationId": {
+            "samcheok": 0,
+            "samcheokhaebeon": 5.1,
+            "chuam": 6.5
+          }
+        },
+        {
+          "id": "yeongdong-east",
+          "lineRef": "영동선 동해~강릉",
+          "originStationId": "donghae",
+          "byStationId": {
+            "donghae": 147.6,
+            "mukho": 153.6,
+            "jeongdongjin": 176.5,
+            "gangneung": 223.2
+          }
+        }
+      ]
+    },
+    "conv-yeongdong-full": {
+      "lineRef": "영동 복합 (대구~강릉)",
+      "sourceCrop": "docs/reference/crop-map-chainage/donghae-samcheok-yeongdong.jpg",
+      "segments": [
+        {
+          "id": "yeongdong-west",
+          "lineRef": "동대구~포항 (경부·중앙 표 환산)",
+          "originStationId": "dongdaegu",
+          "byStationId": {
+            "dongdaegu": 0,
+            "daegu-beomeo": 1.8,
+            "daegu": 3.2,
+            "daegu-dongcheon": 6.5,
+            "yeongcheon": 48,
+            "andong": 125.3,
+            "pohang": 145
+          },
+          "notes": "포항=동해선 환산. yeongcheon~andong 중앙선 역환."
+        },
+        {
+          "id": "yeongdong-coast",
+          "lineRef": "동해선 포항~삼척 (태화강 기점 역환)",
+          "originStationId": "pohang",
+          "byStationId": {
+            "pohang": 0,
+            "pohang-heunghae": 6.1,
+            "pohang-yeongil": 10.8,
+            "wolpo": 15.3,
+            "jangsa": 24.4,
+            "ganggu": 32,
+            "yeongdeok": 38.6,
+            "yeonghae": 53.2,
+            "goraebul": 60.5,
+            "hupo": 69.9,
+            "pyeonghae": 75.2,
+            "giseong": 82.2,
+            "maehwa": 93.1,
+            "uljin": 104.3,
+            "jukbyeon": 112.1,
+            "heungbu": 118.5,
+            "okwon": 129,
+            "imwon": 135.3,
+            "geundeok": 144.9,
+            "samcheok": 161
+          }
+        },
+        {
+          "id": "yeongdong-samcheok-branch",
+          "lineRef": "삼척지선",
+          "originStationId": "samcheok",
+          "byStationId": {
+            "samcheok": 0,
+            "samcheokhaebeon": 5.1,
+            "chuam": 6.5
+          }
+        },
+        {
+          "id": "yeongdong-east",
+          "lineRef": "영동선 동해~강릉",
+          "originStationId": "donghae",
+          "byStationId": {
+            "donghae": 147.6,
+            "mukho": 153.6,
+            "jeongdongjin": 176.5,
+            "gangneung": 223.2
+          }
+        }
+      ]
+    },
+    "ktx-donghae": {
+      "lineRef": "KTX 동해",
+      "segments": [
+        {
+          "id": "ktx-donghae-west",
+          "originStationId": "dongdaegu",
+          "byStationId": {
+            "dongdaegu": 0,
+            "pohang": 95
+          }
+        },
+        {
+          "id": "ktx-donghae-east",
+          "originStationId": "pohang",
+          "byStationId": {
+            "pohang": 0,
+            "gangneung": 73.5
+          },
+          "notes": "gangneung 223.2−donghae 147.6 역환."
+        }
+      ]
+    },
+    "ktx-gyeongjeon": {
+      "lineRef": "KTX 경전",
+      "segments": [
+        {
+          "id": "ktx-gj-gyeongbu",
+          "originStationId": "dongdaegu",
+          "byStationId": {
+            "dongdaegu": 0,
+            "masan": 28
+          },
+          "notes": "경전선 마산 42.1−삼랑진 기점 환산."
+        },
+        {
+          "id": "ktx-gj-main",
+          "originStationId": "masan",
+          "byStationId": {
+            "masan": 0,
+            "jinju": 49.3,
+            "suncheon": 114.4,
+            "yeosu": 138.3
+          },
+          "notes": "경전선 표 누계(삼랑진 기점→마산 42.1 보정)."
+        }
+      ]
+    },
+    "conv-gyeongjeon": {
+      "lineRef": "경전선 동대구~여수",
+      "segments": [
+        {
+          "id": "gj-cap",
+          "originStationId": "dongdaegu",
+          "byStationId": {
+            "dongdaegu": 0,
+            "masan": 28
+          }
+        },
+        {
+          "id": "gj-main",
+          "originStationId": "masan",
+          "byStationId": {
+            "masan": 0,
+            "jinju": 49.3,
+            "suncheon": 114.4,
+            "yeosu": 138.3
+          }
+        }
+      ]
+    },
+    "conv-hadong": {
+      "lineRef": "하동선 (경전선 지선)",
+      "originStationId": "masan",
+      "byStationId": {
+        "masan": 0,
+        "jinju": 49.3,
+        "hadong": 85.3
+      },
+      "notes": "하동=진주~하동 36.0 km(경전 표)."
+    },
+    "conv-gwangyang": {
+      "lineRef": "광양선",
+      "segments": [
+        {
+          "id": "gy-gwangju-goksung",
+          "originStationId": "gwangju",
+          "byStationId": {
+            "gwangju": 0,
+            "guryegu": 117.4,
+            "goksung": 127
+          },
+          "notes": "곡성=익산 97.1+환산."
+        },
+        {
+          "id": "gy-goksung-gwangyang",
+          "originStationId": "goksung",
+          "byStationId": {
+            "goksung": 0,
+            "gwangyang": 51.4
+          }
+        }
+      ]
+    },
+    "conv-gyeonggang-wonju": {
+      "lineRef": "경강선 원주~강릉 (201)",
+      "originStationId": "wonju",
+      "byStationId": {
+        "wonju": 0,
+        "hoengseong": 29.3,
+        "dunnae": 47.9,
+        "pyeongchang": 68.5,
+        "jinbu-odaesan": 84.8,
+        "gangneung": 120.7
+      },
+      "notes": "만종분기 제외 ITX 직통. 강릉=원주+120.7."
+    },
+    "conv-jeolla": {
+      "lineRef": "전라선 용산~여수",
+      "segments": [
+        {
+          "id": "jeolla-capital",
+          "originStationId": "yongsan",
+          "byStationId": {
+            "yongsan": 0,
+            "iksan": 180
+          },
+          "notes": "용산~익산 경부·호남 환산 앵커."
+        },
+        {
+          "id": "jeolla-main",
+          "originStationId": "iksan",
+          "byStationId": {
+            "iksan": 0,
+            "jeonju": 22.5,
+            "imsil": 53,
+            "osu-jeonnam": 63.6,
+            "namwon": 79.5,
+            "goksung": 97.1,
+            "guryegu": 117.4,
+            "suncheon-jungang": 140,
+            "suncheon": 145.6,
+            "yeosu": 180.4
+          },
+          "notes": "철도거리표 전라선(309)."
+        }
+      ]
+    },
+    "conv-namwon": {
+      "lineRef": "전라선 전주~곡성",
+      "originStationId": "jeonju",
+      "byStationId": {
+        "jeonju": 0,
+        "imsil": 30.5,
+        "osu-jeonnam": 41.1,
+        "namwon": 57,
+        "goksung": 74.6
+      }
+    },
+    "conv-honam-west": {
+      "lineRef": "서해지선 (호남)",
+      "originStationId": "iksan",
+      "byStationId": {
+        "iksan": 0,
+        "gimje": 105.6,
+        "buan": 125,
+        "gochang": 135
+      },
+      "notes": "김제 105.6 호남선(대전조차장). 부안·고창 구간 보간."
+    },
+    "conv-honam-branch": {
+      "lineRef": "보성지선",
+      "originStationId": "suncheon",
+      "byStationId": {
+        "suncheon": 0,
+        "beolgyo": 23.4,
+        "boseong-songjeong": 35,
+        "goheung": 55
+      },
+      "notes": "벌교·보성송정=호남 표 179.9 km 환산. 고흥(계획) 55=보성송정 이후 선형 추정(노선도 미게시)."
+    },
+    "conv-jeongseon": {
+      "lineRef": "정선선 (31502)",
+      "originStationId": "baengnyeong-goji",
+      "byStationId": {
+        "baengnyeong-goji": 0,
+        "gohan": 4.6,
+        "cheoram": 13.1,
+        "jeungseon": 28,
+        "auraji": 38.7
+      },
+      "notes": "백년고지=고한 기점 환산·정선선 표."
+    },
+    "conv-taebaek-detail": {
+      "lineRef": "태백선",
+      "originStationId": "jecheon",
+      "byStationId": {
+        "jecheon": 0,
+        "taebaek-changjeon": 13.7,
+        "taebaek-baejeon": 52.1,
+        "taebaek": 95.4
+      },
+      "notes": "입석리·예미·태백 표 누계."
+    },
+    "conv-jungbu-naeryuk": {
+      "lineRef": "중부내륙선",
+      "segments": [
+        {
+          "id": "jbn-buphal-chungju",
+          "originStationId": "buphal",
+          "byStationId": {
+            "buphal": 0,
+            "ganam": 9,
+            "chungju": 56.3,
+            "icheon": 38.3,
+            "jeungpyeong": 44.4
+          },
+          "notes": "이천·증평=경강·충북 환산 생략(정차만)."
+        },
+        {
+          "id": "jbn-chungju-jecheon",
+          "originStationId": "chungju",
+          "byStationId": {
+            "chungju": 0,
+            "jecheon": 39.2
+          },
+          "notes": "충북선 환산."
+        },
+        {
+          "id": "jbn-taebaek",
+          "originStationId": "jecheon",
+          "byStationId": {
+            "jecheon": 0,
+            "yeongwol": 34.7,
+            "mun-gyul": 92.7
+          },
+          "notes": "태백선·문경선 문경 92.7."
+        }
+      ]
+    },
+    "conv-jungang-yeongju-andong": {
+      "lineRef": "중앙선 영주~안동",
+      "originStationId": "yeongju",
+      "byStationId": {
+        "yeongju": 0,
+        "andong": 104.2
+      },
+      "notes": "청량리 기점 188.3·219.4 차."
+    },
+    "conv-daegaya": {
+      "lineRef": "경북·경부",
+      "segments": [
+        {
+          "id": "dg-sangju",
+          "originStationId": "sangju",
+          "byStationId": {
+            "sangju": 0,
+            "uiseong": 208.6
+          }
+        },
+        {
+          "id": "dg-dongdaegu",
+          "originStationId": "dongdaegu",
+          "byStationId": {
+            "dongdaegu": 0
+          }
+        }
+      ]
+    },
+    "conv-chungnam-loop": {
+      "lineRef": "충남 루프 (장항·경부)",
+      "segments": [
+        {
+          "id": "loop-janghang",
+          "originStationId": "cheonan",
+          "byStationId": {
+            "cheonan": 0,
+            "onyang-oncheon": 14.3,
+            "asan": 18.8
+          },
+          "notes": "장항선 천안 기점."
+        },
+        {
+          "id": "loop-gyeongbu",
+          "originStationId": "asan",
+          "byStationId": {
+            "asan": 0,
+            "hwanggan-gyeongbu": 129.6,
+            "nonsan": 139.6
+          },
+          "notes": "아산 이후 경부 환산(장항·경부 이중 기점)."
+        }
+      ]
+    },
+    "conv-janghang": {
+      "lineRef": "장항선 (308)",
+      "sourceCrop": "docs/reference/crop-map-chainage/gyeongbu-cheonan-daejeon.jpg",
+      "segments": [
+        {
+          "id": "janghang-gyeongbu-spur",
+          "originStationId": "cheonan",
+          "byStationId": {
+            "cheonan": 0,
+            "jochiwon": 32.7
+          }
+        },
+        {
+          "id": "janghang-main",
+          "originStationId": "cheonan",
+          "byStationId": {
+            "cheonan": 0,
+            "sinchang": 19.4,
+            "onyang-oncheon": 21.5,
+            "yesan": 34.7,
+            "hongseong": 54.5,
+            "boryeong": 71,
+            "daecheon": 87.6,
+            "seocheon": 119.5,
+            "janghang": 124.3,
+            "gunsan": 131.3,
+            "iksan": 152.8
+          },
+          "notes": "onyang 역전 — sinchang 먼저(정차순). 보령 보간."
+        }
+      ]
+    },
+    "conv-ganggyeong": {
+      "lineRef": "강경선",
+      "originStationId": "ganggyeong",
+      "byStationId": {
+        "ganggyeong": 0,
+        "chaeun-ganggyeong": 0,
+        "yeonmudae": 5.8
+      },
+      "notes": "연무대=강경 5.8 km."
+    },
+    "conv-ansan": {
+      "lineRef": "안산선 (316)",
+      "originStationId": "geumjeong",
+      "byStationId": {
+        "geumjeong": 0,
+        "dangjeong": 2.3,
+        "seoksu": 2.8,
+        "surisan": 3.4,
+        "ansan-station": 19.5,
+        "singil-oncheon": 24.6,
+        "oido": 26
+      },
+      "notes": "당정·석수=구간 보간."
+    },
+    "conv-gwacheon": {
+      "lineRef": "과천선 (317)",
+      "originStationId": "geumjeong",
+      "byStationId": {
+        "geumjeong": 0,
+        "uiwang": 1.5,
+        "pyeongchon": 3.9,
+        "indukwon": 5.5,
+        "gwacheon-city": 6.6,
+        "seoul-grand-park": 10.5,
+        "seonbawi": 12.4,
+        "namtaeryeong": 14.4
+      }
+    },
+    "conv-bundang": {
+      "lineRef": "분당선 앵커",
+      "segments": [
+        {
+          "id": "bundang-core",
+          "originStationId": "wangsimni",
+          "byStationId": {
+            "wangsimni": 0,
+            "bundang": 26.2,
+            "bojeong": 34.9
+          }
+        },
+        {
+          "id": "bundang-gwangju",
+          "originStationId": "bojeong",
+          "byStationId": {
+            "bojeong": 0,
+            "gyeonggi-gwangju": 8.9
+          },
+          "notes": "경강선 보정~광주 구간."
+        }
+      ]
+    },
+    "conv-ilsan": {
+      "lineRef": "일산선 (319)",
+      "originStationId": "jichuk",
+      "byStationId": {
+        "jichuk": 0,
+        "ilsan": 15.3,
+        "daehwa": 19.2
+      }
+    },
+    "conv-gyeongin": {
+      "lineRef": "경인선 (301)",
+      "segments": [
+        {
+          "id": "gyeongin-main",
+          "originStationId": "incheon",
+          "byStationId": {
+            "incheon": 0,
+            "bupyeong": 12.1,
+            "bugae": 13.4,
+            "sosa": 14.9,
+            "yeongdeungpo": 18.2,
+            "seoul": 27
+          },
+          "notes": "인천 기점(표 구로 0 역환)."
+        }
+      ]
+    },
+    "conv-gyeongwon-south": {
+      "lineRef": "경원선 남부 (용산~평택지제)",
+      "segments": [
+        {
+          "id": "gws-capital",
+          "originStationId": "yongsan",
+          "byStationId": {
+            "yongsan": 0,
+            "yeongdeungpo": 5.9
+          }
+        },
+        {
+          "id": "gws-gyeongbu",
+          "originStationId": "yeongdeungpo",
+          "byStationId": {
+            "yeongdeungpo": 0,
+            "hwaseo": 30.3,
+            "suwon": 32.4,
+            "cheonan": 87.5,
+            "pyeongtaek-jije": 99
+          },
+          "notes": "화서·지제=경부 표(서울 기점 환산)."
+        }
+      ]
+    },
+    "conv-mangwoo": {
+      "lineRef": "망우선",
+      "originStationId": "mangwoo",
+      "byStationId": {
+        "mangwoo": 0,
+        "sangbong": 0.6,
+        "kwangwoon": 13.6
+      },
+      "notes": "상봉=중앙 4.6−4.0. 광운대=18.2−4.6."
+    },
+    "conv-seohae-daegok-wonsi": {
+      "lineRef": "서해선 대곡~원시 (321)",
+      "originStationId": "daegok",
+      "byStationId": {
+        "daegok": 0,
+        "wonsi": 41
+      }
+    },
+    "conv-seohae-hongseong": {
+      "lineRef": "서해선 홍성~송산 (202)",
+      "originStationId": "hongseong",
+      "byStationId": {
+        "hongseong": 0,
+        "songsan": 54.3
+      },
+      "notes": "송산=서화성 방향 47.0−기점 보정."
+    },
+    "conv-seohae-wonsi-ilsan": {
+      "lineRef": "서해+일산",
+      "segments": [
+        {
+          "id": "seohae-wonsi",
+          "originStationId": "wonsi",
+          "byStationId": {
+            "wonsi": 0,
+            "siu": 1.4
+          }
+        },
+        {
+          "id": "ilsan-leg",
+          "originStationId": "jichuk",
+          "byStationId": {
+            "jichuk": 0,
+            "ilsan": 15.3,
+            "daehwa": 19.2
+          }
+        }
+      ]
+    },
+    "conv-su-in": {
+      "lineRef": "수인선 (30205)",
+      "originStationId": "incheon",
+      "byStationId": {
+        "incheon": 0,
+        "suin-anjeong": 35.4,
+        "suin-inha": 36.8,
+        "suin-ora": 37.2,
+        "suin-wolgot": 38.5,
+        "suwon": 44.8
+      },
+      "notes": "인천→수원 단조. 표 수원 기점 44.8 km."
+    },
+    "conv-suin-bundang": {
+      "lineRef": "분당+수인",
+      "segments": [
+        {
+          "id": "suin-bundang-leg",
+          "originStationId": "wangsimni",
+          "byStationId": {
+            "wangsimni": 0,
+            "bundang": 26.2,
+            "bojeong": 34.9,
+            "suwon": 52.9
+          },
+          "notes": "수원=분당선 52.9."
+        },
+        {
+          "id": "suin-suin-leg",
+          "originStationId": "suwon",
+          "byStationId": {
+            "suwon": 0,
+            "suin-wolgot": 35.3,
+            "suin-ora": 36.6,
+            "suin-inha": 37,
+            "suin-anjeong": 38.4,
+            "incheon": 44.8
+          }
+        }
+      ]
+    },
+    "planned-chuncheon-sokcho": {
+      "lineRef": "춘천속초선(건설)",
+      "originStationId": "chuncheon",
+      "sourceCrop": "data/manual-rails/spine-chuncheon-sokcho-corridor.geojson (점선·역 km 미공시)",
+      "byStationId": {
+        "chuncheon": 0,
+        "sokcho-planned": 78
+      },
+      "notes": "점선·표 205 미공시 — 종단 추정 78 km."
     }
   }
 }

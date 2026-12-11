@@ -12,7 +12,7 @@
 | P2 | ~~conv-goesan~~ | 제천–괴산–영동–청주 가상 | **삭제** (conv-chungbuk 사용) |
 | P2 | ~~conv-daegaya~~ | 김천·문경 혼입 | **완료** — 상주~의성~동대구 |
 | P2 | ~~conv-honam-west~~ | 부안·고창 | **완료** — 익산~고창 스냅(12-06) |
-| P2 | conv-honam-branch | 고흥(계획) | **부분 완료** — 순천~벌교~보성송정 지형 축·spine 백드롭; 고흥역은 계획 placeholder |
+| P2 | conv-honam-branch | 고흥(계획) | **부분 완료** — 순천~보성송정 스냅·chord 보강; `honam-boseong-goheung` corridor·고흥 clip; **km 55 추정** |
 | P2 | ~~conv-honam-west~~ | 부안·고창 | **완료** — 익산~고창 스냅(12-06) |
 | P3 | ~~conv-janghang~~ | 홍성 14 km | **완료** — 예산~홍성 via-seohae-hongseong |
 | P3 | ~~conv-seohae-*~~ | 서해 선로 단절·장거리 우회 | **완료** — OSM 남부 bbox, 대곡·대화 slug, via |

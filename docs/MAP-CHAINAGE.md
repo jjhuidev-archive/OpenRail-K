@@ -8,6 +8,7 @@
 | `src/lib/reference-chainage.ts` | 앱 조회 |
 | `npm run audit:map-chainage` | chainage ↔ `reference/stops` · **구간(segments)별** 단조 증가 |
 | `docs/reference/crop-map-chainage/` | 전사용 정본 crop 아카이브 |
+| `scripts/merge-chainage-remaining.mjs` | 일괄 보강 스크립트(재실행 시 37 route 덮어씀) |
 
 ## 보강 방법
 
@@ -15,19 +16,22 @@
 2. `map-chainage-km.json`에 역 `stationId` 키로 추가
 3. `npm run audit:map-chainage` · `audit:launch` · 노선 패널 확인
 
-## 커버리지 (런칭 5선 기준)
+지도 **수도권** 버튼은 `CAPITAL_INSET_BOUNDS`로 crop `capital-inset-metro.jpg` 영역과 맞춘 뷰이다.
 
-| routeId | 역 수 (stops) | chainage | 비고 |
-|---------|---------------|----------|------|
-| `conv-gyeongbu-main` | 41 | **41** | 서울 기점 전수 (inset+충청 crop) |
-| `ktx-gyeongbu` | 10 | 10 | 전수 |
-| `conv-donghae-coast` | 31 | **27** | 동해+영동 2구간; 삼척해변·추암 미표기 |
-| `conv-gyeonggang-yeoju` | 10 | 10 | (런칭 외) |
-| `conv-gyeongchun` | 21 | 20 | 상봉 보류 |
-| `planned-gangneung-jejin` | 2 | 2 | 강릉 223.2 · 제진(건설) |
-| `planned-nambu-inland` | 7 | 0 | 공사 점선 |
+## 커버리지
 
-전체 **52** reference 노선 중 chainage 보유는 `npm run audit:map-chainage`의 `covered N`으로 확인.
+- **57 / 57** reference 노선에 `map-chainage-km.json` 엔트리 (`npm run audit:map-chainage`의 `covered 57`)
+- 역 단위: 대부분 노선 **정차 역 전수** · 아래 예외 참고
+
+| 예외 | 비고 |
+|------|------|
+| **월정** | crop·철도거리표(203) 미등록 → **삼산(79.2)~서원주(86.4) 보간 82.5 km** (`crop-jungang/yangpyeong-wonju.jpg`) |
+| **남부내륙** | 점선 구간 **선형 보간**(김천~거제 174.6) |
+| **춘천~속초(건설)** | 표 미공시 · **78 km 추정** |
+| **보성지선 고흥(계획)** | 순천~보성송정=표 환산 · **고흥 55 km 추정** |
+| 복합·지선 | `segments[]` 다기점·기점 전환(대경 동대구, 영동 서단 등) |
+
+런칭 5선·고속·주요 ITX는 정본 crop·철도거리표 우선. 일부 지선·복합 노선은 표 환산·보간이 포함되어 있으며 `notes` 필드에 표기한다.
 
 ## 복합 노선 주의
 

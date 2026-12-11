@@ -23,7 +23,14 @@ export const viaCatalog: Record<string, Omit<MapNode, "kind"> & { kind: "via" }>
   "via-seohae-hongseong": {
     id: "via-seohae-hongseong",
     name: "서해 연안",
-    geo: { lat: 36.66, lng: 126.7 },
+    geo: { lat: 36.655, lng: 126.635 },
+    kind: "via",
+  },
+  /** 홍성~송산 해안 볼록(직선 비율 개선) */
+  "via-seohae-bight": {
+    id: "via-seohae-bight",
+    name: "서해 만곡",
+    geo: { lat: 36.628, lng: 126.642 },
     kind: "via",
   },
   "via-donghae-busan-coast": {
@@ -72,7 +79,13 @@ export const viaCatalog: Record<string, Omit<MapNode, "kind"> & { kind: "via" }>
   "via-chuncheon-sokcho": {
     id: "via-chuncheon-sokcho",
     name: "강원 동해",
-    geo: { lat: 38.1, lng: 128.45 },
+    geo: { lat: 38.12, lng: 128.52 },
+    kind: "via",
+  },
+  "via-chuncheon-sokcho-ridge": {
+    id: "via-chuncheon-sokcho-ridge",
+    name: "속초 접근",
+    geo: { lat: 38.18, lng: 128.58 },
     kind: "via",
   },
   /** 동해선 해안(흥부~삼척) 그래프 단절 구간 */

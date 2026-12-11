@@ -20,6 +20,8 @@
     "vworld:collect": "node scripts/collect-vworld-zips.mjs",
     "vworld:download": "node scripts/download-vworld-centerline.mjs",
     "vworld:fetch-api": "node scripts/fetch-vworld-centerline-api.mjs",
+    "test:tago-train": "node scripts/test-tago-train-api.mjs",
+    "ingest:tago-stations": "tsx scripts/ingest-tago-stations.ts",
     "vworld:rails": "npm run vworld:collect && npm run ingest:vworld-rails",
     "snap:routes": "tsx scripts/snap-routes-to-rails.ts",
     "build:rails": "node scripts/ingest-vworld-centerline.mjs && node scripts/fetch-osm-rails.mjs && tsx scripts/snap-routes-to-rails.ts",

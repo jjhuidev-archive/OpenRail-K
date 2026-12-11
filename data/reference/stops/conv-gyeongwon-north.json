@@ -3,7 +3,7 @@
   "verified": true,
   "checkedAt": "2026-12-06",
   "source": "철도노선도(2026.1.1.).jpg",
-  "notes": "경원선 ITX 청량리~백마고지 7역. 정본 inset 대조. 예매·시각표 미대조. 게이트 통과 2026-12-06: stops↔nodeIds, 최대 이탈 49m (≤200m), 스냅 품질 OK.",
+  "notes": "경원선 ITX 청량리~백마고지 7역. 2026-12-10 양주↔덕정 순서를 정본·거리표(용산 기점)에 맞게 교정. map-chainage·nodeIds 동기화.",
   "stops": [
     {
       "order": 1,
@@ -17,13 +17,13 @@
     },
     {
       "order": 3,
-      "name": "덕정",
-      "stationId": "deokjeong"
+      "name": "양주",
+      "stationId": "yangju"
     },
     {
       "order": 4,
-      "name": "양주",
-      "stationId": "yangju"
+      "name": "덕정",
+      "stationId": "deokjeong"
     },
     {
       "order": 5,

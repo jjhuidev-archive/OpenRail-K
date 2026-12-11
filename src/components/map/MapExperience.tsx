@@ -2,15 +2,29 @@
 
 import dynamic from "next/dynamic";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { MapAppLayout } from "@/components/layout/MapAppLayout";
 import { OpenRailFilterChips } from "@/components/layout/OpenRailFilterChips";
 import { MapMobileBottomSheet } from "@/components/layout/MapMobileBottomSheet";
 import { MapMobileChrome } from "@/components/layout/MapMobileChrome";
-import { MapMobileNav } from "@/components/layout/MapMobileNav";
 import { MapSidePanel } from "@/components/layout/MapSidePanel";
+import type { TrainScheduleResult } from "@/components/search/TrainSchedulePanel";
+import { tagoStationByOpenRailId } from "@/lib/tago/stations-data";
+import { MapActiveJourneyStrip } from "@/components/map/MapActiveJourneyStrip";
 import { KorailOfficialLegend } from "@/components/map/KorailOfficialLegend";
-import { findRouteById, isValidRouteId } from "@/lib/route-focus";
+import { clearEphemeralMapParams } from "@/lib/journey-url";
+import {
+  DEFAULT_LINE_FILTER_STATE,
+  ensureLineFilterForRoute,
+  toggleLineFilter,
+  visibilityForLineFilter,
+  type LineFilterKey,
+} from "@/lib/line-filter";
+import type { RouteCollectionFilter } from "@/lib/geojson";
+import { JOURNEY_MAP_PATH_NOTICE } from "@/lib/journey-map-notice";
+import { findRouteById } from "@/lib/route-focus";
+import { buildStationJourneyCoordinates } from "@/lib/station-journey-path";
+import { useNarrowViewport } from "@/hooks/use-narrow-viewport";
 import type { MapTheme } from "@/lib/map-styles";
 
 const GeographicRailMap = dynamic(
@@ -28,55 +42,200 @@ const GeographicRailMap = dynamic(
   },
 );
 
-function readInitialRouteId(searchParams: URLSearchParams): string | null {
-  const id = searchParams.get("route");
-  return isValidRouteId(id) ? id : null;
-}
-
 export function MapExperience() {
+  const narrowViewport = useNarrowViewport();
   const searchParams = useSearchParams();
   const router = useRouter();
   const pathname = usePathname();
 
-  const initialRouteId = readInitialRouteId(searchParams);
-
   const [selectedNodeId, setSelectedNodeId] = useState<string | null>(null);
-  const [focusRouteId, setFocusRouteId] = useState<string | null>(initialRouteId);
+  const [focusRouteId, setFocusRouteId] = useState<string | null>(null);
   const [mapTheme, setMapTheme] = useState<MapTheme>("light");
-  const [showConventional, setShowConventional] = useState(true);
-  const [showKorailHighSpeed, setShowKorailHighSpeed] = useState(true);
-  const [showSr, setShowSr] = useState(true);
-  const [showConstruction, setShowConstruction] = useState(true);
+  const [lineFilter, setLineFilter] = useState(DEFAULT_LINE_FILTER_STATE);
+  const { showKorailHighSpeed, showSr, showConventional } =
+    visibilityForLineFilter(lineFilter);
+
+  const onToggleLineFilter = useCallback((key: LineFilterKey) => {
+    setLineFilter((current) => toggleLineFilter(current, key));
+  }, []);
   const [userLocationToken, setUserLocationToken] = useState(0);
   const [locationNotice, setLocationNotice] = useState<string | null>(null);
   const locationNoticeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [stationFocusToken, setStationFocusToken] = useState(0);
-  const [routeFocusToken, setRouteFocusToken] = useState(
-    initialRouteId ? 1 : 0,
+  const [routeFocusToken, setRouteFocusToken] = useState(0);
+
+  const [journeyDepNodeId, setJourneyDepNodeId] = useState<string | null>(null);
+  const [journeyArrNodeId, setJourneyArrNodeId] = useState<string | null>(null);
+  const [journeyDate, setJourneyDate] = useState<string | null>(null);
+  const [journeyDepStationId, setJourneyDepStationId] = useState<string | null>(
+    null,
+  );
+  const [journeyArrStationId, setJourneyArrStationId] = useState<string | null>(
+    null,
+  );
+  const [journeyResetToken, setJourneyResetToken] = useState(0);
+  const [journeyPanelNotice, setJourneyPanelNotice] = useState<string | null>(
+    null,
+  );
+  const journeyDepStationIdRef = useRef<string | null>(null);
+
+  const routeFilter = useMemo<RouteCollectionFilter>(
+    () => ({
+      includeKorailHighSpeed: showKorailHighSpeed,
+      includeSr: showSr,
+      includeConventional: showConventional,
+      includeConstruction: true,
+    }),
+    [showKorailHighSpeed, showSr, showConventional],
   );
 
-  const urlSyncReady = useRef(false);
-
   useEffect(() => {
-    if (!urlSyncReady.current) {
-      urlSyncReady.current = true;
+    journeyDepStationIdRef.current = journeyDepStationId;
+  }, [journeyDepStationId]);
+
+  const ephemeralUrlStripped = useRef(false);
+
+  /** 출발·도착·route 쿼리는 URL에 남기지 않음 — 새로고침 시 항상 초기 화면 */
+  useEffect(() => {
+    if (ephemeralUrlStripped.current) return;
+    const params = new URLSearchParams(searchParams.toString());
+    const hasEphemeral =
+      params.has("from") ||
+      params.has("to") ||
+      params.has("date") ||
+      params.has("route");
+    if (!hasEphemeral) {
+      ephemeralUrlStripped.current = true;
       return;
     }
-    const params = new URLSearchParams(searchParams.toString());
-    const current = params.get("route");
-    if (focusRouteId === current || (!focusRouteId && !current)) return;
-    if (focusRouteId) params.set("route", focusRouteId);
-    else params.delete("route");
+    ephemeralUrlStripped.current = true;
+    const next = clearEphemeralMapParams(params);
+    const query = next.toString();
+    router.replace(query ? `${pathname}?${query}` : pathname, { scroll: false });
+  }, [pathname, router, searchParams]);
+
+  const clearMapJourneyMarkers = useCallback(() => {
+    setJourneyDepNodeId(null);
+    setJourneyArrNodeId(null);
+    setJourneyDate(null);
+    setJourneyDepStationId(null);
+    setJourneyArrStationId(null);
+  }, []);
+
+  const rejectMapJourneyPath = useCallback(() => {
+    setJourneyPanelNotice(JOURNEY_MAP_PATH_NOTICE);
+    clearMapJourneyMarkers();
+    setJourneyResetToken((token) => token + 1);
+  }, [clearMapJourneyMarkers]);
+
+  const clearJourneyState = useCallback(() => {
+    clearMapJourneyMarkers();
+    setJourneyPanelNotice(null);
+    setJourneyResetToken((token) => token + 1);
+  }, [clearMapJourneyMarkers]);
+
+  const resetJourney = useCallback(() => {
+    clearJourneyState();
+    setSelectedNodeId(null);
+    setFocusRouteId(null);
+
+    const params = clearEphemeralMapParams(
+      new URLSearchParams(searchParams.toString()),
+    );
     const query = params.toString();
     router.replace(query ? `${pathname}?${query}` : pathname, { scroll: false });
-  }, [focusRouteId, pathname, router, searchParams]);
+  }, [clearJourneyState, pathname, router, searchParams]);
+
+  const onJourneyEndpoint = useCallback(
+    (role: "dep" | "arr", stationId: string) => {
+      const tago = tagoStationByOpenRailId(stationId);
+      if (role === "dep") {
+        setJourneyPanelNotice(null);
+        setJourneyDepStationId(stationId);
+        setJourneyDepNodeId(tago?.nodeId ?? null);
+        setJourneyArrStationId(null);
+        setJourneyArrNodeId(null);
+        return;
+      }
+      const depStationId = journeyDepStationIdRef.current;
+      if (
+        depStationId &&
+        buildStationJourneyCoordinates(depStationId, stationId, routeFilter)
+          .unroutable
+      ) {
+        rejectMapJourneyPath();
+        return;
+      }
+      setJourneyPanelNotice(null);
+      setJourneyArrStationId(stationId);
+      setJourneyArrNodeId(tago?.nodeId ?? null);
+    },
+    [rejectMapJourneyPath, routeFilter],
+  );
+
+  const onJourneyResult = useCallback(
+    (result: TrainScheduleResult) => {
+      const depSid = result.dep.stationId;
+      const arrSid = result.arr.stationId;
+      if (
+        depSid &&
+        arrSid &&
+        buildStationJourneyCoordinates(depSid, arrSid, routeFilter).unroutable
+      ) {
+        rejectMapJourneyPath();
+        return;
+      }
+      setJourneyPanelNotice(null);
+      setJourneyDepNodeId(result.dep.nodeId);
+      setJourneyArrNodeId(result.arr.nodeId);
+      setJourneyDate(result.date);
+      setJourneyDepStationId(depSid ?? null);
+      setJourneyArrStationId(arrSid ?? null);
+    },
+    [rejectMapJourneyPath, routeFilter],
+  );
+
+  const mapJourneyActive = Boolean(
+    journeyDepStationId ||
+      journeyArrStationId ||
+      journeyDepNodeId ||
+      journeyArrNodeId,
+  );
+
+  const journeySearch = useMemo(
+    () => ({
+      initialDepNodeId: journeyDepNodeId,
+      initialArrNodeId: journeyArrNodeId,
+      initialDate: journeyDate,
+      autoSearch: Boolean(journeyDepNodeId && journeyArrNodeId),
+      onJourneyResult,
+      resetToken: journeyResetToken,
+      onReset: resetJourney,
+      mapJourneyActive,
+      panelNotice: journeyPanelNotice,
+    }),
+    [
+      journeyDepNodeId,
+      journeyArrNodeId,
+      journeyDate,
+      onJourneyResult,
+      journeyResetToken,
+      resetJourney,
+      mapJourneyActive,
+      journeyPanelNotice,
+    ],
+  );
 
   const onFocusRoute = useCallback((id: string | null) => {
     setFocusRouteId(id);
     if (id) {
       const route = findRouteById(id);
-      if (route?.serviceTier === "conventional") {
-        setShowConventional(true);
+      let key: LineFilterKey | null = null;
+      if (route?.serviceTier === "conventional") key = "conventional";
+      else if (route?.operator === "sr") key = "srt";
+      else if (route?.serviceTier === "high-speed") key = "ktx";
+      if (key) {
+        setLineFilter((current) => ensureLineFilterForRoute(current, key));
       }
       setRouteFocusToken((token) => token + 1);
     }
@@ -105,14 +264,31 @@ export function MapExperience() {
     };
   }, []);
 
-  const onPickStation = useCallback((nodeId: string) => {
-    setSelectedNodeId(nodeId);
-    setStationFocusToken((token) => token + 1);
-  }, []);
+  const applyStationSelection = useCallback(
+    (nodeId: string | null) => {
+      if (nodeId === null) {
+        setSelectedNodeId(null);
+        setFocusRouteId(null);
+        return;
+      }
+
+      setSelectedNodeId(nodeId);
+      setStationFocusToken((token) => token + 1);
+      setFocusRouteId(null);
+    },
+    [],
+  );
+
+  const onPickStation = useCallback(
+    (nodeId: string) => {
+      applyStationSelection(nodeId);
+    },
+    [applyStationSelection],
+  );
 
   const onClearStation = useCallback(() => {
-    setSelectedNodeId(null);
-  }, []);
+    applyStationSelection(null);
+  }, [applyStationSelection]);
 
   const onPickRoute = useCallback(
     (routeId: string) => {
@@ -126,44 +302,47 @@ export function MapExperience() {
       renderSidePanel={({ mobile, closeMobile, collapseDesktop }) => (
         <MapSidePanel
           focusRouteId={focusRouteId}
+          selectedNodeId={selectedNodeId}
           onFocusRoute={onFocusRoute}
           showKorailHighSpeed={showKorailHighSpeed}
-          onToggleKorailHighSpeed={() =>
-            setShowKorailHighSpeed((visible) => !visible)
-          }
           showSr={showSr}
-          onToggleSr={() => setShowSr((visible) => !visible)}
           showConventional={showConventional}
-          onToggleConventional={() => setShowConventional((visible) => !visible)}
-          showConstruction={showConstruction}
-          onToggleConstruction={() => setShowConstruction((visible) => !visible)}
+          lineFilter={lineFilter}
+          onToggleLineFilter={onToggleLineFilter}
           onPickStation={onPickStation}
           onPickRoute={onPickRoute}
           onCloseMobile={mobile ? closeMobile : undefined}
           onCollapseDesktop={mobile ? undefined : collapseDesktop}
           searchAutoFocus={mobile}
+          journeySearch={journeySearch}
+          journeyDepStationId={journeyDepStationId}
+          journeyArrStationId={journeyArrStationId}
+          onResetJourney={resetJourney}
         />
       )}
       map={
         <div className="absolute inset-0 z-0 min-h-0">
           <GeographicRailMap
             selectedNodeId={selectedNodeId}
-            onSelectedNodeIdChange={setSelectedNodeId}
+            onSelectedNodeIdChange={applyStationSelection}
             focusRouteId={focusRouteId}
             onFocusRoute={onFocusRoute}
             mapTheme={mapTheme}
             showKorailHighSpeed={showKorailHighSpeed}
             showSr={showSr}
             showConventional={showConventional}
-            showConstruction={showConstruction}
             userLocationToken={userLocationToken}
             onRequestUserLocation={onGoToUserLocation}
             onUserLocationError={onUserLocationError}
             stationFocusToken={stationFocusToken}
             routeFocusToken={routeFocusToken}
+            journeyDepStationId={journeyDepStationId}
+            journeyArrStationId={journeyArrStationId}
+            onJourneyEndpoint={onJourneyEndpoint}
+            mobileStationPinOnly={narrowViewport}
           />
           <div className="pointer-events-none absolute inset-0 z-[5]">
-            <div className="ork-map-overlay-stack pointer-events-none absolute bottom-[calc(5.5rem+env(safe-area-inset-bottom,0px))] left-2 flex max-w-[min(100%,14rem)] flex-col gap-2 md:bottom-4">
+            <div className="ork-map-overlay-stack pointer-events-none absolute bottom-[calc(var(--map-sheet-offset,2rem)+0.75rem+env(safe-area-inset-bottom,0px))] left-2 flex max-w-[min(100%,14rem)] flex-col gap-2 md:bottom-4">
               <div className="pointer-events-auto">
                 <KorailOfficialLegend />
               </div>
@@ -180,16 +359,8 @@ export function MapExperience() {
       }
       mobileChrome={
         <MapMobileChrome
-          showKorailHighSpeed={showKorailHighSpeed}
-          onToggleKorailHighSpeed={() =>
-            setShowKorailHighSpeed((visible) => !visible)
-          }
-          showSr={showSr}
-          onToggleSr={() => setShowSr((visible) => !visible)}
-          showConventional={showConventional}
-          onToggleConventional={() => setShowConventional((visible) => !visible)}
-          showConstruction={showConstruction}
-          onToggleConstruction={() => setShowConstruction((visible) => !visible)}
+          lineFilter={lineFilter}
+          onToggleLineFilter={onToggleLineFilter}
           onPickStation={onPickStation}
           onPickRoute={onPickRoute}
         />
@@ -197,24 +368,30 @@ export function MapExperience() {
       desktopFilterChips={
         <OpenRailFilterChips
           className="pointer-events-auto"
-          ktx={showKorailHighSpeed}
-          srt={showSr}
-          conventional={showConventional}
-          construction={showConstruction}
-          onToggleKtx={() => setShowKorailHighSpeed((visible) => !visible)}
-          onToggleSrt={() => setShowSr((visible) => !visible)}
-          onToggleConventional={() => setShowConventional((visible) => !visible)}
-          onToggleConstruction={() => setShowConstruction((visible) => !visible)}
+          filter={lineFilter}
+          onToggle={onToggleLineFilter}
         />
       }
       mobileFooter={
-        <>
-          <MapMobileBottomSheet
-            selectedNodeId={selectedNodeId}
-            onDismiss={onClearStation}
-          />
-          <MapMobileNav />
-        </>
+        <MapMobileBottomSheet
+          selectedNodeId={selectedNodeId}
+          onDismiss={onClearStation}
+          journeyDepStationId={journeyDepStationId}
+          journeyArrStationId={journeyArrStationId}
+          onSetDeparture={(id) => onJourneyEndpoint("dep", id)}
+          onSetArrival={(id) => onJourneyEndpoint("arr", id)}
+          panelNotice={journeyPanelNotice}
+          journeyStrip={
+            journeyDepStationId || journeyArrStationId ? (
+              <MapActiveJourneyStrip
+                depStationId={journeyDepStationId}
+                arrStationId={journeyArrStationId}
+                onReset={resetJourney}
+                className="map-active-journey-strip--in-sheet"
+              />
+            ) : null
+          }
+        />
       }
     />
   );

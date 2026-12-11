@@ -1,5 +1,6 @@
 "use client";
 
+import { useNarrowViewport } from "@/hooks/use-narrow-viewport";
 import { useCallback, useEffect, useState, type ReactNode } from "react";
 
 type PanelRenderProps = {
@@ -20,20 +21,6 @@ type MapAppLayoutProps = {
   /** 모바일 시안 — 하단 시트·탭 */
   mobileFooter?: ReactNode;
 };
-
-function useNarrowViewport() {
-  const [narrow, setNarrow] = useState(false);
-
-  useEffect(() => {
-    const mq = window.matchMedia("(max-width: 767px)");
-    const sync = () => setNarrow(mq.matches);
-    sync();
-    mq.addEventListener("change", sync);
-    return () => mq.removeEventListener("change", sync);
-  }, []);
-
-  return narrow;
-}
 
 export function MapAppLayout({
   renderSidePanel,
@@ -142,7 +129,10 @@ export function MapAppLayout({
       <main className="relative min-h-0 min-w-0 flex-1">
         {map}
         {mobileChrome ? (
-          <div className="pointer-events-none absolute inset-x-0 top-0 z-[65] bg-transparent md:hidden">
+          <div
+            data-map-mobile-top-chrome
+            className="map-mobile-top-chrome pointer-events-none absolute inset-x-0 top-0 z-[68] md:hidden"
+          >
             {mobileChrome}
           </div>
         ) : null}
@@ -158,7 +148,7 @@ export function MapAppLayout({
           </div>
         ) : null}
         {mobileFooter ? (
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[55] md:hidden">
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[62] md:hidden">
             {mobileFooter}
           </div>
         ) : null}

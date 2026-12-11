@@ -2,30 +2,19 @@
 
 import { OpenRailFilterChips } from "@/components/layout/OpenRailFilterChips";
 import { RailSearch } from "@/components/search/RailSearch";
+import type { LineFilterKey, LineFilterState } from "@/lib/line-filter";
 
 type MapMobileChromeProps = {
-  showKorailHighSpeed: boolean;
-  onToggleKorailHighSpeed: () => void;
-  showSr: boolean;
-  onToggleSr: () => void;
-  showConventional: boolean;
-  onToggleConventional: () => void;
-  showConstruction: boolean;
-  onToggleConstruction: () => void;
+  lineFilter: LineFilterState;
+  onToggleLineFilter: (key: LineFilterKey) => void;
   onPickStation: (nodeId: string) => void;
   onPickRoute: (routeId: string) => void;
 };
 
 /** 시안: 지도 위 플로팅 검색 pill + KTX/SRT/일반선 칩 */
 export function MapMobileChrome({
-  showKorailHighSpeed,
-  onToggleKorailHighSpeed,
-  showSr,
-  onToggleSr,
-  showConventional,
-  onToggleConventional,
-  showConstruction,
-  onToggleConstruction,
+  lineFilter,
+  onToggleLineFilter,
   onPickStation,
   onPickRoute,
 }: MapMobileChromeProps) {
@@ -44,14 +33,8 @@ export function MapMobileChrome({
       <div className="pointer-events-auto w-full overflow-x-auto overscroll-x-contain [-ms-overflow-style:none] [scrollbar-width:none] [-webkit-overflow-scrolling:touch] [&::-webkit-scrollbar]:hidden">
         <OpenRailFilterChips
           variant="mobile-edge"
-          ktx={showKorailHighSpeed}
-          srt={showSr}
-          conventional={showConventional}
-          construction={showConstruction}
-          onToggleKtx={onToggleKorailHighSpeed}
-          onToggleSrt={onToggleSr}
-          onToggleConventional={onToggleConventional}
-          onToggleConstruction={onToggleConstruction}
+          filter={lineFilter}
+          onToggle={onToggleLineFilter}
         />
       </div>
     </div>

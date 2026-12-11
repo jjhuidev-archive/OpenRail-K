@@ -6,9 +6,9 @@ import { Map, Marker, NavigationControl } from "maplibre-gl";
 import { useCallback, useEffect, useMemo, useRef } from "react";
 import { nodeMap, routesAtNode } from "@/data/network";
 import { configureMapLibreWorker } from "@/lib/configure-maplibre";
-import { stationBoundsPadding } from "@/lib/geojson";
-import { routeBoundsPadding } from "@/lib/route-focus";
-import { easeMapToStation } from "@/lib/map-station-focus";
+import { routeVisibleInFilter, stationBoundsPadding } from "@/lib/geojson";
+import { findRouteById, routeBoundsPadding } from "@/lib/route-focus";
+import { easeMapToStation, fitMapToJourney } from "@/lib/map-station-focus";
 import { flyMapToUserLocation, requestUserLocation } from "@/lib/map-user-location";
 import { bindNorthUpEnforcer, lockMapView2D } from "@/lib/map-view-lock";
 import {
@@ -20,16 +20,34 @@ import {
 import { applyKoreanBasemapLabels } from "@/lib/map-basemap-labels";
 import { MAP_STYLE_URLS, type MapTheme } from "@/lib/map-styles";
 import {
+  applyJourneyRouteHighlight,
   bindStationInteraction,
   ensureRailLayers,
   loadOsmRailBackdrop,
+  updateJourneyPath,
 } from "@/components/map/map-layers";
-import { loadMarkerImages } from "@/components/map/station-markers";
+import { buildStationJourneyCoordinates } from "@/lib/station-journey-path";
+import { nodeLngLat, type RouteCollectionFilter } from "@/lib/geojson";
+import { createPin, loadMarkerImages } from "@/components/map/station-markers";
 import {
   removeStationActiveMarker,
   syncStationActiveMarker,
+  syncStationSelectionPin,
 } from "@/components/map/station-active-marker";
+import { CapitalInsetControl } from "@/components/map/capital-inset-control";
 import { UserLocationControl } from "@/components/map/user-location-control";
+import { CAPITAL_INSET_BOUNDS } from "@/lib/capital-inset-bounds";
+
+function visibleJourneyRouteIds(
+  routeIds: string[],
+  filter: RouteCollectionFilter,
+): string[] {
+  return routeIds.filter((id) => {
+    const route = findRouteById(id);
+    return route != null && routeVisibleInFilter(route, filter);
+  });
+}
+
 export type GeographicRailMapProps = {
   selectedNodeId: string | null;
   onSelectedNodeIdChange: (id: string | null) => void;
@@ -39,7 +57,6 @@ export type GeographicRailMapProps = {
   showKorailHighSpeed: boolean;
   showSr: boolean;
   showConventional: boolean;
-  showConstruction: boolean;
   /** 증가할 때마다 현재 위치로 지도 이동 */
   userLocationToken: number;
   onRequestUserLocation?: () => void;
@@ -48,6 +65,12 @@ export type GeographicRailMapProps = {
   stationFocusToken?: number;
   /** 노선 강조 시 구간 맞춤 */
   routeFocusToken?: number;
+  /** 출발·도착 조회 시 지도 핀 (OpenRail stationId) */
+  journeyDepStationId?: string | null;
+  journeyArrStationId?: string | null;
+  onJourneyEndpoint?: (role: "dep" | "arr", stationId: string) => void;
+  /** 모바일: 지도 위 콜아웃 대신 핀만 */
+  mobileStationPinOnly?: boolean;
 };
 
 export function GeographicRailMap({
@@ -59,12 +82,15 @@ export function GeographicRailMap({
   showKorailHighSpeed,
   showSr,
   showConventional,
-  showConstruction,
   userLocationToken,
   onRequestUserLocation,
   onUserLocationError,
   stationFocusToken = 0,
   routeFocusToken = 0,
+  journeyDepStationId = null,
+  journeyArrStationId = null,
+  onJourneyEndpoint,
+  mobileStationPinOnly = false,
 }: GeographicRailMapProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<Map | null>(null);
@@ -75,6 +101,27 @@ export function GeographicRailMap({
   const selectedRef = useRef(selectedNodeId);
   const themeEffectSkipped = useRef(false);
   const activeMarkerRef = useRef<Marker | null>(null);
+  const journeyStartRef = useRef<Marker | null>(null);
+  const journeyEndRef = useRef<Marker | null>(null);
+  const lastFittedJourneyKeyRef = useRef("");
+  const journeyDepRef = useRef(journeyDepStationId);
+  const journeyArrRef = useRef(journeyArrStationId);
+  const onJourneyEndpointRef = useRef(onJourneyEndpoint);
+  const mobilePinOnlyRef = useRef(mobileStationPinOnly);
+
+  useEffect(() => {
+    mobilePinOnlyRef.current = mobileStationPinOnly;
+  }, [mobileStationPinOnly]);
+
+  useEffect(() => {
+    journeyDepRef.current = journeyDepStationId;
+    journeyArrRef.current = journeyArrStationId;
+  }, [journeyDepStationId, journeyArrStationId]);
+
+  useEffect(() => {
+    onJourneyEndpointRef.current = onJourneyEndpoint;
+  }, [onJourneyEndpoint]);
+
   const userLocationControlRef = useRef<UserLocationControl | null>(null);
   const onRequestUserLocationRef = useRef(onRequestUserLocation);
   onRequestUserLocationRef.current = onRequestUserLocation;
@@ -109,15 +156,40 @@ export function GeographicRailMap({
     const id = selectedRef.current;
     const node = id ? nodes.get(id) : undefined;
     if (node) {
-      syncStationActiveMarker(map, activeMarkerRef, node, nodes, {
-        routes: routesAtNode(node.id),
-        onClose: onClearStation,
-      });
-      easeMapToStation(map, node, nodes);
+      if (mobilePinOnlyRef.current) {
+        syncStationSelectionPin(map, activeMarkerRef, node, nodes);
+      } else {
+        syncStationActiveMarker(map, activeMarkerRef, node, nodes, {
+          routes: routesAtNode(node.id),
+          onClose: onClearStation,
+          journeyDepStationId: journeyDepRef.current,
+          journeyArrStationId: journeyArrRef.current,
+          activeStationId: node.id,
+          onSetDeparture: () =>
+            onJourneyEndpointRef.current?.("dep", node.id),
+          onSetArrival: () =>
+            onJourneyEndpointRef.current?.("arr", node.id),
+        });
+      }
       return;
     }
-    syncStationActiveMarker(map, activeMarkerRef, undefined, nodes);
-  }, [nodes, onClearStation]);
+    removeStationActiveMarker(activeMarkerRef);
+  }, [
+    nodes,
+    onClearStation,
+    journeyDepStationId,
+    journeyArrStationId,
+    mobileStationPinOnly,
+  ]);
+
+  const easeToSelectedStation = useCallback(() => {
+    const map = mapRef.current;
+    if (!map || !mapReadyRef.current) return;
+    const id = selectedRef.current;
+    if (!id) return;
+    const node = nodes.get(id);
+    if (node) easeMapToStation(map, node, nodes);
+  }, [nodes]);
 
   const applySelectedStationOnMapRef = useRef(applySelectedStationOnMap);
   applySelectedStationOnMapRef.current = applySelectedStationOnMap;
@@ -127,9 +199,9 @@ export function GeographicRailMap({
       includeKorailHighSpeed: showKorailHighSpeed,
       includeSr: showSr,
       includeConventional: showConventional,
-      includeConstruction: showConstruction,
+      includeConstruction: true,
     }),
-    [showKorailHighSpeed, showSr, showConventional, showConstruction],
+    [showKorailHighSpeed, showSr, showConventional],
   );
   const routeFilterRef = useRef(routeFilter);
   routeFilterRef.current = routeFilter;
@@ -193,6 +265,19 @@ export function GeographicRailMap({
       map.addControl(userLocationControl, "bottom-right");
       userLocationControlRef.current = userLocationControl;
 
+      const capitalInsetControl = new CapitalInsetControl(() => {
+        if (!map) return;
+        map.fitBounds(CAPITAL_INSET_BOUNDS, {
+          padding: 48,
+          maxZoom: 11,
+          duration: 650,
+          bearing: 0,
+          pitch: 0,
+          roll: 0,
+        });
+      });
+      map.addControl(capitalInsetControl, "bottom-right");
+
       map.on("load", () => {
         void (async () => {
           map?.resize();
@@ -253,7 +338,37 @@ export function GeographicRailMap({
     if (!selectedNodeId) {
       syncStationActiveMarker(map, activeMarkerRef, undefined, nodes);
     }
-  }, [focusRouteId, routeFilter, selectedNodeId, nodes]);
+    if (journeyDepStationId && journeyArrStationId) {
+      const build = buildStationJourneyCoordinates(
+        journeyDepStationId,
+        journeyArrStationId,
+        routeFilter,
+      );
+      const highlightIds = visibleJourneyRouteIds(
+        build.plan?.routeIds ?? [],
+        routeFilter,
+      );
+      updateJourneyPath(
+        map,
+        !build.unroutable && build.coordinates.length >= 2
+          ? build.coordinates
+          : null,
+      );
+      applyJourneyRouteHighlight(
+        map,
+        focusRouteId,
+        Boolean(!build.unroutable && build.coordinates.length >= 2 && build.plan),
+        highlightIds,
+      );
+    }
+  }, [
+    focusRouteId,
+    routeFilter,
+    selectedNodeId,
+    nodes,
+    journeyDepStationId,
+    journeyArrStationId,
+  ]);
 
   useEffect(() => {
     if (!themeEffectSkipped.current) {
@@ -279,7 +394,90 @@ export function GeographicRailMap({
 
   useEffect(() => {
     applySelectedStationOnMap();
-  }, [applySelectedStationOnMap, selectedNodeId, stationFocusToken]);
+  }, [
+    applySelectedStationOnMap,
+    selectedNodeId,
+    journeyDepStationId,
+    journeyArrStationId,
+  ]);
+
+  useEffect(() => {
+    easeToSelectedStation();
+  }, [easeToSelectedStation, selectedNodeId, stationFocusToken]);
+
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !mapReadyRef.current) return;
+
+    journeyStartRef.current?.remove();
+    journeyEndRef.current?.remove();
+    journeyStartRef.current = null;
+    journeyEndRef.current = null;
+
+    const depNode = journeyDepStationId
+      ? nodes.get(journeyDepStationId)
+      : undefined;
+    const arrNode = journeyArrStationId
+      ? nodes.get(journeyArrStationId)
+      : undefined;
+
+    if (depNode) {
+      const [lng, lat] = nodeLngLat(depNode, nodes);
+      journeyStartRef.current = createPin("start", [lng, lat]).addTo(map);
+    }
+    if (arrNode) {
+      const [lng, lat] = nodeLngLat(arrNode, nodes);
+      journeyEndRef.current = createPin("end", [lng, lat]).addTo(map);
+    }
+
+    const journeyKey = `${journeyDepStationId ?? ""}\u0000${journeyArrStationId ?? ""}`;
+    if (depNode && arrNode) {
+      if (lastFittedJourneyKeyRef.current !== journeyKey) {
+        lastFittedJourneyKeyRef.current = journeyKey;
+        fitMapToJourney(map, depNode, arrNode, nodes);
+      }
+    } else {
+      lastFittedJourneyKeyRef.current = "";
+    }
+  }, [journeyDepStationId, journeyArrStationId, nodes]);
+
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !mapReadyRef.current) return;
+
+    if (journeyDepStationId && journeyArrStationId) {
+      const build = buildStationJourneyCoordinates(
+        journeyDepStationId,
+        journeyArrStationId,
+        routeFilter,
+      );
+      const highlightIds = visibleJourneyRouteIds(
+        build.plan?.routeIds ?? [],
+        routeFilter,
+      );
+      updateJourneyPath(
+        map,
+        !build.unroutable && build.coordinates.length >= 2
+          ? build.coordinates
+          : null,
+      );
+      applyJourneyRouteHighlight(
+        map,
+        focusRouteId,
+        Boolean(!build.unroutable && build.coordinates.length >= 2 && build.plan),
+        highlightIds,
+      );
+      return;
+    }
+
+    updateJourneyPath(map, null);
+    applyJourneyRouteHighlight(map, focusRouteId, false, []);
+  }, [
+    journeyDepStationId,
+    journeyArrStationId,
+    focusRouteId,
+    routeFilter,
+  ]);
 
   useEffect(() => {
     const map = mapRef.current;

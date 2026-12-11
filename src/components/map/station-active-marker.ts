@@ -1,8 +1,9 @@
 import { Marker, type Map as MapLibreMap } from "maplibre-gl";
+import { createPin } from "@/components/map/station-markers";
 import { nodeLngLat } from "@/lib/geojson";
 import {
   stationDisplayName,
-  stationRouteSubtitle,
+  stationRoutesHtml,
 } from "@/lib/station-callout";
 import type { MapNode, RailRoute } from "@/types/rail";
 
@@ -11,6 +12,11 @@ const MARKER_WRAPPER_CLASS = "station-active-marker";
 export type StationCalloutOptions = {
   routes: RailRoute[];
   onClose?: () => void;
+  onSetDeparture?: () => void;
+  onSetArrival?: () => void;
+  journeyDepStationId?: string | null;
+  journeyArrStationId?: string | null;
+  activeStationId?: string;
 };
 
 function escapeHtml(text: string): string {
@@ -31,7 +37,7 @@ function buildMarkerElement(
   root.setAttribute("aria-label", `선택된 역 ${stationDisplayName(node)}`);
 
   const title = escapeHtml(stationDisplayName(node));
-  const subtitle = escapeHtml(stationRouteSubtitle(callout.routes));
+  const routesBlock = stationRoutesHtml(callout.routes);
 
   root.innerHTML = `
     <div class="station-active-marker__content">
@@ -45,13 +51,22 @@ function buildMarkerElement(
             </button>
           </div>
         </div>
-        <div class="station-callout__subtitle">${subtitle}</div>
+        <div class="station-callout__routes-host">${routesBlock}</div>
+        <div class="station-callout__journey" role="group" aria-label="출발·도착 설정">
+          <button type="button" class="station-callout__journey-btn station-callout__journey-btn--dep" data-journey="dep">
+            출발
+          </button>
+          <button type="button" class="station-callout__journey-btn station-callout__journey-btn--arr" data-journey="arr">
+            도착
+          </button>
+        </div>
       </div>
       <div class="station-active-marker__pin-wrap" aria-hidden="true"></div>
     </div>
   `;
 
   wireCloseButton(root, callout.onClose);
+  wireJourneyButtons(root, callout);
 
   const pinWrap = root.querySelector(".station-active-marker__pin-wrap");
   if (pinWrap) {
@@ -78,16 +93,56 @@ function wireCloseButton(root: HTMLElement, onClose?: () => void): void {
   };
 }
 
+function journeyButtonState(
+  callout: StationCalloutOptions,
+): { depActive: boolean; arrActive: boolean } {
+  const id = callout.activeStationId;
+  return {
+    depActive: Boolean(id && callout.journeyDepStationId === id),
+    arrActive: Boolean(id && callout.journeyArrStationId === id),
+  };
+}
+
+function wireJourneyButtons(root: HTMLElement, callout: StationCalloutOptions): void {
+  const dep = root.querySelector<HTMLButtonElement>(
+    '[data-journey="dep"]',
+  );
+  const arr = root.querySelector<HTMLButtonElement>(
+    '[data-journey="arr"]',
+  );
+  const { depActive, arrActive } = journeyButtonState(callout);
+
+  if (dep) {
+    dep.classList.toggle("station-callout__journey-btn--active", depActive);
+    dep.setAttribute("aria-pressed", depActive ? "true" : "false");
+    dep.onclick = (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      callout.onSetDeparture?.();
+    };
+  }
+  if (arr) {
+    arr.classList.toggle("station-callout__journey-btn--active", arrActive);
+    arr.setAttribute("aria-pressed", arrActive ? "true" : "false");
+    arr.onclick = (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      callout.onSetArrival?.();
+    };
+  }
+}
+
 function updateCalloutContent(
   root: HTMLElement,
   node: MapNode,
   callout: StationCalloutOptions,
 ): void {
   const title = root.querySelector(".station-callout__title");
-  const subtitle = root.querySelector(".station-callout__subtitle");
+  const routesHost = root.querySelector(".station-callout__routes-host");
   if (title) title.textContent = stationDisplayName(node);
-  if (subtitle) subtitle.textContent = stationRouteSubtitle(callout.routes);
+  if (routesHost) routesHost.innerHTML = stationRoutesHtml(callout.routes);
   wireCloseButton(root, callout.onClose);
+  wireJourneyButtons(root, callout);
 }
 
 export function syncStationActiveMarker(
@@ -126,4 +181,24 @@ export function removeStationActiveMarker(markerRef: {
 }): void {
   markerRef.current?.remove();
   markerRef.current = null;
+}
+
+/** 모바일: 콜아웃 없이 선택 핀만 */
+export function syncStationSelectionPin(
+  map: MapLibreMap,
+  markerRef: { current: Marker | null },
+  node: MapNode | undefined,
+  nodes: Map<string, MapNode>,
+): void {
+  if (!node) {
+    removeStationActiveMarker(markerRef);
+    return;
+  }
+  const lngLat = nodeLngLat(node, nodes);
+  if (!markerRef.current) {
+    markerRef.current = createPin("selected", lngLat);
+    markerRef.current.addTo(map);
+    return;
+  }
+  markerRef.current.setLngLat(lngLat);
 }

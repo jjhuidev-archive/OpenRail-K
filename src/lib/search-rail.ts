@@ -1,4 +1,5 @@
-import { railNetwork } from "@/data/network";
+import { nodeMap, railNetwork } from "@/data/network";
+import { searchTagoStations } from "@/lib/tago/stations-data";
 import type { MapNode, RailRoute } from "@/types/rail";
 
 export type SearchResult =
@@ -24,9 +25,24 @@ export function searchRail(query: string, limit = 12): SearchResult[] {
 
   const results: SearchResult[] = [];
 
+  const seenStationIds = new Set<string>();
   for (const node of railNetwork.nodes) {
     const score = scoreMatch(node.name, normQuery);
-    if (score != null) results.push({ type: "station", node, score });
+    if (score != null) {
+      results.push({ type: "station", node, score });
+      seenStationIds.add(node.id);
+    }
+  }
+
+  for (const row of searchTagoStations(query, 8)) {
+    if (!row.stationId || seenStationIds.has(row.stationId)) continue;
+    const node = nodeMap().get(row.stationId);
+    if (!node) continue;
+    const score = scoreMatch(row.name, normQuery);
+    if (score != null) {
+      results.push({ type: "station", node, score: score - 5 });
+      seenStationIds.add(node.id);
+    }
   }
 
   for (const route of railNetwork.routes) {

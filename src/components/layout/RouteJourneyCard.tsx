@@ -22,6 +22,8 @@ type RouteJourneyCardProps = {
   className?: string;
   variant?: "panel" | "sheet" | "desktop";
   onViewRoute?: () => void;
+  /** 역 패널에서 이 역 강조 */
+  highlightStationId?: string | null;
 };
 
 export function RouteJourneyCard({
@@ -29,6 +31,7 @@ export function RouteJourneyCard({
   className = "",
   variant = "panel",
   onViewRoute,
+  highlightStationId = null,
 }: RouteJourneyCardProps) {
   const route = routeId ? findRouteById(routeId) : null;
   if (!route) return null;
@@ -86,6 +89,7 @@ export function RouteJourneyCard({
             stopKind={stopKind(station, index, stations.length)}
             nextKm={segmentKm[index]}
             mapKm={officialMapKm(route.id, station.id)}
+            isHere={highlightStationId === station.id}
           />
         ))}
       </ol>
@@ -155,16 +159,20 @@ function JourneyStop({
   stopKind,
   nextKm,
   mapKm,
+  isHere = false,
 }: {
   station: MapNode;
   stopKind: StopKind;
   nextKm: SegmentHint | null;
   mapKm?: number;
+  isHere?: boolean;
 }) {
   const isStop = stopKind === "stop";
 
   return (
-    <li className="ork-route-journey__item">
+    <li
+      className={`ork-route-journey__item ${isHere ? "ork-route-journey__item--here" : ""}`}
+    >
       <span
         className={
           isStop
@@ -201,7 +209,7 @@ function JourneyStop({
               : "ork-route-journey__status"
           }
         >
-          {isStop ? "정차" : "경유"}
+          {isHere ? "이 역" : isStop ? "정차" : "경유"}
         </span>
       </span>
     </li>

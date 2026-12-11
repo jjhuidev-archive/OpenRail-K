@@ -155,7 +155,6 @@ export const phase8Map2026Routes = [
       ["무궁화", "ITX"],
       ["wonsi", "siu", "jichuk", "ilsan", "daehwa"],
     ),
-    densify: false,
   },
   {
     ...conventionalRoute(
@@ -166,12 +165,12 @@ export const phase8Map2026Routes = [
       ["ITX", "무궁화"],
       [
         "via-hongseong-seohae-rail",
+        "via-seohae-bight",
         "via-seohae-hongseong",
         "via-seohae-songsan-approach",
         "songsan",
       ],
     ),
-    densify: false,
   },
   conventionalRoute(
     "conv-ilsan",

@@ -1,31 +1,55 @@
 "use client";
 
-import { useState } from "react";
-import { RouteJourneyCard } from "@/components/layout/RouteJourneyCard";
+import { useEffect, useState } from "react";
+import { StationRouteDiagramPanel } from "@/components/layout/StationRouteDiagramPanel";
 import { RailSearch } from "@/components/search/RailSearch";
+import { MapActiveJourneyStrip } from "@/components/map/MapActiveJourneyStrip";
+import {
+  TrainSchedulePanel,
+  type TrainSchedulePanelProps,
+} from "@/components/search/TrainSchedulePanel";
 
 type PanelTab = "routes" | "trains" | "favorites";
 
 export type MapDesktopPanelProps = {
   focusRouteId: string | null;
+  selectedNodeId: string | null;
   onFocusRoute: (id: string | null) => void;
   onPickStation: (nodeId: string) => void;
   onPickRoute: (routeId: string) => void;
   onCollapse?: () => void;
+  journeySearch?: TrainSchedulePanelProps;
+  journeyDepStationId?: string | null;
+  journeyArrStationId?: string | null;
+  onResetJourney?: () => void;
 };
 
 export function MapDesktopPanel({
   focusRouteId,
+  selectedNodeId,
   onFocusRoute,
   onPickStation,
   onPickRoute,
   onCollapse,
+  journeySearch,
+  journeyDepStationId = null,
+  journeyArrStationId = null,
+  onResetJourney,
 }: MapDesktopPanelProps) {
   const [tab, setTab] = useState<PanelTab>("routes");
+
+  useEffect(() => {
+    if (selectedNodeId) setTab("routes");
+  }, [selectedNodeId]);
 
   const handlePickRoute = (routeId: string) => {
     setTab("routes");
     onPickRoute(routeId);
+  };
+
+  const handlePickStation = (nodeId: string) => {
+    setTab("routes");
+    onPickStation(nodeId);
   };
 
   return (
@@ -42,7 +66,7 @@ export function MapDesktopPanel({
         <div className="ork-panel-search-field">
           <RailSearch
             variant="desktop-toolbar"
-            onPickStation={onPickStation}
+            onPickStation={handlePickStation}
             onPickRoute={handlePickRoute}
           />
         </div>
@@ -79,24 +103,26 @@ export function MapDesktopPanel({
       </div>
 
       <div className="ork-desktop-panel__body">
+        {tab !== "trains" &&
+        onResetJourney &&
+        (journeyDepStationId || journeyArrStationId) ? (
+          <MapActiveJourneyStrip
+            depStationId={journeyDepStationId}
+            arrStationId={journeyArrStationId}
+            onReset={onResetJourney}
+            className="shrink-0"
+          />
+        ) : null}
         {tab === "routes" ? (
-          focusRouteId ? (
-            <RouteJourneyCard
-              routeId={focusRouteId}
-              variant="desktop"
-              onViewRoute={() => onFocusRoute(focusRouteId)}
-            />
-          ) : (
-            <p className="ork-desktop-panel__placeholder">
-              상단 검색에서 역·노선을 선택하면 정차 목록이 표시됩니다.
-            </p>
-          )
+          <StationRouteDiagramPanel
+            selectedNodeId={selectedNodeId}
+            focusRouteId={focusRouteId}
+            onFocusRoute={onFocusRoute}
+          />
+        ) : tab === "trains" ? (
+          <TrainSchedulePanel {...(journeySearch ?? {})} />
         ) : (
-          <p className="ork-desktop-panel__placeholder">
-            {tab === "trains"
-              ? "열차 조회는 준비 중입니다."
-              : "즐겨찾기는 준비 중입니다."}
-          </p>
+          <p className="ork-desktop-panel__placeholder">즐겨찾기는 준비 중입니다.</p>
         )}
       </div>
     </section>

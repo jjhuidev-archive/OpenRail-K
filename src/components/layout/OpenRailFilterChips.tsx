@@ -1,29 +1,23 @@
 "use client";
 
+import {
+  lineFilterPressed,
+  type LineFilterKey,
+  type LineFilterState,
+} from "@/lib/line-filter";
+
 type Props = {
-  ktx: boolean;
-  srt: boolean;
-  conventional: boolean;
-  construction: boolean;
-  onToggleKtx: () => void;
-  onToggleSrt: () => void;
-  onToggleConventional: () => void;
-  onToggleConstruction: () => void;
+  filter: LineFilterState;
+  onToggle: (key: LineFilterKey) => void;
   className?: string;
   /** 모바일 지도 상단: 부모가 스크롤, 좌우 safe-area 패딩만 행 안에 */
   variant?: "default" | "mobile-edge";
 };
 
-/** 시안: KTX · SRT · 일반선 · 공사 구간 pill 칩 (h 44px, gap 8px, 흰 배경·컬러 닷) */
+/** KTX · SRT · 일반선 — 초기 전체, 첫 클릭 후 체크박스 토글 */
 export function OpenRailFilterChips({
-  ktx,
-  srt,
-  conventional,
-  construction,
-  onToggleKtx,
-  onToggleSrt,
-  onToggleConventional,
-  onToggleConstruction,
+  filter,
+  onToggle,
   className = "",
   variant = "default",
 }: Props) {
@@ -39,23 +33,22 @@ export function OpenRailFilterChips({
       aria-label="노선 유형"
     >
       <FilterChip
-        pressed={ktx}
-        onClick={onToggleKtx}
+        pressed={lineFilterPressed(filter, "ktx")}
+        onClick={() => onToggle("ktx")}
         tone="ktx"
         label="KTX"
       />
-      <FilterChip pressed={srt} onClick={onToggleSrt} tone="srt" label="SRT" />
       <FilterChip
-        pressed={conventional}
-        onClick={onToggleConventional}
-        tone="conventional"
-        label="일반선"
+        pressed={lineFilterPressed(filter, "srt")}
+        onClick={() => onToggle("srt")}
+        tone="srt"
+        label="SRT"
       />
       <FilterChip
-        pressed={construction}
-        onClick={onToggleConstruction}
-        tone="construction"
-        label="공사 구간"
+        pressed={lineFilterPressed(filter, "conventional")}
+        onClick={() => onToggle("conventional")}
+        tone="conventional"
+        label="일반선"
       />
     </div>
   );
@@ -69,7 +62,7 @@ function FilterChip({
 }: {
   pressed: boolean;
   onClick: () => void;
-  tone: "ktx" | "srt" | "conventional" | "construction";
+  tone: LineFilterKey;
   label: string;
 }) {
   return (

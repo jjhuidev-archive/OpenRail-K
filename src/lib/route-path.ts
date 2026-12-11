@@ -98,7 +98,7 @@ export function buildRoutePath(
   return densifyPath(coords, stepKm);
 }
 
-function closestPointOnSegment(
+export function closestPointOnSegment(
   p: [number, number],
   a: [number, number],
   b: [number, number],
@@ -137,6 +137,165 @@ function closestPointOnPolyline(
   }
 
   return { point: bestPoint, distKm: bestDist };
+}
+
+type PolylineProjection = {
+  point: [number, number];
+  distAlongKm: number;
+};
+
+function projectOntoPolyline(
+  polyline: [number, number][],
+  p: [number, number],
+): PolylineProjection {
+  let cumulative = 0;
+  let best: PolylineProjection = { point: polyline[0], distAlongKm: 0 };
+  let bestDist = Infinity;
+
+  for (let i = 0; i < polyline.length - 1; i++) {
+    const seg = closestPointOnSegment(p, polyline[i], polyline[i + 1]);
+    const segLen = haversineKm(polyline[i], polyline[i + 1]);
+    const along = cumulative + seg.t * segLen;
+    if (seg.distKm < bestDist) {
+      bestDist = seg.distKm;
+      best = { point: seg.point, distAlongKm: along };
+    }
+    cumulative += segLen;
+  }
+
+  return best;
+}
+
+function innerPolylineVertices(
+  polyline: [number, number][],
+  loKm: number,
+  hiKm: number,
+): [number, number][] {
+  const out: [number, number][] = [];
+  let cumulative = 0;
+  for (let i = 0; i < polyline.length - 1; i++) {
+    const segLen = haversineKm(polyline[i], polyline[i + 1]);
+    const next = cumulative + segLen;
+    if (next > loKm + 1e-6 && next < hiKm - 1e-6) {
+      out.push(polyline[i + 1]);
+    }
+    cumulative = next;
+  }
+  return out;
+}
+
+/** 폴리라인 위 두 지점 사이 구간 — `start`에서 `end` 방향으로만 진행 */
+export function slicePolylineBetween(
+  polyline: [number, number][],
+  start: [number, number],
+  end: [number, number],
+): [number, number][] {
+  if (polyline.length < 2) return [start, end];
+
+  const a = projectOntoPolyline(polyline, start);
+  const b = projectOntoPolyline(polyline, end);
+  if (Math.abs(a.distAlongKm - b.distAlongKm) < 0.001) {
+    return uniqueAdjacentCoords([a.point, b.point]);
+  }
+
+  const lo = Math.min(a.distAlongKm, b.distAlongKm);
+  const hi = Math.max(a.distAlongKm, b.distAlongKm);
+  const inner = innerPolylineVertices(polyline, lo, hi);
+
+  if (a.distAlongKm <= b.distAlongKm) {
+    return uniqueAdjacentCoords([a.point, ...inner, b.point]);
+  }
+
+  return uniqueAdjacentCoords([a.point, ...[...inner].reverse(), b.point]);
+}
+
+/** 스냅 폴리라인이 자기교차할 때 역 순서로 짧은 구간만 추출 */
+const MAX_LEG_DETOUR_RATIO = 2.35;
+const MAX_LEG_DETOUR_EXTRA_KM = 20;
+
+export function sliceRouteLeg(
+  route: RailRoute,
+  fromId: string,
+  toId: string,
+  nodes: Map<string, MapNode>,
+): [number, number][] {
+  const from = stationDisplayLngLat(fromId, nodes);
+  const to = stationDisplayLngLat(toId, nodes);
+  if (!from || !to) return [];
+
+  const i = route.nodeIds.indexOf(fromId);
+  const j = route.nodeIds.indexOf(toId);
+  if (i === -1 || j === -1) {
+    const poly = buildRoutePath(route, nodes);
+    return saneSlice(poly, from, to);
+  }
+
+  const ids =
+    i <= j
+      ? route.nodeIds.slice(i, j + 1)
+      : [...route.nodeIds.slice(j, i + 1)].reverse();
+  const poly = buildRoutePath(route, nodes);
+  if (poly.length < 2 || ids.length < 2) return [from, to];
+
+  const out: [number, number][] = [];
+  const joinGapKm = 0.35;
+
+  for (let k = 0; k < ids.length - 1; k++) {
+    const a = stationDisplayLngLat(ids[k], nodes);
+    const b = stationDisplayLngLat(ids[k + 1], nodes);
+    if (!a || !b) continue;
+    let seg = saneSlice(poly, a, b);
+    if (out.length) {
+      const tail = out[out.length - 1];
+      const head = seg[0];
+      if (haversineKm(tail, head) > joinGapKm) {
+        out.push(head);
+      } else if (seg.length > 1) {
+        seg = seg.slice(1);
+      }
+    }
+    out.push(...seg);
+  }
+
+  return out.length >= 2 ? out : [from, to];
+}
+
+function saneSlice(
+  poly: [number, number][],
+  from: [number, number],
+  to: [number, number],
+): [number, number][] {
+  if (poly.length < 2) return [from, to];
+  let seg = slicePolylineBetween(poly, from, to);
+  const chord = haversineKm(from, to);
+  if (seg.length >= 2) {
+    const along = polylineLengthKm(seg);
+    if (
+      along >
+      Math.max(chord * MAX_LEG_DETOUR_RATIO, chord + MAX_LEG_DETOUR_EXTRA_KM)
+    ) {
+      seg = chord < 0.02 ? [] : [from, to];
+    }
+  }
+  if (seg.length < 2) return [from, to];
+  return seg;
+}
+
+function uniqueAdjacentCoords(coords: [number, number][]): [number, number][] {
+  const out: [number, number][] = [];
+  for (const c of coords) {
+    const prev = out[out.length - 1];
+    if (
+      prev &&
+      Math.abs(prev[0] - c[0]) < 1e-7 &&
+      Math.abs(prev[1] - c[1]) < 1e-7
+    ) {
+      continue;
+    }
+    out.push(c);
+  }
+  if (out.length < 2) return coords.length >= 2 ? coords : out;
+  return out;
 }
 
 /** 노선에 미등록 OSM 역 — 이 거리 안의 선로에만 스냅 */

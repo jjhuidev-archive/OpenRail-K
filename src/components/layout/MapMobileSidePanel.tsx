@@ -3,18 +3,16 @@
 import { LineLegend } from "@/components/map/LineLegend";
 import { OpenRailFilterChips } from "@/components/layout/OpenRailFilterChips";
 import { RailSearch } from "@/components/search/RailSearch";
+import type { LineFilterKey, LineFilterState } from "@/lib/line-filter";
 
 export type MapMobileSidePanelProps = {
   focusRouteId: string | null;
   onFocusRoute: (id: string | null) => void;
   showKorailHighSpeed: boolean;
-  onToggleKorailHighSpeed: () => void;
   showSr: boolean;
-  onToggleSr: () => void;
   showConventional: boolean;
-  onToggleConventional: () => void;
-  showConstruction: boolean;
-  onToggleConstruction: () => void;
+  lineFilter: LineFilterState;
+  onToggleLineFilter: (key: LineFilterKey) => void;
   onPickStation: (nodeId: string) => void;
   onPickRoute: (routeId: string) => void;
   onCloseMobile: () => void;
@@ -25,13 +23,10 @@ export function MapMobileSidePanel({
   focusRouteId,
   onFocusRoute,
   showKorailHighSpeed,
-  onToggleKorailHighSpeed,
   showSr,
-  onToggleSr,
   showConventional,
-  onToggleConventional,
-  showConstruction,
-  onToggleConstruction,
+  lineFilter,
+  onToggleLineFilter,
   onPickStation,
   onPickRoute,
   onCloseMobile,
@@ -60,14 +55,8 @@ export function MapMobileSidePanel({
       />
 
       <OpenRailFilterChips
-        ktx={showKorailHighSpeed}
-        srt={showSr}
-        conventional={showConventional}
-        construction={showConstruction}
-        onToggleKtx={onToggleKorailHighSpeed}
-        onToggleSrt={onToggleSr}
-        onToggleConventional={onToggleConventional}
-        onToggleConstruction={onToggleConstruction}
+        filter={lineFilter}
+        onToggle={onToggleLineFilter}
       />
 
       <div className="min-h-0 flex-1 overflow-y-auto">
@@ -77,7 +66,7 @@ export function MapMobileSidePanel({
           showKorailHighSpeed={showKorailHighSpeed}
           showSr={showSr}
           showConventional={showConventional}
-          onToggleConventional={onToggleConventional}
+          onToggleConventional={() => onToggleLineFilter("conventional")}
         />
       </div>
     </div>

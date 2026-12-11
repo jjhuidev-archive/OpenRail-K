@@ -81,7 +81,7 @@ export type RouteCollectionFilter = {
   includeConstruction?: boolean;
 };
 
-function routeVisibleInFilter(
+export function routeVisibleInFilter(
   route: RailRoute,
   filter: RouteCollectionFilter,
 ): boolean {
