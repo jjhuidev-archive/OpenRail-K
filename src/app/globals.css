@@ -801,21 +801,12 @@ body {
   background: var(--ork-surface);
   box-shadow: 0 -6px 20px rgb(27 36 48 / 0.15);
   overflow: hidden;
-  transition: height 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: height 0.2s cubic-bezier(0.32, 0.72, 0, 1);
   will-change: height;
 }
 
-.map-mobile-sheet--peek {
-  border-radius: 16px 16px 0 0;
-  box-shadow: 0 -4px 18px rgb(27 36 48 / 0.12);
-}
-
-.map-mobile-sheet--mid {
+.map-mobile-sheet--station {
   box-shadow: 0 -6px 22px rgb(27 36 48 / 0.14);
-}
-
-.map-mobile-sheet--full {
-  box-shadow: 0 -8px 28px rgb(27 36 48 / 0.16);
 }
 
 .map-mobile-sheet__main {
@@ -851,19 +842,9 @@ body {
   box-shadow: none;
 }
 
-.map-mobile-sheet--dragging {
-  transition: none;
-}
-
 .map-mobile-sheet__header {
   flex-shrink: 0;
-  touch-action: none;
-  cursor: grab;
   padding: 8px 20px 6px;
-}
-
-.map-mobile-sheet--dragging .map-mobile-sheet__header {
-  cursor: grabbing;
 }
 
 .map-mobile-sheet__head {

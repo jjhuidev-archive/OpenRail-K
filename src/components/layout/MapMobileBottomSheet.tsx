@@ -42,6 +42,7 @@ export function MapMobileBottomSheet({
   const bodyRef = useRef<HTMLElement>(null);
   const footerRef = useRef<HTMLDivElement>(null);
   const headerRef = useRef<HTMLDivElement>(null);
+  const sheetRef = useRef<HTMLElement>(null);
   const [contentHeight, setContentHeight] = useState(160);
   const [footerZonePx, setFooterZonePx] = useState(0);
   const [headerZonePx, setHeaderZonePx] = useState(HANDLE_FALLBACK_PX);
@@ -54,30 +55,20 @@ export function MapMobileBottomSheet({
   const hasFooterChrome = Boolean(panelNotice || journeyStrip);
   const sheetOpen = hasStation || hasFooterChrome;
 
-  const {
-    height,
-    dragging,
-    sheetPhase,
-    canScrollBody,
-    bindBodyRef,
-    onHeaderPointerDown,
-    onHeaderPointerMove,
-    onHeaderPointerUp,
-    onHeaderPointerCancel,
-    onBodyPointerDown,
-    onBodyPointerMove,
-    onBodyPointerEnd,
-  } = useGoogleMapsBottomSheet({
-    open: sheetOpen,
+  const { height, canScrollBody } = useGoogleMapsBottomSheet({
     hasPlaceCard: hasStation,
-    resetToken: selectedNodeId ?? panelNotice,
     topChromeInsetPx,
     headerHeightPx: headerZonePx,
     footerZonePx,
     contentHeight,
     bodyPaddingPx: BODY_PADDING_PX,
-    onDismiss: hasStation ? onDismiss : undefined,
   });
+
+  useLayoutEffect(() => {
+    const main = sheetRef.current?.closest("main");
+    const offset = `${height}px`;
+    main?.style.setProperty("--map-sheet-offset", offset);
+  }, [height]);
 
   useLayoutEffect(() => {
     const measure = () => {
@@ -136,20 +127,14 @@ export function MapMobileBottomSheet({
     "--map-sheet-offset": `${height}px`,
   } as CSSProperties;
 
-  const headerHandlers = {
-    onPointerDown: onHeaderPointerDown,
-    onPointerMove: onHeaderPointerMove,
-    onPointerUp: onHeaderPointerUp,
-    onPointerCancel: onHeaderPointerCancel,
-  };
-
   return (
     <section
-      className={`map-mobile-sheet map-mobile-sheet--${sheetPhase}${dragging ? " map-mobile-sheet--dragging" : ""}`}
+      ref={sheetRef}
+      className={`map-mobile-sheet${hasStation ? " map-mobile-sheet--station" : ""}`}
       style={sheetStyle}
       aria-label={hasStation ? "역 정보" : "지도 패널"}
     >
-      <div ref={headerRef} className="map-mobile-sheet__header" {...headerHandlers}>
+      <div ref={headerRef} className="map-mobile-sheet__header">
         <span className="map-mobile-sheet__handle" aria-hidden />
         {hasStation && node ? (
           <div className="map-mobile-sheet__head">
@@ -164,7 +149,6 @@ export function MapMobileBottomSheet({
                   className="station-callout__close"
                   aria-label="역 선택 닫기"
                   onClick={onDismiss}
-                  onPointerDown={(e) => e.stopPropagation()}
                 >
                   <span aria-hidden="true">×</span>
                 </button>
@@ -178,16 +162,9 @@ export function MapMobileBottomSheet({
         {hasStation && node ? (
           <article
             id={bodyId}
-            ref={(el) => {
-              bodyRef.current = el;
-              bindBodyRef(el);
-            }}
+            ref={bodyRef}
             className="map-mobile-sheet__body map-mobile-sheet__body--padded"
             data-scrollable={canScrollBody ? "true" : "false"}
-            onPointerDown={onBodyPointerDown}
-            onPointerMove={onBodyPointerMove}
-            onPointerUp={onBodyPointerEnd}
-            onPointerCancel={onBodyPointerEnd}
           >
             <div className="map-mobile-sheet__station">
               <StationRouteList routes={routes} />
