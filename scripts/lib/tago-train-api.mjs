@@ -5,15 +5,28 @@
 
 const DEFAULT_BASE = "https://apis.data.go.kr/1613000/TrainInfo";
 
+/** 포털 Encoding(%2B…) 키는 searchParams 재인코딩 시 깨짐 → 쿼리에 그대로 붙임 */
+function isPortalEncodingServiceKey(serviceKey) {
+  return /%[0-9A-Fa-f]{2}/.test(serviceKey);
+}
+
 function buildUrl(base, operation, serviceKey, params) {
-  const url = new URL(`${base.replace(/\/$/, "")}/${operation}`);
-  url.searchParams.set("serviceKey", serviceKey);
-  url.searchParams.set("_type", "json");
+  const path = `${base.replace(/\/$/, "")}/${operation}`;
+  const rest = new URLSearchParams();
+  rest.set("_type", "json");
   for (const [k, v] of Object.entries(params ?? {})) {
     if (v === undefined || v === null || v === "") continue;
-    url.searchParams.set(k, String(v));
+    rest.set(k, String(v));
   }
-  return url;
+  if (isPortalEncodingServiceKey(serviceKey)) {
+    return `${path}?serviceKey=${serviceKey}&${rest.toString()}`;
+  }
+  const url = new URL(path);
+  url.searchParams.set("serviceKey", serviceKey);
+  for (const [k, v] of rest) {
+    url.searchParams.set(k, v);
+  }
+  return url.toString();
 }
 
 export async function tagoTrainGet(base, operation, serviceKey, params = {}) {
@@ -28,9 +41,13 @@ export async function tagoTrainGet(base, operation, serviceKey, params = {}) {
   }
   const gw = body?.OpenAPI_ServiceResponse?.cmmMsgHeader;
   if (gw?.returnReasonCode === "12" || gw?.errMsg) {
-    throw new Error(
-      `TAGO ${operation} GW: ${gw.errMsg ?? gw.returnAuthMsg ?? "unknown"}`,
-    );
+    const tag = gw.errMsg ?? gw.returnAuthMsg ?? "unknown";
+    if (tag === "APPLICATION_ERROR" || gw.returnReasonCode === "01") {
+      throw new Error(
+        `TAGO ${operation} GW: APPLICATION_ERROR — 활용신청·Encoding/Decoding 인증키·.env.local DATA_GO_KR_SERVICE_KEY 확인 후 npm run test:tago-train`,
+      );
+    }
+    throw new Error(`TAGO ${operation} GW: ${tag}`);
   }
   const header = body?.response?.header;
   const code = header?.resultCode;

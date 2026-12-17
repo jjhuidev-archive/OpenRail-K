@@ -3,7 +3,7 @@
 import "maplibre-gl/dist/maplibre-gl.css";
 
 import { Map, Marker, NavigationControl } from "maplibre-gl";
-import { useCallback, useEffect, useMemo, useRef } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { nodeMap, routesAtNode } from "@/data/network";
 import { configureMapLibreWorker } from "@/lib/configure-maplibre";
 import { routeVisibleInFilter, stationBoundsPadding } from "@/lib/geojson";
@@ -34,9 +34,7 @@ import {
   syncStationActiveMarker,
   syncStationSelectionPin,
 } from "@/components/map/station-active-marker";
-import { CapitalInsetControl } from "@/components/map/capital-inset-control";
 import { UserLocationControl } from "@/components/map/user-location-control";
-import { CAPITAL_INSET_BOUNDS } from "@/lib/capital-inset-bounds";
 
 function visibleJourneyRouteIds(
   routeIds: string[],
@@ -92,6 +90,7 @@ export function GeographicRailMap({
   onJourneyEndpoint,
   mobileStationPinOnly = false,
 }: GeographicRailMapProps) {
+  const [routesLoading, setRoutesLoading] = useState(true);
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<Map | null>(null);
   const focusRef = useRef<string | null>(null);
@@ -188,7 +187,22 @@ export function GeographicRailMap({
     const id = selectedRef.current;
     if (!id) return;
     const node = nodes.get(id);
-    if (node) easeMapToStation(map, node, nodes);
+    if (!node) return;
+
+    const focusOpts = mobilePinOnlyRef.current
+      ? { mobileBottomSheet: true as const }
+      : undefined;
+
+    const runEase = () => {
+      if (selectedRef.current !== id) return;
+      easeMapToStation(map, node, nodes, focusOpts);
+    };
+
+    runEase();
+    if (focusOpts?.mobileBottomSheet) {
+      requestAnimationFrame(runEase);
+      window.setTimeout(runEase, 120);
+    }
   }, [nodes]);
 
   const applySelectedStationOnMapRef = useRef(applySelectedStationOnMap);
@@ -265,30 +279,22 @@ export function GeographicRailMap({
       map.addControl(userLocationControl, "bottom-right");
       userLocationControlRef.current = userLocationControl;
 
-      const capitalInsetControl = new CapitalInsetControl(() => {
-        if (!map) return;
-        map.fitBounds(CAPITAL_INSET_BOUNDS, {
-          padding: 48,
-          maxZoom: 11,
-          duration: 650,
-          bearing: 0,
-          pitch: 0,
-          roll: 0,
-        });
-      });
-      map.addControl(capitalInsetControl, "bottom-right");
-
       map.on("load", () => {
         void (async () => {
-          map?.resize();
-          if (!map) return;
-          lockMapView2D(map);
-          applyKoreanBasemapLabels(map);
-          await loadMarkerImages(map);
-          mapReadyRef.current = true;
-          attachRail(map, true);
-          applySelectedStationOnMapRef.current();
-          void loadOsmRailBackdrop(map);
+          setRoutesLoading(true);
+          try {
+            map?.resize();
+            if (!map) return;
+            lockMapView2D(map);
+            applyKoreanBasemapLabels(map);
+            await loadMarkerImages(map);
+            mapReadyRef.current = true;
+            attachRail(map, true);
+            applySelectedStationOnMapRef.current();
+            void loadOsmRailBackdrop(map);
+          } finally {
+            if (!disposed) setRoutesLoading(false);
+          }
         })();
       });
 
@@ -324,6 +330,7 @@ export function GeographicRailMap({
       mapRef.current = null;
       stationHandlersBound.current = false;
       mapReadyRef.current = false;
+      setRoutesLoading(true);
     };
   }, [attachRail]);
 
@@ -377,17 +384,22 @@ export function GeographicRailMap({
     }
     const map = mapRef.current;
     if (!map || !mapReadyRef.current) return;
+    setRoutesLoading(true);
     map.setStyle(MAP_STYLE_URLS[mapTheme], {
       localIdeographFontFamily: MAP_LOCAL_IDEOGRAPH_FONTS,
     });
     map.once("style.load", () => {
       void (async () => {
-        lockMapView2D(map);
-        applyKoreanBasemapLabels(map);
-        await loadMarkerImages(map);
-        attachRail(map, false);
-        applySelectedStationOnMapRef.current();
-        void loadOsmRailBackdrop(map);
+        try {
+          lockMapView2D(map);
+          applyKoreanBasemapLabels(map);
+          await loadMarkerImages(map);
+          attachRail(map, false);
+          applySelectedStationOnMapRef.current();
+          void loadOsmRailBackdrop(map);
+        } finally {
+          setRoutesLoading(false);
+        }
       })();
     });
   }, [attachRail, mapTheme]);
@@ -522,8 +534,22 @@ export function GeographicRailMap({
         className="absolute inset-0 z-0 size-full"
         data-map-theme={mapTheme}
         aria-label="철도 노선 지도"
+        aria-busy={routesLoading}
       />
 
+      {routesLoading ? (
+        <div
+          className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-ork-land/80"
+          role="status"
+          aria-live="polite"
+        >
+          <div
+            className="size-8 animate-spin rounded-full border-2 border-ork-border border-t-ork-korail"
+            aria-hidden
+          />
+          <p className="text-sm text-ork-muted">노선 불러오는 중…</p>
+        </div>
+      ) : null}
     </div>
   );
 }

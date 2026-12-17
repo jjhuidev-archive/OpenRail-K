@@ -45,7 +45,7 @@ export function MapActiveJourneyStrip({
         className="map-active-journey-strip__reset"
         onClick={onReset}
       >
-        경로 리셋
+        초기화
       </button>
     </div>
   );

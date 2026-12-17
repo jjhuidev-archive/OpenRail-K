@@ -7,7 +7,8 @@
 
 ## `.env.local` (프로젝트 루트, Git 제외)
 
-공공데이터포털 **마이페이지 → Open API 인증키**에서 **일반 인증키(Decoding)** 를 복사합니다.
+공공데이터포털 **마이페이지 → Open API 인증키**에서 **일반 인증키**를 복사합니다.  
+포털 안내: API·호출 환경에 따라 **Encoding / Decoding** 중 실제로 통하는 쪽을 쓰면 됩니다. 이 프로젝트는 **Decoding**이면 `URLSearchParams`로, **Encoding**(`%2B` 등)이면 이중 인코딩 없이 그대로 붙입니다.
 
 ```bash
 # 변수명 철자: DATA… (D로 시작). ATA_GO_KR… 로 두면 스크립트가 키를 못 읽음
@@ -17,8 +18,18 @@ DATA_GO_KR_SERVICE_KEY=여기에_디코딩_인증키_한_줄
 # TAGO_TRAIN_BASE_URL=https://apis.data.go.kr/1613000/TrainInfo
 ```
 
-- **Encoding 키**(`%2F` 등 포함)도 동작할 수 있으나, Node `fetch`에서는 **Decoding 키**가 덜 헷갈립니다.
+- **Encoding**·**Decoding** 둘 다 `.env.local` 한 줄에 넣을 수 있습니다. Encoding은 `%`가 포함된 포털 값을 **수정·재인코딩하지 말고** 복사하세요.
 - `NEXT_PUBLIC_` 접두사 **붙이지 않음** (서버·스크립트 전용).
+
+### 인증키 형태 점검
+
+| 형태 | 판단 |
+|------|------|
+| **Decoding** (권장) | 대개 **80~100자**, 문자 중 `+` `/` `=` 가 섞임 |
+| **Encoding** | `%2B` `%2F` `%3D` 등이 많음 — `.env`에는 Decoding 권장 |
+| **64자리 hex만** (`0-9a-f` 64글자) | 포털 **일반 인증키가 아닐 가능성 큼** (다른 API·요약값 복사) |
+
+`APPLICATION_ERROR`(코드 01)는 게이트웨이 일반 오류이기도 하지만, **잘못된 키 형식**·**TAGO 미신청**일 때도 자주 겪습니다. `npm run test:tago-train` 이 **도시 목록 개수**를 출력하면 키·활용신청이 맞습니다.
 
 ## 연결 테스트
 

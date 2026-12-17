@@ -1,216 +1,217 @@
 "use client";
 
 import { nodeMap, routesAtNode } from "@/data/network";
+import { useNarrowViewport } from "@/hooks/use-narrow-viewport";
 import { StationRouteList } from "@/components/station/StationRouteList";
-import { stationDisplayName } from "@/lib/station-callout";
-import { useGoogleMapsBottomSheet } from "@/hooks/use-google-maps-bottom-sheet";
 import {
-  useId,
-  useLayoutEffect,
-  useRef,
-  useState,
-  type CSSProperties,
-  type ReactNode,
-} from "react";
+  TrainSchedulePanel,
+  type TrainSchedulePanelProps,
+} from "@/components/search/TrainSchedulePanel";
+import { stationDisplayName } from "@/lib/station-callout";
+import { useEffect, useId, useLayoutEffect, useState, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 
 type MapMobileBottomSheetProps = {
   selectedNodeId: string | null;
   onDismiss?: () => void;
   journeyDepStationId?: string | null;
   journeyArrStationId?: string | null;
+  journeyScheduleReady?: boolean;
+  journeySearch?: TrainSchedulePanelProps;
   onSetDeparture?: (stationId: string) => void;
   onSetArrival?: (stationId: string) => void;
   panelNotice?: string | null;
   journeyStrip?: ReactNode;
 };
 
-const BODY_PADDING_PX = 12;
-const DEFAULT_TOP_CHROME_PX = 132;
-const HANDLE_FALLBACK_PX = 28;
-
 export function MapMobileBottomSheet({
   selectedNodeId,
   onDismiss,
   journeyDepStationId = null,
   journeyArrStationId = null,
+  journeyScheduleReady = false,
+  journeySearch,
   onSetDeparture,
   onSetArrival,
   panelNotice = null,
   journeyStrip,
 }: MapMobileBottomSheetProps) {
   const bodyId = useId();
-  const bodyRef = useRef<HTMLElement>(null);
-  const footerRef = useRef<HTMLDivElement>(null);
-  const headerRef = useRef<HTMLDivElement>(null);
-  const sheetRef = useRef<HTMLElement>(null);
-  const [contentHeight, setContentHeight] = useState(160);
-  const [footerZonePx, setFooterZonePx] = useState(0);
-  const [headerZonePx, setHeaderZonePx] = useState(HANDLE_FALLBACK_PX);
-  const [topChromeInsetPx, setTopChromeInsetPx] = useState(
-    DEFAULT_TOP_CHROME_PX,
-  );
+  const narrow = useNarrowViewport();
+  const [portalReady, setPortalReady] = useState(false);
+
+  useEffect(() => {
+    setPortalReady(true);
+  }, []);
 
   const node = selectedNodeId ? nodeMap().get(selectedNodeId) : undefined;
   const hasStation = Boolean(selectedNodeId && node);
-  const hasFooterChrome = Boolean(panelNotice || journeyStrip);
-  const sheetOpen = hasStation || hasFooterChrome;
-
-  const { height, canScrollBody } = useGoogleMapsBottomSheet({
-    hasPlaceCard: hasStation,
-    topChromeInsetPx,
-    headerHeightPx: headerZonePx,
-    footerZonePx,
-    contentHeight,
-    bodyPaddingPx: BODY_PADDING_PX,
-  });
+  const journeyTrainReady =
+    journeyScheduleReady || Boolean(journeySearch?.scheduleReady);
+  const hasFooterChrome = Boolean(
+    panelNotice || (journeyStrip && !journeyTrainReady),
+  );
+  const showJourneyBar = hasFooterChrome && !hasStation && !journeyTrainReady;
 
   useLayoutEffect(() => {
-    const main = sheetRef.current?.closest("main");
-    const offset = `${height}px`;
+    const main = document.querySelector("main");
+    if (journeyTrainReady) {
+      const offset = "min(62dvh, 30rem)";
+      main?.style.setProperty("--map-sheet-offset", offset);
+      return () => {
+        main?.style.removeProperty("--map-sheet-offset");
+      };
+    }
+    if (!hasStation) return;
+    const offset = "min(58dvh, 28rem)";
     main?.style.setProperty("--map-sheet-offset", offset);
-  }, [height]);
-
-  useLayoutEffect(() => {
-    const measure = () => {
-      const el = document.querySelector("[data-map-mobile-top-chrome]");
-      setTopChromeInsetPx(
-        el?.getBoundingClientRect().height ?? DEFAULT_TOP_CHROME_PX,
-      );
-    };
-    measure();
-    window.addEventListener("resize", measure);
-    const el = document.querySelector("[data-map-mobile-top-chrome]");
-    const ro = el ? new ResizeObserver(measure) : null;
-    if (el && ro) ro.observe(el);
     return () => {
-      window.removeEventListener("resize", measure);
-      ro?.disconnect();
+      main?.style.removeProperty("--map-sheet-offset");
     };
-  }, []);
+  }, [hasStation, journeyTrainReady]);
 
-  useLayoutEffect(() => {
-    const el = bodyRef.current;
-    if (!el || !hasStation) return;
-    const measure = () => setContentHeight(el.scrollHeight);
-    measure();
-    const ro = new ResizeObserver(measure);
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, [hasStation, selectedNodeId]);
+  useEffect(() => {
+    if (!hasStation || !onDismiss) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onDismiss();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [hasStation, onDismiss]);
 
-  useLayoutEffect(() => {
-    const el = headerRef.current;
-    if (!el) return;
-    const measure = () => setHeaderZonePx(el.offsetHeight);
-    measure();
-    const ro = new ResizeObserver(measure);
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, [hasStation, selectedNodeId]);
+  if (!narrow) return null;
 
-  useLayoutEffect(() => {
-    const el = footerRef.current;
-    if (!el) return;
-    const measure = () => setFooterZonePx(el.offsetHeight);
-    measure();
-    const ro = new ResizeObserver(measure);
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, [journeyStrip, panelNotice, hasStation]);
-
-  if (!sheetOpen) return null;
-
-  const routes = hasStation ? routesAtNode(selectedNodeId!) : [];
-
-  const sheetStyle = {
-    height: `${height}px`,
-    "--map-sheet-offset": `${height}px`,
-  } as CSSProperties;
-
-  return (
-    <section
-      ref={sheetRef}
-      className={`map-mobile-sheet${hasStation ? " map-mobile-sheet--station" : ""}`}
-      style={sheetStyle}
-      aria-label={hasStation ? "역 정보" : "지도 패널"}
-    >
-      <div ref={headerRef} className="map-mobile-sheet__header">
-        <span className="map-mobile-sheet__handle" aria-hidden />
-        {hasStation && node ? (
-          <div className="map-mobile-sheet__head">
-            <h2 className="station-callout__title map-mobile-sheet__title">
-              {stationDisplayName(node)}
-            </h2>
-            <div className="station-callout__head-actions">
-              <span className="station-callout__badge">정차</span>
-              {onDismiss ? (
-                <button
-                  type="button"
-                  className="station-callout__close"
-                  aria-label="역 선택 닫기"
-                  onClick={onDismiss}
-                >
-                  <span aria-hidden="true">×</span>
-                </button>
-              ) : null}
-            </div>
+  if (journeyTrainReady) {
+    const trainLayer = (
+      <div className="map-mobile-layer-host">
+        <section
+          className="map-mobile-layer map-mobile-layer--train"
+          aria-label="열차 시간표"
+        >
+          <div className="map-mobile-layer__body map-mobile-layer__body--train">
+            <TrainSchedulePanel
+              key={`train-panel-${journeySearch?.resetToken ?? 0}-${journeySearch?.autoSearchToken ?? 0}`}
+              {...(journeySearch ?? {})}
+              variant="mobileSheet"
+            />
           </div>
+        </section>
+      </div>
+    );
+    if (!portalReady) return null;
+    return createPortal(trainLayer, document.body);
+  }
+
+  if (!hasStation && !showJourneyBar) return null;
+
+  if (showJourneyBar) {
+    return (
+      <div className="map-mobile-journey-bar pointer-events-auto">
+        {panelNotice ? (
+          <p className="map-mobile-journey-bar__notice" role="status">
+            {panelNotice}
+          </p>
+        ) : null}
+        {journeyStrip ? (
+          <div className="map-mobile-journey-bar__strip">{journeyStrip}</div>
         ) : null}
       </div>
+    );
+  }
 
-      <div className="map-mobile-sheet__main">
-        {hasStation && node ? (
-          <article
-            id={bodyId}
-            ref={bodyRef}
-            className="map-mobile-sheet__body map-mobile-sheet__body--padded"
-            data-scrollable={canScrollBody ? "true" : "false"}
+  if (!hasStation || !node) return null;
+
+  const routes = routesAtNode(selectedNodeId!);
+
+  const titleId = `${bodyId}-title`;
+
+  const layer = (
+    <div className="map-mobile-layer-host">
+      <section
+        className="map-mobile-layer"
+        role="dialog"
+        aria-modal="false"
+        aria-labelledby={titleId}
+      >
+      <header className="map-mobile-layer__header">
+        {onDismiss ? (
+          <button
+            type="button"
+            className="map-mobile-layer__back chrome-icon-btn active:scale-95"
+            aria-label="지도로 돌아가기"
+            onClick={onDismiss}
           >
-            <div className="map-mobile-sheet__station">
-              <StationRouteList routes={routes} />
-              {onSetDeparture && onSetArrival ? (
-                <div
-                  className="station-callout__journey"
-                  role="group"
-                  aria-label="출발·도착 설정"
-                >
-                  <button
-                    type="button"
-                    className={`station-callout__journey-btn station-callout__journey-btn--dep ${journeyDepStationId === selectedNodeId ? "station-callout__journey-btn--active" : ""}`}
-                    aria-pressed={journeyDepStationId === selectedNodeId}
-                    onClick={() => onSetDeparture(selectedNodeId!)}
-                  >
-                    출발
-                  </button>
-                  <button
-                    type="button"
-                    className={`station-callout__journey-btn station-callout__journey-btn--arr ${journeyArrStationId === selectedNodeId ? "station-callout__journey-btn--active" : ""}`}
-                    aria-pressed={journeyArrStationId === selectedNodeId}
-                    onClick={() => onSetArrival(selectedNodeId!)}
-                  >
-                    도착
-                  </button>
-                </div>
-              ) : null}
-            </div>
-          </article>
-        ) : null}
-
-        {hasFooterChrome ? (
-          <div ref={footerRef} className="map-mobile-sheet__footer">
-            {panelNotice ? (
-              <p className="map-mobile-sheet__notice" role="status">
-                {panelNotice}
-              </p>
-            ) : null}
-            {journeyStrip ? (
-              <div className="map-mobile-sheet__journey-slot">{journeyStrip}</div>
-            ) : null}
-          </div>
+            <BackIcon />
+          </button>
         ) : (
-          <div ref={footerRef} className="map-mobile-sheet__footer" aria-hidden />
+          <span className="map-mobile-layer__back-spacer" aria-hidden />
         )}
-      </div>
-    </section>
+        <h2 id={titleId} className="map-mobile-layer__title station-callout__title">
+          {stationDisplayName(node)}
+        </h2>
+        <span className="station-callout__badge map-mobile-layer__badge">
+          정차
+        </span>
+      </header>
+
+      <article className="map-mobile-layer__body">
+        <StationRouteList routes={routes} />
+        {onSetDeparture && onSetArrival ? (
+          <div
+            className="station-callout__journey"
+            role="group"
+            aria-label="출발·도착 설정"
+          >
+            <button
+              type="button"
+              className={`station-callout__journey-btn station-callout__journey-btn--dep ${journeyDepStationId === selectedNodeId ? "station-callout__journey-btn--active" : ""}`}
+              aria-pressed={journeyDepStationId === selectedNodeId}
+              onClick={() => onSetDeparture(selectedNodeId!)}
+            >
+              출발
+            </button>
+            <button
+              type="button"
+              className={`station-callout__journey-btn station-callout__journey-btn--arr ${journeyArrStationId === selectedNodeId ? "station-callout__journey-btn--active" : ""}`}
+              aria-pressed={journeyArrStationId === selectedNodeId}
+              onClick={() => onSetArrival(selectedNodeId!)}
+            >
+              도착
+            </button>
+          </div>
+        ) : null}
+      </article>
+
+      {hasFooterChrome ? (
+        <footer className="map-mobile-layer__footer">
+          {panelNotice ? (
+            <p className="map-mobile-layer__notice" role="status">
+              {panelNotice}
+            </p>
+          ) : null}
+          {journeyStrip ? (
+            <div className="map-mobile-layer__journey-slot">{journeyStrip}</div>
+          ) : null}
+        </footer>
+      ) : null}
+      </section>
+    </div>
+  );
+
+  if (!portalReady) return null;
+  return createPortal(layer, document.body);
+}
+
+function BackIcon() {
+  return (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden>
+      <path
+        d="M15 18l-6-6 6-6"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
   );
 }

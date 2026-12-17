@@ -42,6 +42,12 @@ export function MapDesktopPanel({
     if (selectedNodeId) setTab("routes");
   }, [selectedNodeId]);
 
+  useEffect(() => {
+    if (journeySearch?.scheduleReady) {
+      setTab("trains");
+    }
+  }, [journeySearch?.scheduleReady, journeySearch?.autoSearchToken]);
+
   const handlePickRoute = (routeId: string) => {
     setTab("routes");
     onPickRoute(routeId);
@@ -120,7 +126,10 @@ export function MapDesktopPanel({
             onFocusRoute={onFocusRoute}
           />
         ) : tab === "trains" ? (
-          <TrainSchedulePanel {...(journeySearch ?? {})} />
+          <TrainSchedulePanel
+            key={`train-panel-${journeySearch?.resetToken ?? 0}`}
+            {...(journeySearch ?? {})}
+          />
         ) : (
           <p className="ork-desktop-panel__placeholder">즐겨찾기는 준비 중입니다.</p>
         )}

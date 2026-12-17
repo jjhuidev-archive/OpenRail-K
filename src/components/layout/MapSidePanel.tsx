@@ -40,6 +40,10 @@ export function MapSidePanel(props: MapSidePanelProps) {
         onPickRoute={props.onPickRoute}
         onCloseMobile={props.onCloseMobile}
         searchAutoFocus={props.searchAutoFocus}
+        journeySearch={props.journeySearch}
+        journeyDepStationId={props.journeyDepStationId}
+        journeyArrStationId={props.journeyArrStationId}
+        onResetJourney={props.onResetJourney}
       />
     );
   }

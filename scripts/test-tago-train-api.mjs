@@ -15,6 +15,17 @@ import {
 
 loadEnvFiles();
 const key = requireEnv("DATA_GO_KR_SERVICE_KEY");
+if (/^[0-9a-fA-F]{64}$/.test(key)) {
+  console.warn(
+    "[test:tago-train] 경고: 키가 64자리 16진수만 있습니다.",
+    "공공데이터포털 마이페이지 → Open API 인증키 → 일반 인증키(Encoding 또는 Decoding) 전체를 복사해야 합니다.",
+    "(보통 80자 이상·Decoding은 + / =, Encoding은 %2B %2F 등. 64자 hex만 있으면 포털 키가 아닐 수 있음.)",
+  );
+} else if (/%[0-9A-Fa-f]{2}/.test(key)) {
+  console.log(
+    "[test:tago-train] Encoding 키(%2B 등) — 이중 인코딩 없이 serviceKey 쿼리에 그대로 사용합니다.",
+  );
+}
 const base = tagoBaseUrl();
 
 const [depName, arrName, yyyymmdd] = process.argv.slice(2);

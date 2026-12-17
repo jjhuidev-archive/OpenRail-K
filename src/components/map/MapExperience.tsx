@@ -9,9 +9,12 @@ import { MapMobileBottomSheet } from "@/components/layout/MapMobileBottomSheet";
 import { MapMobileChrome } from "@/components/layout/MapMobileChrome";
 import { MapSidePanel } from "@/components/layout/MapSidePanel";
 import type { TrainScheduleResult } from "@/components/search/TrainSchedulePanel";
+import {
+  isJourneyScheduleReady,
+  resolveJourneyTagoStation,
+} from "@/lib/journey-tago";
 import { tagoStationByOpenRailId } from "@/lib/tago/stations-data";
 import { MapActiveJourneyStrip } from "@/components/map/MapActiveJourneyStrip";
-import { KorailOfficialLegend } from "@/components/map/KorailOfficialLegend";
 import { clearEphemeralMapParams } from "@/lib/journey-url";
 import {
   DEFAULT_LINE_FILTER_STATE,
@@ -74,10 +77,13 @@ export function MapExperience() {
     null,
   );
   const [journeyResetToken, setJourneyResetToken] = useState(0);
+  const [journeyAutoSearchToken, setJourneyAutoSearchToken] = useState(0);
   const [journeyPanelNotice, setJourneyPanelNotice] = useState<string | null>(
     null,
   );
   const journeyDepStationIdRef = useRef<string | null>(null);
+  const journeyResetTokenRef = useRef(0);
+  const prevJourneyScheduleReadyRef = useRef(false);
 
   const routeFilter = useMemo<RouteCollectionFilter>(
     () => ({
@@ -92,6 +98,10 @@ export function MapExperience() {
   useEffect(() => {
     journeyDepStationIdRef.current = journeyDepStationId;
   }, [journeyDepStationId]);
+
+  useEffect(() => {
+    journeyResetTokenRef.current = journeyResetToken;
+  }, [journeyResetToken]);
 
   const ephemeralUrlStripped = useRef(false);
 
@@ -122,16 +132,37 @@ export function MapExperience() {
     setJourneyArrStationId(null);
   }, []);
 
+  const onJourneyEndpointClear = useCallback((role: "dep" | "arr") => {
+    setJourneyPanelNotice(null);
+    if (role === "dep") {
+      setJourneyDepNodeId(null);
+      setJourneyDepStationId(null);
+    } else {
+      setJourneyArrNodeId(null);
+      setJourneyArrStationId(null);
+    }
+  }, []);
+
   const rejectMapJourneyPath = useCallback(() => {
     setJourneyPanelNotice(JOURNEY_MAP_PATH_NOTICE);
     clearMapJourneyMarkers();
-    setJourneyResetToken((token) => token + 1);
+    journeyResetTokenRef.current += 1;
+    setJourneyResetToken(journeyResetTokenRef.current);
+    setJourneyAutoSearchToken(0);
+    prevJourneyScheduleReadyRef.current = false;
   }, [clearMapJourneyMarkers]);
+
+  const bumpJourneyAutoSearch = useCallback(() => {
+    setJourneyAutoSearchToken((token) => token + 1);
+  }, []);
 
   const clearJourneyState = useCallback(() => {
     clearMapJourneyMarkers();
     setJourneyPanelNotice(null);
-    setJourneyResetToken((token) => token + 1);
+    journeyResetTokenRef.current += 1;
+    setJourneyResetToken(journeyResetTokenRef.current);
+    setJourneyAutoSearchToken(0);
+    prevJourneyScheduleReadyRef.current = false;
   }, [clearMapJourneyMarkers]);
 
   const resetJourney = useCallback(() => {
@@ -166,15 +197,30 @@ export function MapExperience() {
         rejectMapJourneyPath();
         return;
       }
+      const depTago = depStationId
+        ? tagoStationByOpenRailId(depStationId)
+        : null;
+      if (depTago?.nodeId) {
+        setJourneyDepNodeId(depTago.nodeId);
+      }
       setJourneyPanelNotice(null);
       setJourneyArrStationId(stationId);
       setJourneyArrNodeId(tago?.nodeId ?? null);
+      setSelectedNodeId(null);
+      setFocusRouteId(null);
+      bumpJourneyAutoSearch();
     },
-    [rejectMapJourneyPath, routeFilter],
+    [bumpJourneyAutoSearch, rejectMapJourneyPath, routeFilter],
   );
 
   const onJourneyResult = useCallback(
     (result: TrainScheduleResult) => {
+      if (
+        result.scheduleResetToken != null &&
+        result.scheduleResetToken !== journeyResetTokenRef.current
+      ) {
+        return;
+      }
       const depSid = result.dep.stationId;
       const arrSid = result.arr.stationId;
       if (
@@ -202,29 +248,69 @@ export function MapExperience() {
       journeyArrNodeId,
   );
 
-  const journeySearch = useMemo(
-    () => ({
-      initialDepNodeId: journeyDepNodeId,
-      initialArrNodeId: journeyArrNodeId,
+  const journeyScheduleReady = useMemo(
+    () =>
+      isJourneyScheduleReady(
+        journeyDepNodeId,
+        journeyDepStationId,
+        journeyArrNodeId,
+        journeyArrStationId,
+      ),
+    [
+      journeyDepNodeId,
+      journeyDepStationId,
+      journeyArrNodeId,
+      journeyArrStationId,
+    ],
+  );
+
+  useEffect(() => {
+    if (journeyScheduleReady && !prevJourneyScheduleReadyRef.current) {
+      bumpJourneyAutoSearch();
+    }
+    prevJourneyScheduleReadyRef.current = journeyScheduleReady;
+  }, [journeyScheduleReady, bumpJourneyAutoSearch]);
+
+  const journeySearch = useMemo(() => {
+    const depTago = resolveJourneyTagoStation(
+      journeyDepNodeId,
+      journeyDepStationId,
+    );
+    const arrTago = resolveJourneyTagoStation(
+      journeyArrNodeId,
+      journeyArrStationId,
+    );
+    return {
+      initialDepNodeId: depTago?.nodeId ?? journeyDepNodeId,
+      initialArrNodeId: arrTago?.nodeId ?? journeyArrNodeId,
+      initialDepStationId: journeyDepStationId,
+      initialArrStationId: journeyArrStationId,
       initialDate: journeyDate,
-      autoSearch: Boolean(journeyDepNodeId && journeyArrNodeId),
+      autoSearch: true,
       onJourneyResult,
       resetToken: journeyResetToken,
       onReset: resetJourney,
       mapJourneyActive,
       panelNotice: journeyPanelNotice,
-    }),
-    [
-      journeyDepNodeId,
-      journeyArrNodeId,
-      journeyDate,
-      onJourneyResult,
-      journeyResetToken,
-      resetJourney,
-      mapJourneyActive,
-      journeyPanelNotice,
-    ],
-  );
+      scheduleReady: journeyScheduleReady,
+      autoSearchToken: journeyAutoSearchToken,
+      onEndpointClear: onJourneyEndpointClear,
+    };
+  }, [
+    journeyDepNodeId,
+    journeyArrNodeId,
+    journeyDepStationId,
+    journeyArrStationId,
+    journeyDate,
+    onJourneyResult,
+    journeyResetToken,
+    resetJourney,
+    mapJourneyActive,
+    journeyPanelNotice,
+    journeyScheduleReady,
+    journeyAutoSearchToken,
+    onJourneyEndpointClear,
+  ]);
 
   const onFocusRoute = useCallback((id: string | null) => {
     setFocusRouteId(id);
@@ -341,13 +427,6 @@ export function MapExperience() {
             onJourneyEndpoint={onJourneyEndpoint}
             mobileStationPinOnly={narrowViewport}
           />
-          <div className="pointer-events-none absolute inset-0 z-[5]">
-            <div className="ork-map-overlay-stack pointer-events-none absolute bottom-[calc(var(--map-sheet-offset,2rem)+0.75rem+env(safe-area-inset-bottom,0px))] left-2 flex max-w-[min(100%,14rem)] flex-col gap-2 md:bottom-4">
-              <div className="pointer-events-auto">
-                <KorailOfficialLegend />
-              </div>
-            </div>
-          </div>
         </div>
       }
       mapChrome={
@@ -378,6 +457,8 @@ export function MapExperience() {
           onDismiss={onClearStation}
           journeyDepStationId={journeyDepStationId}
           journeyArrStationId={journeyArrStationId}
+          journeyScheduleReady={journeyScheduleReady}
+          journeySearch={journeySearch}
           onSetDeparture={(id) => onJourneyEndpoint("dep", id)}
           onSetArrival={(id) => onJourneyEndpoint("arr", id)}
           panelNotice={journeyPanelNotice}
